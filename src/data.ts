@@ -45,9 +45,9 @@ export const copy: Record<Lang, CopyDict> = {
     menuLabel: "Menu de navegação",
     heroGreeting: "OLÁ, EU SOU SÉRGIO MEYER.",
     heroTitle: "DATA & SOFTWARE ENGINEER.",
-    tagline: "Do dado bruto à decisão, com pipelines e APIs testados em CI.",
+    tagline: "Dado confiável, código testado, decisão mais rápida.",
     heroDescription:
-      "Construo pipelines de dados, automações e aplicações backend. Python e SQL de um lado, Java com Spring Boot e TypeScript do outro, sempre com testes automatizados e CI/CD.",
+      "Sou engenheiro de dados e de software. Construo pipelines em Python e SQL e APIs em Java e TypeScript, sempre com testes automatizados e CI rodando a cada push.",
 
     ctaProjects: "VEJA MEUS PROJETOS",
     ctaContact: "Fale comigo",
@@ -60,13 +60,13 @@ export const copy: Record<Lang, CopyDict> = {
     bubbleLabel: "Testes automatizados",
 
     aboutEyebrow: "Sobre mim",
-    aboutTitle: "Engenharia de dados com visão de negócio.",
+    aboutTitle: "Da análise comercial à engenharia de dados.",
     aboutText1:
       "Sou Sérgio Meyer, profissional de análise comercial e inteligência de vendas com experiência em FMCG, distribuição e varejo. Atuei com gestão analítica de uma carteira de 4.000 clientes ativos e suporte estratégico para uma equipe de 50 vendedores.",
     aboutText2:
-      "Hoje atuo com engenharia de dados e desenvolvimento: ETL, Python, SQL, Pandas e PostgreSQL de um lado, Java com Spring Boot, TypeScript e React do outro, com testes automatizados e CI/CD.",
+      "Hoje trabalho com engenharia de dados e desenvolvimento: ETL, Python, SQL, Pandas e PostgreSQL de um lado; Java com Spring Boot, TypeScript e React do outro. Tudo com testes automatizados e CI/CD.",
     aboutText3:
-      "Minha diferença está em conectar execução de loja, comportamento do shopper e métricas comerciais com soluções de BI que fazem sentido para quem toma decisão.",
+      "Isso me dá uma vantagem prática: entendo o problema comercial por trás do dado, da execução em loja ao comportamento do shopper, e construo a solução de ponta a ponta.",
 
     mini1: "pipelines automatizados",
     mini2: "extração e análise",
@@ -75,9 +75,9 @@ export const copy: Record<Lang, CopyDict> = {
     skillsTitle: "Skills & Ferramentas",
 
     projectsEyebrow: "Portfolio",
-    projectsTitle: "Projetos de dados e de software, testados em CI.",
+    projectsTitle: "Projetos com código, testes e CI no ar.",
     projectsDescription:
-      "Seleção de pipelines, APIs e análises publicados no GitHub. Use os filtros para ver só a área que interessa.",
+      "Pipelines, APIs e análises publicados no GitHub. Filtre por área para ver só o que interessa.",
     filterGroupLabel: "Filtrar projetos por área",
     filterAll: "Todos",
     filterData: "Data & Analytics",
@@ -85,9 +85,9 @@ export const copy: Record<Lang, CopyDict> = {
     filterOss: "Open Source",
 
     ossEyebrow: "Open Source",
-    ossTitle: "Contribuições no repositório da Bayer.",
+    ossTitle: "Contribuições ao MotherML, da Bayer.",
     ossText:
-      "O MotherML é um framework de Machine Learning em Python mantido pelo grupo Bayer, usado em predição de propriedades moleculares e dados de transcriptômica. Tenho dois PRs nele.",
+      "O MotherML é um framework de machine learning em Python, mantido pelo grupo Bayer e usado em predição de propriedades moleculares e em dados de transcriptômica. Enviei dois PRs para ele.",
     ossPr91: "Correção no Model Registry: nomes de algoritmo corrompidos por lstrip, com testes de regressão",
     ossPr106: "Murcko Scaffold Grouping: validação cruzada sem vazamento entre compostos parecidos",
 
@@ -117,21 +117,21 @@ export const copy: Record<Lang, CopyDict> = {
     toastEmailManual: "Não foi possível copiar. O e-mail é sergio.gabriel.meyer10@gmail.com",
 
     servicesEyebrow: "Serviços",
-    servicesTitle: "Como posso gerar valor para o seu negócio.",
+    servicesTitle: "O que posso construir para você.",
     servicesDescription:
-      "Do pipeline à API e ao dashboard: construo a camada de dados e a de aplicação, com testes e integração contínua.",
+      "Da coleta do dado à API e ao dashboard: a camada de dados e a de aplicação, com testes e integração contínua.",
     casesEyebrow: "Estudos de caso",
     casesTitle: "De problema a decisão.",
     casesDescription:
-      "Alguns exemplos de como transformei dados operacionais em ações concretas para times comerciais.",
+      "Problemas reais, a abordagem que usei e o resultado.",
     caseProblem: "Problema",
     caseApproach: "Abordagem",
     caseResult: "Resultado",
 
     contactEyebrow: "Contato",
-    contactTitle: "Vamos transformar seus dados em próximos passos?",
+    contactTitle: "Tem um problema de dados ou uma automação para tirar do papel?",
     contactDescription:
-      "Envie uma mensagem sobre seu desafio de dados, dashboard ou automação. O formulário abre seu e-mail com a mensagem pronta para envio.",
+      "Conte o desafio. O formulário abre o seu e-mail com a mensagem pronta para enviar.",
 
     contact1: "Cascavel, Paraná, Brasil",
     contact2: "Português nativo • Inglês B1",
@@ -173,9 +173,9 @@ export const copy: Record<Lang, CopyDict> = {
     menuLabel: "Navigation menu",
     heroGreeting: "HI, I AM SÉRGIO MEYER.",
     heroTitle: "DATA & SOFTWARE ENGINEER.",
-    tagline: "From raw data to decisions, with pipelines and APIs tested in CI.",
+    tagline: "Reliable data, tested code, faster decisions.",
     heroDescription:
-      "I build data pipelines, automations and backend applications. Python and SQL on one side, Java with Spring Boot and TypeScript on the other, always with automated tests and CI/CD.",
+      "I am a data and software engineer. I build pipelines in Python and SQL and APIs in Java and TypeScript, always with automated tests and CI running on every push.",
 
     ctaProjects: "VIEW MY PROJECTS",
     ctaContact: "Contact me",
@@ -188,13 +188,13 @@ export const copy: Record<Lang, CopyDict> = {
     bubbleLabel: "Automated tests",
 
     aboutEyebrow: "About me",
-    aboutTitle: "Data engineering with business sense.",
+    aboutTitle: "From commercial analytics to data engineering.",
     aboutText1:
       "I am Sérgio Meyer, a sales intelligence and commercial analytics professional with experience across FMCG, distribution, and retail. I managed analytical routines for a 4,000-customer portfolio and supported a 50-person sales team.",
     aboutText2:
-      "Today I work in data engineering and development: ETL, Python, SQL, Pandas and PostgreSQL on one side, Java with Spring Boot, TypeScript and React on the other, with automated tests and CI/CD.",
+      "Today I work in data engineering and development: ETL, Python, SQL, Pandas and PostgreSQL on one side; Java with Spring Boot, TypeScript and React on the other. All with automated tests and CI/CD.",
     aboutText3:
-      "My edge is connecting store execution, shopper behavior, and commercial metrics with BI solutions that make sense for decision makers.",
+      "That gives me a practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
 
     mini1: "automated pipelines",
     mini2: "extraction & analysis",
@@ -203,9 +203,9 @@ export const copy: Record<Lang, CopyDict> = {
     skillsTitle: "Skills & Tools",
 
     projectsEyebrow: "Portfolio",
-    projectsTitle: "Data and software projects, tested in CI.",
+    projectsTitle: "Projects with code, tests and CI to back them up.",
     projectsDescription:
-      "A selection of pipelines, APIs and analyses published on GitHub. Use the filters to see only the area you care about.",
+      "Pipelines, APIs and analyses published on GitHub. Filter by area to see only what matters to you.",
     filterGroupLabel: "Filter projects by area",
     filterAll: "All",
     filterData: "Data & Analytics",
@@ -213,9 +213,9 @@ export const copy: Record<Lang, CopyDict> = {
     filterOss: "Open Source",
 
     ossEyebrow: "Open Source",
-    ossTitle: "Contributions to Bayer's repository.",
+    ossTitle: "Contributions to MotherML, by Bayer.",
     ossText:
-      "MotherML is a Python Machine Learning framework maintained by the Bayer group, used for molecular property prediction and transcriptomics data. I have two PRs in it.",
+      "MotherML is a Python machine learning framework maintained by the Bayer group and used for molecular property prediction and transcriptomics data. I have sent it two PRs.",
     ossPr91: "Model Registry fix: algorithm names corrupted by lstrip, with regression tests",
     ossPr106: "Murcko Scaffold Grouping: cross-validation without leakage between similar compounds",
 
@@ -245,21 +245,21 @@ export const copy: Record<Lang, CopyDict> = {
     toastEmailManual: "Could not copy. The email is sergio.gabriel.meyer10@gmail.com",
 
     servicesEyebrow: "Services",
-    servicesTitle: "How I can create value for your business.",
+    servicesTitle: "What I can build for you.",
     servicesDescription:
-      "From pipeline to API to dashboard: I build the data layer and the application layer, with tests and continuous integration.",
+      "From data collection to API to dashboard: the data layer and the application layer, with tests and continuous integration.",
     casesEyebrow: "Case studies",
     casesTitle: "From problem to decision.",
     casesDescription:
-      "A few examples of turning operational data into concrete actions for sales teams.",
+      "Real problems, the approach I took and the result.",
     caseProblem: "Problem",
     caseApproach: "Approach",
     caseResult: "Result",
 
     contactEyebrow: "Contact",
-    contactTitle: "Ready to turn data into next steps?",
+    contactTitle: "Got a data problem or an automation to get off the ground?",
     contactDescription:
-      "Send a message about your data challenge, dashboard, or automation. The form opens your email with a ready-to-send message.",
+      "Tell me the challenge. The form opens your email with the message ready to send.",
 
     contact1: "Cascavel, Paraná, Brazil",
     contact2: "Native Portuguese • English B1",
@@ -320,7 +320,7 @@ export const projects: Project[] = [
     technologies: ["TypeScript", "React", "Node.js", "Supabase", "Vitest", "GitHub Actions"],
     repository: "https://github.com/sergiomeyer23/Mercavel",
     ci: "https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI",
-    live: "https://sergiomeyer23.github.io/Mercavel/",
+    live: "https://mercavel.vercel.app/",
     areas: ["data", "software"],
     featured: true,
     flow: ["4 shards · Actions", "EAN + heurística", "Supabase", "React + TypeScript"],
@@ -484,9 +484,9 @@ export const services: Service[] = [
     title: "Data Pipelines & ETL",
     titleEn: "Data Pipelines & ETL",
     description:
-      "Rotinas de extração, limpeza e organização de dados com testes e execução agendada, para reduzir trabalho manual e aumentar a confiabilidade.",
+      "Extração, limpeza e organização de dados, com testes e execução agendada, para cortar trabalho manual e dar confiança aos números.",
     descriptionEn:
-      "Extraction, cleaning and data organization routines with tests and scheduled runs, to reduce manual work and increase reliability.",
+      "Extraction, cleaning and organization of data, with tests and scheduled runs, to cut manual work and make the numbers trustworthy.",
     items: ["Python / Pandas", "SQL / PostgreSQL", "GitHub Actions"],
     itemsEn: ["Python / Pandas", "SQL / PostgreSQL", "GitHub Actions"]
   },
@@ -540,12 +540,12 @@ export const caseStudies: CaseStudy[] = [
     challengeEn:
       "Shoppers in Cascavel had no clear view of which supermarket was cheaper this week; manual comparison was infeasible.",
     approach:
-      "Web scraping automático nos sites dos mercados, armazenando data da coleta e link da oferta; dashboard com tabela por mercado, média por categoria e cesta comparada.",
+      "Coleta automática diária das APIs públicas de catálogo dos mercados, guardando a data da coleta e o link da oferta; site com tabela por mercado, média por categoria e cesta comparada.",
     approachEn:
-      "Automated web scraping of market websites storing collection date and offer link; dashboard with per-market table, category averages and compared basket.",
+      "Automated daily collection from the markets' public catalog APIs, storing the collection date and offer link; site with a per-market table, category averages and a compared basket.",
     result: "Comparação real e auditável entre múltiplos mercados.",
     resultEn: "Real, auditable comparison across multiple markets.",
-    technologies: ["React", "TypeScript", "Vite", "Tailwind", "Web Scraping"]
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase"]
   },
   {
     title: "Mangos — Gestão de Caixa com IA",
