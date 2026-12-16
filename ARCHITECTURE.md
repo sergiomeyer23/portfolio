@@ -4,8 +4,9 @@
 
 Site estático servido pelo GitHub Pages. O código-fonte é TypeScript em `src/` e o
 esbuild gera `script.js`, `engineering.js` e `terminal.js` na raiz, que ficam commitados.
-Não há backend: o formulário de contato usa o FormSubmit para entregar mensagens direto
-no e-mail.
+Não há backend: o formulário de contato posta para o Web3Forms (chave gratuita no campo
+`access_key` do `index.html`) e, enquanto a chave for o placeholder, cai para o fallback
+`mailto:` via JS.
 
 ## Decisões principais
 
@@ -15,11 +16,16 @@ no e-mail.
   cases) vivem em `copy.br`/`copy.en`. Projetos e serviços têm campos `*En`
   opcionais para não duplicar toda a lista. Placeholders de formulário usam
   `data-i18n-placeholder`.
-- **Renderização por template strings**: simples, suficiente para a quantidade
-  de itens. Todo dado externo passa por `escapeHtml()` antes de entrar no DOM.
-- **Formulário com duas vias**: FormSubmit quando `action` está configurado;
-  fallback para `mailto:` quando não está. Assim o contato nunca fica indisponível
-  mesmo sem JavaScript.
+- **Pré-renderização no build**: os templates puros de `src/render.ts` são usados
+  pelo navegador (troca de idioma) e por `scripts/prerender.mjs`, que grava os cards
+  de skills, projetos, estudos de caso e capacidades em PT direto no `index.html`,
+  entre os comentários `<!-- prerender:*:start/end -->`. Buscadores, scrapers do
+  LinkedIn e recrutadores veem o conteúdo sem executar JS; no carregamento em PT o
+  JS não re-renderiza os cards, só cuida de filtros, Ctrl+K e troca de idioma.
+  Todo dado externo passa por `escapeHtml()` antes de entrar no DOM.
+- **Formulário com duas vias**: Web3Forms quando a `access_key` está configurada;
+  fallback para `mailto:` enquanto ela for o placeholder. Assim o contato nunca fica
+  indisponível mesmo sem JavaScript.
 
 - **Filtros e paleta de comandos em Vanilla JS**: cada projeto tem `areas`
   (`data`, `software`, `oss`); `applyProjectFilter()` alterna o atributo `hidden`
@@ -35,9 +41,11 @@ O código está em `src/`: `script.ts` (interface, i18n, filtros e paleta), `eng
 `terminal.ts`, os dados em `data.ts` e os tipos em `types.ts`. O `tsc` roda em modo estrito
 sem emitir nada, e o esbuild empacota cada entrada num arquivo com o mesmo nome de antes.
 
-- `npm run build` gera os três arquivos JS. Não edite os JS da raiz, o build sobrescreve.
+- `npm run build` gera os três arquivos JS e pré-renderiza os cards no `index.html`.
+  Não edite os JS da raiz nem os trechos entre os marcadores `prerender:*`.
 - `npm run typecheck` checa os tipos.
-- `npm run verify:build` falha se os JS commitados não batem com o que o build produz.
+- `npm run verify:build` falha se os JS ou o `index.html` commitados não batem com o
+  que o build produz.
 - `npm test` roda o build antes dos testes.
 
 Os JS gerados ficam no repositório de propósito. O GitHub Pages publica a branch como
@@ -69,7 +77,7 @@ Os estilos novos usam só as variáveis de tema que já existiam.
 
 - Todo dado vindo de `projects`/`services`/`skills`/`caseStudies` é escapado em
   `renderProjects`, `renderServices`, `renderSkills` e `renderCases`.
-- O campo `_honey` do FormSubmit é armadilha anti-spam.
+- O campo `botcheck` do Web3Forms é armadilha anti-spam.
 
 ## Acessibilidade
 
@@ -78,7 +86,7 @@ Os estilos novos usam só as variáveis de tema que já existiam.
   `Esc`/clique fora e retorno de foco ao botão ao usar `Esc` no menu.
 - O painel do menu rola em telas baixas e é fechado ao trocar para o layout
   desktop; a navegação por `Tab` pode sair normalmente do painel.
-- Navegação inclui link para `#cases` e `scroll-margin-top` compensa o header
+- Navegação inclui links para `#cases` e `#capabilities` e `scroll-margin-top` compensa o header
   fixo. O link de atalho e o botão de voltar ao topo levam o foco ao conteúdo.
 - O botão de voltar ao topo fica oculto e fora da navegação por teclado quando
   não está disponível; os seletores de idioma expõem o estado com `aria-pressed`.

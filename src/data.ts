@@ -34,12 +34,12 @@ export const copy: Record<Lang, CopyDict> = {
     skipLink: "Pular para o conteúdo",
     mainNavLabel: "Navegação principal",
     languageLabel: "Idioma",
-    available: "#OPENTOWORK • Remoto ou Cascavel/PR",
+    available: "Disponível para vagas remotas • Brasil / Mundo",
     navHome: "Início",
     navAbout: "Sobre",
     navPortfolio: "Projetos",
     navCases: "Estudos de caso",
-    navServices: "Serviços",
+    navServices: "Capacidades",
     navContact: "Contato",
     menuOpen: "Abrir menu",
     menuLabel: "Menu de navegação",
@@ -49,24 +49,23 @@ export const copy: Record<Lang, CopyDict> = {
     heroDescription:
       "Sou engenheiro de dados e de software. Construo pipelines em Python e SQL e APIs em Java e TypeScript, sempre com testes automatizados e CI rodando a cada push.",
 
-    ctaProjects: "VEJA MEUS PROJETOS",
+    ctaProjects: "Ver projetos",
     ctaContact: "Fale comigo",
-    downloadCv: "Baixar currículo",
 
     heroStatLabel1: "PRs no MotherML (Bayer)",
     heroStatLabel2: "pedidos reais analisados",
     heroStatLabel3: "shards de coleta paralela",
-    bubbleValue: "CI/CD",
-    bubbleLabel: "Testes automatizados",
+    bubbleValue: "2 PRs",
+    bubbleLabel: "MotherML (Bayer)",
 
     aboutEyebrow: "Sobre mim",
-    aboutTitle: "Da análise comercial à engenharia de dados.",
+    aboutTitle: "Engenharia de dados e software, com cabeça de negócio.",
     aboutText1:
-      "Sou Sérgio Meyer, profissional de análise comercial e inteligência de vendas com experiência em FMCG, distribuição e varejo. Atuei com gestão analítica de uma carteira de 4.000 clientes ativos e suporte estratégico para uma equipe de 50 vendedores.",
+      "Sou Sérgio Meyer, engenheiro de dados e de software. Construo pipelines de ETL em Python e SQL, audito bancos de dados e desenvolvo sistemas backend e full-stack com Java, Spring Boot, TypeScript e React.",
     aboutText2:
-      "Hoje trabalho com engenharia de dados e desenvolvimento: ETL, Python, SQL, Pandas e PostgreSQL de um lado; Java com Spring Boot, TypeScript e React do outro. Tudo com testes automatizados e CI/CD.",
+      "Antes da engenharia, trabalhei com análise comercial e inteligência de vendas em FMCG, distribuição e varejo: gestão analítica de uma carteira de 4.000 clientes ativos e suporte estratégico a uma equipe de 50 vendedores.",
     aboutText3:
-      "Isso me dá uma vantagem prática: entendo o problema comercial por trás do dado, da execução em loja ao comportamento do shopper, e construo a solução de ponta a ponta.",
+      "É esse histórico que me dá vantagem prática: entendo o problema comercial por trás do dado, da execução em loja ao comportamento do shopper, e construo a solução de ponta a ponta.",
 
     mini1: "pipelines automatizados",
     mini2: "extração e análise",
@@ -75,7 +74,7 @@ export const copy: Record<Lang, CopyDict> = {
     skillsTitle: "Skills & Ferramentas",
 
     projectsEyebrow: "Portfolio",
-    projectsTitle: "Projetos com código, testes e CI no ar.",
+    projectsTitle: "Projetos publicados, com código para conferir.",
     projectsDescription:
       "Pipelines, APIs e análises publicados no GitHub. Filtre por área para ver só o que interessa.",
     filterGroupLabel: "Filtrar projetos por área",
@@ -99,6 +98,7 @@ export const copy: Record<Lang, CopyDict> = {
     cmdProjects: "Ir para Projetos",
     cmdOss: "Ir para Open Source",
     cmdCases: "Ir para Estudos de caso",
+    cmdCapabilities: "Ir para Capacidades",
     cmdContact: "Ir para Contato",
     cmdFilterData: "Filtrar projetos: Data & Analytics",
     cmdFilterSoftware: "Filtrar projetos: Software & Backend",
@@ -114,27 +114,30 @@ export const copy: Record<Lang, CopyDict> = {
     cvSoftware: "Software & Backend (PDF)",
     ciAlt: "Status do CI",
     toastEmailCopied: "E-mail copiado.",
+    copyEmailBtn: "Copiar e-mail",
+    emailCopiedBtn: "Copiado!",
     toastEmailManual: "Não foi possível copiar. O e-mail é sergio.gabriel.meyer10@gmail.com",
 
-    servicesEyebrow: "Serviços",
-    servicesTitle: "O que posso construir para você.",
+    servicesEyebrow: "Capacidades",
+    servicesTitle: "O que eu levo para um time de engenharia.",
     servicesDescription:
-      "Da coleta do dado à API e ao dashboard: a camada de dados e a de aplicação, com testes e integração contínua.",
+      "Da coleta do dado à API e ao dashboard: a camada de dados e a de aplicação, com testes automatizados em cada entrega.",
     casesEyebrow: "Estudos de caso",
     casesTitle: "De problema a decisão.",
     casesDescription:
       "Problemas reais, a abordagem que usei e o resultado.",
     caseProblem: "Problema",
-    caseApproach: "Abordagem",
+    caseApproach: "Arquitetura e decisões",
+    caseDiagram: "Diagrama de arquitetura",
     caseResult: "Resultado",
 
     contactEyebrow: "Contato",
-    contactTitle: "Tem um problema de dados ou uma automação para tirar do papel?",
+    contactTitle: "Procurando um engenheiro de dados e software para o seu time?",
     contactDescription:
-      "Conte o desafio. O formulário abre o seu e-mail com a mensagem pronta para enviar.",
+      "Mande uma mensagem pelo formulário — ela chega direto no meu e-mail. Se preferir, copie o endereço ao lado.",
 
     contact1: "Cascavel, Paraná, Brasil",
-    contact2: "Português nativo • Inglês B1",
+    contact2: "Português (nativo) • Inglês (proficiência profissional)",
     contact3: "Aberto a oportunidades remotas",
 
     name: "Nome",
@@ -162,12 +165,12 @@ export const copy: Record<Lang, CopyDict> = {
     skipLink: "Skip to content",
     mainNavLabel: "Main navigation",
     languageLabel: "Language",
-    available: "#OPENTOWORK • Remote or Cascavel/PR",
+    available: "Available for Remote Roles • Brazil / Worldwide",
     navHome: "Home",
     navAbout: "About",
     navPortfolio: "Portfolio",
     navCases: "Case studies",
-    navServices: "Services",
+    navServices: "Core Capabilities",
     navContact: "Contact",
     menuOpen: "Open menu",
     menuLabel: "Navigation menu",
@@ -177,24 +180,23 @@ export const copy: Record<Lang, CopyDict> = {
     heroDescription:
       "I am a data and software engineer. I build pipelines in Python and SQL and APIs in Java and TypeScript, always with automated tests and CI running on every push.",
 
-    ctaProjects: "VIEW MY PROJECTS",
-    ctaContact: "Contact me",
-    downloadCv: "Download résumé",
+    ctaProjects: "View Projects",
+    ctaContact: "Contact",
 
     heroStatLabel1: "PRs in MotherML (Bayer)",
     heroStatLabel2: "real orders analyzed",
     heroStatLabel3: "parallel collection shards",
-    bubbleValue: "CI/CD",
-    bubbleLabel: "Automated tests",
+    bubbleValue: "2 PRs",
+    bubbleLabel: "MotherML (Bayer)",
 
     aboutEyebrow: "About me",
-    aboutTitle: "From commercial analytics to data engineering.",
+    aboutTitle: "Data and software engineering, grounded in the business.",
     aboutText1:
-      "I am Sérgio Meyer, a sales intelligence and commercial analytics professional with experience across FMCG, distribution, and retail. I managed analytical routines for a 4,000-customer portfolio and supported a 50-person sales team.",
+      "I'm Sérgio Meyer, a data and software engineer. I build ETL pipelines in Python and SQL, audit databases, and develop backend and full-stack systems with Java, Spring Boot, TypeScript, and React.",
     aboutText2:
-      "Today I work in data engineering and development: ETL, Python, SQL, Pandas and PostgreSQL on one side; Java with Spring Boot, TypeScript and React on the other. All with automated tests and CI/CD.",
+      "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail — managing the analytical routines for a 4,000-customer portfolio and supporting a 50-person sales team.",
     aboutText3:
-      "That gives me a practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
+      "That background is my practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
 
     mini1: "automated pipelines",
     mini2: "extraction & analysis",
@@ -203,7 +205,7 @@ export const copy: Record<Lang, CopyDict> = {
     skillsTitle: "Skills & Tools",
 
     projectsEyebrow: "Portfolio",
-    projectsTitle: "Projects with code, tests and CI to back them up.",
+    projectsTitle: "Published projects, with code you can inspect.",
     projectsDescription:
       "Pipelines, APIs and analyses published on GitHub. Filter by area to see only what matters to you.",
     filterGroupLabel: "Filter projects by area",
@@ -227,6 +229,7 @@ export const copy: Record<Lang, CopyDict> = {
     cmdProjects: "Go to Projects",
     cmdOss: "Go to Open Source",
     cmdCases: "Go to Case studies",
+    cmdCapabilities: "Go to Core Capabilities",
     cmdContact: "Go to Contact",
     cmdFilterData: "Filter projects: Data & Analytics",
     cmdFilterSoftware: "Filter projects: Software & Backend",
@@ -242,27 +245,30 @@ export const copy: Record<Lang, CopyDict> = {
     cvSoftware: "Software & Backend (PDF)",
     ciAlt: "CI status",
     toastEmailCopied: "Email copied.",
+    copyEmailBtn: "Copy Email",
+    emailCopiedBtn: "Copied!",
     toastEmailManual: "Could not copy. The email is sergio.gabriel.meyer10@gmail.com",
 
-    servicesEyebrow: "Services",
-    servicesTitle: "What I can build for you.",
+    servicesEyebrow: "Core Capabilities",
+    servicesTitle: "What I bring to an engineering team.",
     servicesDescription:
-      "From data collection to API to dashboard: the data layer and the application layer, with tests and continuous integration.",
+      "From data collection to APIs and dashboards: the data layer and the application layer, with automated tests in every delivery.",
     casesEyebrow: "Case studies",
     casesTitle: "From problem to decision.",
     casesDescription:
       "Real problems, the approach I took and the result.",
     caseProblem: "Problem",
-    caseApproach: "Approach",
+    caseApproach: "Architecture & Decisions",
+    caseDiagram: "Architecture diagram",
     caseResult: "Result",
 
     contactEyebrow: "Contact",
-    contactTitle: "Got a data problem or an automation to get off the ground?",
+    contactTitle: "Looking for a data and software engineer for your team?",
     contactDescription:
-      "Tell me the challenge. The form opens your email with the message ready to send.",
+      "Send a message through the form — it lands straight in my inbox. Or copy the email address beside it.",
 
     contact1: "Cascavel, Paraná, Brazil",
-    contact2: "Native Portuguese • English B1",
+    contact2: "Portuguese (Native) • English (Professional Working Proficiency)",
     contact3: "Open to remote opportunities",
 
     name: "Name",
@@ -429,8 +435,8 @@ export const projects: Project[] = [
       "Pipeline ETL modular que extrai demonstrativos regulatórios da CVM e cotações do Yahoo Finance para a WEG (WEGE3.SA), calcula múltiplos fundamentalistas e roda valuation por Fluxo de Caixa Descontado (DCF). Publica um dashboard interativo e aceita execução determinística com --mock e --live.",
     descriptionEn:
       "Modular ETL pipeline that extracts regulatory statements from CVM and quotes from Yahoo Finance for WEG (WEGE3.SA), computes fundamental multiples and runs a Discounted Cash Flow (DCF) valuation. It publishes an interactive dashboard and supports deterministic runs with --mock and --live.",
-    result: "ETL + DCF • Modos --mock e --live",
-    resultEn: "ETL + DCF • --mock and --live modes",
+    result: "DCF reproduzível: --mock determinístico, --live com dados reais",
+    resultEn: "Reproducible DCF: deterministic --mock, --live with real data",
     technologies: ["Python", "Pandas", "Streamlit", "Pytest", "GitHub Actions"],
     repository: "https://github.com/sergiomeyer23/weg_equity_pipeline",
     ci: "https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI",
@@ -449,10 +455,11 @@ export const projects: Project[] = [
       "Contribuições para o framework de Machine Learning em Python mantido pelo grupo Bayer, usado em predição de propriedades moleculares e dados de transcriptômica. O PR #91 corrige um bug no registro de modelos: o nome do algoritmo era derivado com str.lstrip, que remove caracteres e não um prefixo, então um módulo como m_mlp virava \"lp\" e não era encontrado. Incluí testes de regressão. O PR #106 adiciona um transformer que agrupa compostos por scaffold de Murcko na validação cruzada, evitando vazamento de dados entre moléculas parecidas.",
     descriptionEn:
       "Contributions to the Python Machine Learning framework maintained by the Bayer group, used for molecular property prediction and transcriptomics data. PR #91 fixes a bug in the model registry: the algorithm name was derived with str.lstrip, which strips characters instead of a prefix, so a module like m_mlp became \"lp\" and could not be found. I added regression tests. PR #106 adds a transformer that groups compounds by Murcko scaffold in cross-validation, preventing data leakage between similar molecules.",
-    result: "PR #91 e PR #106 • Bayer-Group/MotherML",
-    resultEn: "PR #91 and PR #106 • Bayer-Group/MotherML",
+    result: "2 PRs com testes de regressão • Bayer-Group",
+    resultEn: "2 PRs with regression tests • Bayer-Group",
     technologies: ["Python", "Scikit-Learn", "RDKit", "Cross-validation"],
     repository: "https://github.com/Bayer-Group/MotherML",
+    ci: "https://github.com/Bayer-Group/MotherML/actions/workflows/workflow.yml/badge.svg",
     areas: ["oss", "data"],
     featured: true,
     flow: ["PR #91 Registry fix", "PR #106 Scaffold CV"]
@@ -530,7 +537,9 @@ export const caseStudies: CaseStudy[] = [
       "Pipeline over 9 CSVs with Parquet cache, 20 analysis functions and a 6-tab Streamlit dashboard (seasonality, Pareto, freight, delays, satisfaction).",
     result: "Base analítica reutilizável + Pareto visual por vendedor e categoria.",
     resultEn: "Reusable analytics base + visual Pareto by seller and category.",
-    technologies: ["Python", "Pandas", "Plotly", "Streamlit"]
+    technologies: ["Python", "Pandas", "Plotly", "Streamlit"],
+    flow: ["9 CSVs", "Cache Parquet", "20 funções de análise", "Dashboard Streamlit"],
+    flowEn: ["9 CSVs", "Parquet cache", "20 analysis functions", "Streamlit dashboard"]
   },
   {
     title: "Mercavel — Comparador de Preços",
@@ -545,7 +554,9 @@ export const caseStudies: CaseStudy[] = [
       "Automated daily collection from the markets' public catalog APIs, storing the collection date and offer link; site with a per-market table, category averages and a compared basket.",
     result: "Comparação real e auditável entre múltiplos mercados.",
     resultEn: "Real, auditable comparison across multiple markets.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase"]
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase"],
+    flow: ["APIs públicas dos mercados", "Coleta diária", "Supabase", "Tabela + cesta comparada"],
+    flowEn: ["Markets' public APIs", "Daily collection", "Supabase", "Table + compared basket"]
   },
   {
     title: "Mangos — Gestão de Caixa com IA",
@@ -560,7 +571,9 @@ export const caseStudies: CaseStudy[] = [
       "Natural-language input turned into structured entries; deterministic, tested calculations (28 self-tests) with the LLM limited to extraction/wording.",
     result: "Funciona offline mesmo sem IA e sugere preço por produto.",
     resultEn: "Works offline without AI and suggests a price per product.",
-    technologies: ["JavaScript", "Google Gemini", "Chart.js", "localStorage"]
+    technologies: ["JavaScript", "Google Gemini", "Chart.js", "localStorage"],
+    flow: ["Texto livre", "LLM extrai", "Cálculo determinístico", "Diagnóstico e preço sugerido"],
+    flowEn: ["Free text", "LLM extracts", "Deterministic math", "Diagnosis and suggested price"]
   },
   {
     title: "Print Guard: Impressão Agendada com Confirmação",
@@ -575,7 +588,9 @@ export const caseStudies: CaseStudy[] = [
       "Each attempt goes into a SQLite journal before the printer is called, and an OS-level lock prevents two runs at once. The day only becomes ok when the job leaves the queue. If the outcome can't be confirmed it stays unknown and only a person decides whether to reprint.",
     result: "Falhas viram alertas em vez de silêncio. Testado com injeção de falhas e contra uma fila de impressão real do Windows no CI.",
     resultEn: "Failures become alerts instead of silence. Tested with fault injection and against a real Windows print queue in CI.",
-    technologies: ["Python", "SQLite", "PowerShell", "GitHub Actions"]
+    technologies: ["Python", "SQLite", "PowerShell", "GitHub Actions"],
+    flow: ["Relatório PDF", "Diário SQLite + lock", "Fila de impressão", "Confirmação ou unknown"],
+    flowEn: ["PDF report", "SQLite journal + lock", "Print queue", "Confirmation or unknown"]
   }
 ];
 

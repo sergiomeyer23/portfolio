@@ -7,12 +7,12 @@
     "node": "^22.22.0 || >=24.8.0"
   },
   "scripts": {
-    "build": "esbuild src/script.ts src/engineering.ts src/terminal.ts --bundle --format=iife --target=es2020 --outdir=. --banner:js=\"/* Gerado a partir de src/*.ts por npm run build. Edite os arquivos em src/. */\"",
+    "build": "esbuild src/script.ts src/engineering.ts src/terminal.ts --bundle --format=iife --target=es2020 --outdir=. --banner:js=\"/* Gerado a partir de src/*.ts por npm run build. Edite os arquivos em src/. */\" && node scripts/prerender.mjs",
     "typecheck": "tsc",
-    "verify:build": "npm run build && git diff --exit-code -- script.js engineering.js terminal.js",
+    "verify:build": "npm run build && git diff --exit-code -- script.js engineering.js terminal.js index.html",
     "lint:html": "html-validate index.html",
     "lint:css": "stylelint style.css",
-    "lint:js": "eslint tests playwright.config.cjs eslint.config.mjs stylelint.config.mjs --max-warnings=0",
+    "lint:js": "eslint tests scripts playwright.config.cjs eslint.config.mjs stylelint.config.mjs --max-warnings=0",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "check": "npm run lint && npm run typecheck && npm run build && npm test",
     "pretest": "npm run build",

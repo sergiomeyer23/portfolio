@@ -1,5 +1,6 @@
-import { caseStudies, copy, projects, services, skills } from "./data";
-import type { CaseStudy, Lang, Project, ProjectArea, Service } from "./types";
+import { copy, projects, skills } from "./data";
+import { casesHtml, escapeHtml, projectsHtml, servicesHtml, skillsHtml } from "./render";
+import type { Lang, ProjectArea } from "./types";
 
 function readStoredLanguage() {
   try {
@@ -35,32 +36,10 @@ function isLang(value: string | null): value is Lang {
 const storedLanguage = readStoredLanguage();
 let currentLanguage: Lang = isLang(storedLanguage) ? storedLanguage : "br";
 
-// Tudo que vem de dados (projetos, skills, etc.) entra no DOM via template string,
-// então escape para não quebrar markup nem permitir XSS.
-function escapeHtml(value: unknown): string {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
-
-function localized(item: Project | Service | CaseStudy, field: string): string {
-  const record = item as unknown as Record<string, unknown>;
-  if (currentLanguage === "en") {
-    const english = record[`${field}En`];
-    if (typeof english === "string" && english) return english;
-  }
-  return String(record[field] ?? "");
-}
-
 function renderSkills(): void {
   const container = document.getElementById("skills");
   if (!container) return;
-  container.innerHTML = skills
-    .map(skill => `<span class="skill">${escapeHtml(skill)}</span>`)
-    .join("");
+  container.innerHTML = skillsHtml();
 }
 
 type Filter = "all" | ProjectArea;
@@ -83,172 +62,24 @@ function applyProjectFilter(filter: Filter): void {
 function renderProjects(): void {
   const container = document.getElementById("projects");
   if (!container) return;
-  const selectedCopy = copy[currentLanguage];
-
-  container.innerHTML = projects
-    .map(project => {
-      const title = escapeHtml(localized(project, "title"));
-      const category = escapeHtml(localized(project, "category"));
-      const description = escapeHtml(localized(project, "description"));
-      const result = escapeHtml(localized(project, "result"));
-      const repository = project.repository ? escapeHtml(project.repository) : "";
-      const live = project.live ? escapeHtml(project.live) : "";
-      const areas = escapeHtml(project.areas.join(" "));
-      const featured = project.featured ? " featured" : "";
-      const badge = project.ci
-        ? `<img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">`
-        : "";
-
-      const flowSteps = currentLanguage === "en" && project.flowEn ? project.flowEn : project.flow;
-      const flow = flowSteps
-        .map(step => `<span>${escapeHtml(step)}</span>`)
-        .join('<i class="arrow" aria-hidden="true">→</i>');
-
-      const tags = project.technologies
-        .map(technology => `<span>${escapeHtml(technology)}</span>`)
-        .join("");
-
-      const liveButton = project.live
-        ? `
-            <a
-              class="btn btn-ghost"
-              href="${live}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive></span> ↗
-            </a>
-            `
-        : "";
-
-      const repositoryButton = repository
-        ? `
-            <a
-              class="btn btn-primary"
-              href="${repository}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo></span> ↗
-            </a>
-            `
-        : "";
-
-      return `
-        <article class="project glass${featured}" data-areas="${areas}">
-          <small>${category}</small>
-
-          <h3>${title}</h3>
-
-          <div class="flow">${flow}</div>
-
-          <p>${description}</p>
-
-          <span class="metric">
-            ${result}
-          </span>
-
-          <div class="tags">
-            ${tags}
-          </div>
-
-          ${badge}
-
-          <div class="project-actions">
-            ${repositoryButton}
-            ${liveButton}
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
-  // Refresh translated button labels after rebuild
-  document.querySelectorAll<HTMLElement>("[data-btnrepo]").forEach(element => {
-    element.textContent = selectedCopy.viewRepo;
-  });
-  document.querySelectorAll<HTMLElement>("[data-btnlive]").forEach(element => {
-    element.textContent = selectedCopy.viewDemo;
-  });
-
+  container.innerHTML = projectsHtml(currentLanguage);
   applyProjectFilter(currentFilter);
 }
 
 function renderServices() {
   const container = document.getElementById("servicesGrid");
   if (!container) return;
-
-  container.innerHTML = services
-    .map(service => {
-      const title = escapeHtml(localized(service, "title"));
-      const description = escapeHtml(localized(service, "description"));
-      const items = (currentLanguage === "en" && service.itemsEn ? service.itemsEn : service.items)
-        .map(item => `<li>✓ ${escapeHtml(item)}</li>`)
-        .join("");
-
-      return `
-        <article class="service glass">
-          <div class="service-icon">
-            ${escapeHtml(service.icon)}
-          </div>
-
-          <h3>${title}</h3>
-
-          <p>${description}</p>
-
-          <ul>
-            ${items}
-          </ul>
-        </article>
-      `;
-    })
-    .join("");
+  container.innerHTML = servicesHtml(currentLanguage);
 }
 
 function renderCases() {
   const container = document.getElementById("casesGrid");
   if (!container) return;
-
-  const selectedCopy = copy[currentLanguage];
-
-  container.innerHTML = caseStudies
-    .map(item => {
-      const title = escapeHtml(localized(item, "title"));
-      const challenge = escapeHtml(localized(item, "challenge"));
-      const approach = escapeHtml(localized(item, "approach"));
-      const result = escapeHtml(localized(item, "result"));
-      const tech = item.technologies
-        .map(t => `<span>${escapeHtml(t)}</span>`)
-        .join("");
-
-      return `
-        <article class="case glass">
-          <h3>${title}</h3>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseProblem)}</span>
-            <p>${challenge}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseApproach)}</span>
-            <p>${approach}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseResult)}</span>
-            <p>${result}</p>
-          </div>
-
-          <div class="tags">${tech}</div>
-        </article>
-      `;
-    })
-    .join("");
+  container.innerHTML = casesHtml(currentLanguage);
 }
 
 
-function setLanguage(language: string): void {
+function setLanguage(language: string, renderCards = true): void {
   if (!isLang(language)) return;
 
   currentLanguage = language;
@@ -306,18 +137,14 @@ function setLanguage(language: string): void {
     mobileMenu.setAttribute("aria-label", selectedCopy.menuLabel);
   }
 
-  renderProjects();
-  renderServices();
-  renderCases();
+  // No carregamento em PT os cards já vêm pré-renderizados no HTML;
+  // o JS só re-renderiza ao trocar de idioma (ou se o HTML vier vazio).
+  if (renderCards) {
+    renderProjects();
+    renderServices();
+    renderCases();
+  }
   updateMenuButtonLabel();
-
-  document.querySelectorAll<HTMLElement>("[data-btnrepo]").forEach(element => {
-    element.textContent = selectedCopy.viewRepo;
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-btnlive]").forEach(element => {
-    element.textContent = selectedCopy.viewDemo;
-  });
 
   const backBtn = document.querySelector<HTMLElement>(".back-to-top");
   if (backBtn) backBtn.setAttribute("aria-label", selectedCopy.backToTop);
@@ -434,8 +261,10 @@ function setupContactForm() {
   form.addEventListener("submit", event => {
     const liveCopy = copy[currentLanguage];
     const action = form.getAttribute("action") || "";
+    const accessKey = form.querySelector<HTMLInputElement>('input[name="access_key"]')?.value ?? "";
+    const keyConfigured = accessKey.trim() !== "" && !accessKey.includes("COLE_SUA_CHAVE");
 
-    if (!action.trim()) {
+    if (!action.trim() || !keyConfigured) {
       event.preventDefault();
 
       const formData = new FormData(form);
@@ -624,6 +453,21 @@ function copyEmail() {
   );
 }
 
+function setupCopyEmailButton(): void {
+  const button = document.getElementById("copyEmailBtn");
+  if (!button) return;
+
+  let timer: number | undefined;
+  button.addEventListener("click", () => {
+    copyEmail();
+    button.textContent = copy[currentLanguage].emailCopiedBtn;
+    window.clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      button.textContent = copy[currentLanguage].copyEmailBtn;
+    }, 2000);
+  });
+}
+
 function downloadResume(version: string): void {
   const link = document.createElement("a");
   link.href = `assets/curriculo-sergio-meyer-${version}.pdf`;
@@ -639,6 +483,7 @@ function getCommands() {
     { label: c.cmdProjects, run: () => scrollToSection("portfolio") },
     { label: c.cmdOss, run: () => scrollToSection("opensource") },
     { label: c.cmdCases, run: () => scrollToSection("cases") },
+    { label: c.cmdCapabilities, run: () => scrollToSection("capabilities") },
     { label: c.cmdContact, run: () => scrollToSection("contact") },
     { label: c.cmdFilterData, run: () => { applyProjectFilter("data"); scrollToSection("portfolio"); } },
     { label: c.cmdFilterSoftware, run: () => { applyProjectFilter("software"); scrollToSection("portfolio"); } },
@@ -761,8 +606,9 @@ function setupCommandPalette(): void {
   });
 }
 
-renderSkills();
-setLanguage(currentLanguage);
+if (!document.querySelector("#skills .skill")) renderSkills();
+const hasPrerender = document.querySelector("#projects article") !== null;
+setLanguage(currentLanguage, !hasPrerender || currentLanguage !== "br");
 
 setupLanguageButtons();
 setupProjectFilters();
@@ -771,6 +617,7 @@ setupSpotlight();
 setupCommandPalette();
 setupMobileMenu();
 setupContactForm();
+setupCopyEmailButton();
 setupScrollSpy();
 setupBackToTop();
 

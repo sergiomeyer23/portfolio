@@ -44,6 +44,8 @@ export interface CaseStudy {
   result: string;
   resultEn: string;
   technologies: string[];
+  flow: string[];
+  flowEn?: string[];
 }
 
 export interface DagBudget {

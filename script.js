@@ -35,12 +35,12 @@
       skipLink: "Pular para o conte\xFAdo",
       mainNavLabel: "Navega\xE7\xE3o principal",
       languageLabel: "Idioma",
-      available: "#OPENTOWORK \u2022 Remoto ou Cascavel/PR",
+      available: "Dispon\xEDvel para vagas remotas \u2022 Brasil / Mundo",
       navHome: "In\xEDcio",
       navAbout: "Sobre",
       navPortfolio: "Projetos",
       navCases: "Estudos de caso",
-      navServices: "Servi\xE7os",
+      navServices: "Capacidades",
       navContact: "Contato",
       menuOpen: "Abrir menu",
       menuLabel: "Menu de navega\xE7\xE3o",
@@ -48,25 +48,24 @@
       heroTitle: "DATA & SOFTWARE ENGINEER.",
       tagline: "Dado confi\xE1vel, c\xF3digo testado, decis\xE3o mais r\xE1pida.",
       heroDescription: "Sou engenheiro de dados e de software. Construo pipelines em Python e SQL e APIs em Java e TypeScript, sempre com testes automatizados e CI rodando a cada push.",
-      ctaProjects: "VEJA MEUS PROJETOS",
+      ctaProjects: "Ver projetos",
       ctaContact: "Fale comigo",
-      downloadCv: "Baixar curr\xEDculo",
       heroStatLabel1: "PRs no MotherML (Bayer)",
       heroStatLabel2: "pedidos reais analisados",
       heroStatLabel3: "shards de coleta paralela",
-      bubbleValue: "CI/CD",
-      bubbleLabel: "Testes automatizados",
+      bubbleValue: "2 PRs",
+      bubbleLabel: "MotherML (Bayer)",
       aboutEyebrow: "Sobre mim",
-      aboutTitle: "Da an\xE1lise comercial \xE0 engenharia de dados.",
-      aboutText1: "Sou S\xE9rgio Meyer, profissional de an\xE1lise comercial e intelig\xEAncia de vendas com experi\xEAncia em FMCG, distribui\xE7\xE3o e varejo. Atuei com gest\xE3o anal\xEDtica de uma carteira de 4.000 clientes ativos e suporte estrat\xE9gico para uma equipe de 50 vendedores.",
-      aboutText2: "Hoje trabalho com engenharia de dados e desenvolvimento: ETL, Python, SQL, Pandas e PostgreSQL de um lado; Java com Spring Boot, TypeScript e React do outro. Tudo com testes automatizados e CI/CD.",
-      aboutText3: "Isso me d\xE1 uma vantagem pr\xE1tica: entendo o problema comercial por tr\xE1s do dado, da execu\xE7\xE3o em loja ao comportamento do shopper, e construo a solu\xE7\xE3o de ponta a ponta.",
+      aboutTitle: "Engenharia de dados e software, com cabe\xE7a de neg\xF3cio.",
+      aboutText1: "Sou S\xE9rgio Meyer, engenheiro de dados e de software. Construo pipelines de ETL em Python e SQL, audito bancos de dados e desenvolvo sistemas backend e full-stack com Java, Spring Boot, TypeScript e React.",
+      aboutText2: "Antes da engenharia, trabalhei com an\xE1lise comercial e intelig\xEAncia de vendas em FMCG, distribui\xE7\xE3o e varejo: gest\xE3o anal\xEDtica de uma carteira de 4.000 clientes ativos e suporte estrat\xE9gico a uma equipe de 50 vendedores.",
+      aboutText3: "\xC9 esse hist\xF3rico que me d\xE1 vantagem pr\xE1tica: entendo o problema comercial por tr\xE1s do dado, da execu\xE7\xE3o em loja ao comportamento do shopper, e construo a solu\xE7\xE3o de ponta a ponta.",
       mini1: "pipelines automatizados",
       mini2: "extra\xE7\xE3o e an\xE1lise",
       mini3: "APIs e interfaces",
       skillsTitle: "Skills & Ferramentas",
       projectsEyebrow: "Portfolio",
-      projectsTitle: "Projetos com c\xF3digo, testes e CI no ar.",
+      projectsTitle: "Projetos publicados, com c\xF3digo para conferir.",
       projectsDescription: "Pipelines, APIs e an\xE1lises publicados no GitHub. Filtre por \xE1rea para ver s\xF3 o que interessa.",
       filterGroupLabel: "Filtrar projetos por \xE1rea",
       filterAll: "Todos",
@@ -86,6 +85,7 @@
       cmdProjects: "Ir para Projetos",
       cmdOss: "Ir para Open Source",
       cmdCases: "Ir para Estudos de caso",
+      cmdCapabilities: "Ir para Capacidades",
       cmdContact: "Ir para Contato",
       cmdFilterData: "Filtrar projetos: Data & Analytics",
       cmdFilterSoftware: "Filtrar projetos: Software & Backend",
@@ -101,21 +101,24 @@
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "Status do CI",
       toastEmailCopied: "E-mail copiado.",
+      copyEmailBtn: "Copiar e-mail",
+      emailCopiedBtn: "Copiado!",
       toastEmailManual: "N\xE3o foi poss\xEDvel copiar. O e-mail \xE9 sergio.gabriel.meyer10@gmail.com",
-      servicesEyebrow: "Servi\xE7os",
-      servicesTitle: "O que posso construir para voc\xEA.",
-      servicesDescription: "Da coleta do dado \xE0 API e ao dashboard: a camada de dados e a de aplica\xE7\xE3o, com testes e integra\xE7\xE3o cont\xEDnua.",
+      servicesEyebrow: "Capacidades",
+      servicesTitle: "O que eu levo para um time de engenharia.",
+      servicesDescription: "Da coleta do dado \xE0 API e ao dashboard: a camada de dados e a de aplica\xE7\xE3o, com testes automatizados em cada entrega.",
       casesEyebrow: "Estudos de caso",
       casesTitle: "De problema a decis\xE3o.",
       casesDescription: "Problemas reais, a abordagem que usei e o resultado.",
       caseProblem: "Problema",
-      caseApproach: "Abordagem",
+      caseApproach: "Arquitetura e decis\xF5es",
+      caseDiagram: "Diagrama de arquitetura",
       caseResult: "Resultado",
       contactEyebrow: "Contato",
-      contactTitle: "Tem um problema de dados ou uma automa\xE7\xE3o para tirar do papel?",
-      contactDescription: "Conte o desafio. O formul\xE1rio abre o seu e-mail com a mensagem pronta para enviar.",
+      contactTitle: "Procurando um engenheiro de dados e software para o seu time?",
+      contactDescription: "Mande uma mensagem pelo formul\xE1rio \u2014 ela chega direto no meu e-mail. Se preferir, copie o endere\xE7o ao lado.",
       contact1: "Cascavel, Paran\xE1, Brasil",
-      contact2: "Portugu\xEAs nativo \u2022 Ingl\xEAs B1",
+      contact2: "Portugu\xEAs (nativo) \u2022 Ingl\xEAs (profici\xEAncia profissional)",
       contact3: "Aberto a oportunidades remotas",
       name: "Nome",
       email: "E-mail",
@@ -139,12 +142,12 @@
       skipLink: "Skip to content",
       mainNavLabel: "Main navigation",
       languageLabel: "Language",
-      available: "#OPENTOWORK \u2022 Remote or Cascavel/PR",
+      available: "Available for Remote Roles \u2022 Brazil / Worldwide",
       navHome: "Home",
       navAbout: "About",
       navPortfolio: "Portfolio",
       navCases: "Case studies",
-      navServices: "Services",
+      navServices: "Core Capabilities",
       navContact: "Contact",
       menuOpen: "Open menu",
       menuLabel: "Navigation menu",
@@ -152,25 +155,24 @@
       heroTitle: "DATA & SOFTWARE ENGINEER.",
       tagline: "Reliable data, tested code, faster decisions.",
       heroDescription: "I am a data and software engineer. I build pipelines in Python and SQL and APIs in Java and TypeScript, always with automated tests and CI running on every push.",
-      ctaProjects: "VIEW MY PROJECTS",
-      ctaContact: "Contact me",
-      downloadCv: "Download r\xE9sum\xE9",
+      ctaProjects: "View Projects",
+      ctaContact: "Contact",
       heroStatLabel1: "PRs in MotherML (Bayer)",
       heroStatLabel2: "real orders analyzed",
       heroStatLabel3: "parallel collection shards",
-      bubbleValue: "CI/CD",
-      bubbleLabel: "Automated tests",
+      bubbleValue: "2 PRs",
+      bubbleLabel: "MotherML (Bayer)",
       aboutEyebrow: "About me",
-      aboutTitle: "From commercial analytics to data engineering.",
-      aboutText1: "I am S\xE9rgio Meyer, a sales intelligence and commercial analytics professional with experience across FMCG, distribution, and retail. I managed analytical routines for a 4,000-customer portfolio and supported a 50-person sales team.",
-      aboutText2: "Today I work in data engineering and development: ETL, Python, SQL, Pandas and PostgreSQL on one side; Java with Spring Boot, TypeScript and React on the other. All with automated tests and CI/CD.",
-      aboutText3: "That gives me a practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
+      aboutTitle: "Data and software engineering, grounded in the business.",
+      aboutText1: "I'm S\xE9rgio Meyer, a data and software engineer. I build ETL pipelines in Python and SQL, audit databases, and develop backend and full-stack systems with Java, Spring Boot, TypeScript, and React.",
+      aboutText2: "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail \u2014 managing the analytical routines for a 4,000-customer portfolio and supporting a 50-person sales team.",
+      aboutText3: "That background is my practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
       mini1: "automated pipelines",
       mini2: "extraction & analysis",
       mini3: "APIs and interfaces",
       skillsTitle: "Skills & Tools",
       projectsEyebrow: "Portfolio",
-      projectsTitle: "Projects with code, tests and CI to back them up.",
+      projectsTitle: "Published projects, with code you can inspect.",
       projectsDescription: "Pipelines, APIs and analyses published on GitHub. Filter by area to see only what matters to you.",
       filterGroupLabel: "Filter projects by area",
       filterAll: "All",
@@ -190,6 +192,7 @@
       cmdProjects: "Go to Projects",
       cmdOss: "Go to Open Source",
       cmdCases: "Go to Case studies",
+      cmdCapabilities: "Go to Core Capabilities",
       cmdContact: "Go to Contact",
       cmdFilterData: "Filter projects: Data & Analytics",
       cmdFilterSoftware: "Filter projects: Software & Backend",
@@ -205,21 +208,24 @@
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "CI status",
       toastEmailCopied: "Email copied.",
+      copyEmailBtn: "Copy Email",
+      emailCopiedBtn: "Copied!",
       toastEmailManual: "Could not copy. The email is sergio.gabriel.meyer10@gmail.com",
-      servicesEyebrow: "Services",
-      servicesTitle: "What I can build for you.",
-      servicesDescription: "From data collection to API to dashboard: the data layer and the application layer, with tests and continuous integration.",
+      servicesEyebrow: "Core Capabilities",
+      servicesTitle: "What I bring to an engineering team.",
+      servicesDescription: "From data collection to APIs and dashboards: the data layer and the application layer, with automated tests in every delivery.",
       casesEyebrow: "Case studies",
       casesTitle: "From problem to decision.",
       casesDescription: "Real problems, the approach I took and the result.",
       caseProblem: "Problem",
-      caseApproach: "Approach",
+      caseApproach: "Architecture & Decisions",
+      caseDiagram: "Architecture diagram",
       caseResult: "Result",
       contactEyebrow: "Contact",
-      contactTitle: "Got a data problem or an automation to get off the ground?",
-      contactDescription: "Tell me the challenge. The form opens your email with the message ready to send.",
+      contactTitle: "Looking for a data and software engineer for your team?",
+      contactDescription: "Send a message through the form \u2014 it lands straight in my inbox. Or copy the email address beside it.",
       contact1: "Cascavel, Paran\xE1, Brazil",
-      contact2: "Native Portuguese \u2022 English B1",
+      contact2: "Portuguese (Native) \u2022 English (Professional Working Proficiency)",
       contact3: "Open to remote opportunities",
       name: "Name",
       email: "Email",
@@ -360,8 +366,8 @@
       categoryEn: "Data Engineering & Quantitative Finance",
       description: "Pipeline ETL modular que extrai demonstrativos regulat\xF3rios da CVM e cota\xE7\xF5es do Yahoo Finance para a WEG (WEGE3.SA), calcula m\xFAltiplos fundamentalistas e roda valuation por Fluxo de Caixa Descontado (DCF). Publica um dashboard interativo e aceita execu\xE7\xE3o determin\xEDstica com --mock e --live.",
       descriptionEn: "Modular ETL pipeline that extracts regulatory statements from CVM and quotes from Yahoo Finance for WEG (WEGE3.SA), computes fundamental multiples and runs a Discounted Cash Flow (DCF) valuation. It publishes an interactive dashboard and supports deterministic runs with --mock and --live.",
-      result: "ETL + DCF \u2022 Modos --mock e --live",
-      resultEn: "ETL + DCF \u2022 --mock and --live modes",
+      result: "DCF reproduz\xEDvel: --mock determin\xEDstico, --live com dados reais",
+      resultEn: "Reproducible DCF: deterministic --mock, --live with real data",
       technologies: ["Python", "Pandas", "Streamlit", "Pytest", "GitHub Actions"],
       repository: "https://github.com/sergiomeyer23/weg_equity_pipeline",
       ci: "https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI",
@@ -377,10 +383,11 @@
       categoryEn: "Open Source & Machine Learning",
       description: 'Contribui\xE7\xF5es para o framework de Machine Learning em Python mantido pelo grupo Bayer, usado em predi\xE7\xE3o de propriedades moleculares e dados de transcript\xF4mica. O PR #91 corrige um bug no registro de modelos: o nome do algoritmo era derivado com str.lstrip, que remove caracteres e n\xE3o um prefixo, ent\xE3o um m\xF3dulo como m_mlp virava "lp" e n\xE3o era encontrado. Inclu\xED testes de regress\xE3o. O PR #106 adiciona um transformer que agrupa compostos por scaffold de Murcko na valida\xE7\xE3o cruzada, evitando vazamento de dados entre mol\xE9culas parecidas.',
       descriptionEn: 'Contributions to the Python Machine Learning framework maintained by the Bayer group, used for molecular property prediction and transcriptomics data. PR #91 fixes a bug in the model registry: the algorithm name was derived with str.lstrip, which strips characters instead of a prefix, so a module like m_mlp became "lp" and could not be found. I added regression tests. PR #106 adds a transformer that groups compounds by Murcko scaffold in cross-validation, preventing data leakage between similar molecules.',
-      result: "PR #91 e PR #106 \u2022 Bayer-Group/MotherML",
-      resultEn: "PR #91 and PR #106 \u2022 Bayer-Group/MotherML",
+      result: "2 PRs com testes de regress\xE3o \u2022 Bayer-Group",
+      resultEn: "2 PRs with regression tests \u2022 Bayer-Group",
       technologies: ["Python", "Scikit-Learn", "RDKit", "Cross-validation"],
       repository: "https://github.com/Bayer-Group/MotherML",
+      ci: "https://github.com/Bayer-Group/MotherML/actions/workflows/workflow.yml/badge.svg",
       areas: ["oss", "data"],
       featured: true,
       flow: ["PR #91 Registry fix", "PR #106 Scaffold CV"]
@@ -441,7 +448,9 @@
       approachEn: "Pipeline over 9 CSVs with Parquet cache, 20 analysis functions and a 6-tab Streamlit dashboard (seasonality, Pareto, freight, delays, satisfaction).",
       result: "Base anal\xEDtica reutiliz\xE1vel + Pareto visual por vendedor e categoria.",
       resultEn: "Reusable analytics base + visual Pareto by seller and category.",
-      technologies: ["Python", "Pandas", "Plotly", "Streamlit"]
+      technologies: ["Python", "Pandas", "Plotly", "Streamlit"],
+      flow: ["9 CSVs", "Cache Parquet", "20 fun\xE7\xF5es de an\xE1lise", "Dashboard Streamlit"],
+      flowEn: ["9 CSVs", "Parquet cache", "20 analysis functions", "Streamlit dashboard"]
     },
     {
       title: "Mercavel \u2014 Comparador de Pre\xE7os",
@@ -452,7 +461,9 @@
       approachEn: "Automated daily collection from the markets' public catalog APIs, storing the collection date and offer link; site with a per-market table, category averages and a compared basket.",
       result: "Compara\xE7\xE3o real e audit\xE1vel entre m\xFAltiplos mercados.",
       resultEn: "Real, auditable comparison across multiple markets.",
-      technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase"]
+      technologies: ["Next.js", "React", "TypeScript", "Tailwind", "Supabase"],
+      flow: ["APIs p\xFAblicas dos mercados", "Coleta di\xE1ria", "Supabase", "Tabela + cesta comparada"],
+      flowEn: ["Markets' public APIs", "Daily collection", "Supabase", "Table + compared basket"]
     },
     {
       title: "Mangos \u2014 Gest\xE3o de Caixa com IA",
@@ -463,7 +474,9 @@
       approachEn: "Natural-language input turned into structured entries; deterministic, tested calculations (28 self-tests) with the LLM limited to extraction/wording.",
       result: "Funciona offline mesmo sem IA e sugere pre\xE7o por produto.",
       resultEn: "Works offline without AI and suggests a price per product.",
-      technologies: ["JavaScript", "Google Gemini", "Chart.js", "localStorage"]
+      technologies: ["JavaScript", "Google Gemini", "Chart.js", "localStorage"],
+      flow: ["Texto livre", "LLM extrai", "C\xE1lculo determin\xEDstico", "Diagn\xF3stico e pre\xE7o sugerido"],
+      flowEn: ["Free text", "LLM extracts", "Deterministic math", "Diagnosis and suggested price"]
     },
     {
       title: "Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
@@ -474,9 +487,129 @@
       approachEn: "Each attempt goes into a SQLite journal before the printer is called, and an OS-level lock prevents two runs at once. The day only becomes ok when the job leaves the queue. If the outcome can't be confirmed it stays unknown and only a person decides whether to reprint.",
       result: "Falhas viram alertas em vez de sil\xEAncio. Testado com inje\xE7\xE3o de falhas e contra uma fila de impress\xE3o real do Windows no CI.",
       resultEn: "Failures become alerts instead of silence. Tested with fault injection and against a real Windows print queue in CI.",
-      technologies: ["Python", "SQLite", "PowerShell", "GitHub Actions"]
+      technologies: ["Python", "SQLite", "PowerShell", "GitHub Actions"],
+      flow: ["Relat\xF3rio PDF", "Di\xE1rio SQLite + lock", "Fila de impress\xE3o", "Confirma\xE7\xE3o ou unknown"],
+      flowEn: ["PDF report", "SQLite journal + lock", "Print queue", "Confirmation or unknown"]
     }
   ];
+
+  // src/render.ts
+  function escapeHtml(value) {
+    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function localized(lang, item, field) {
+    const record = item;
+    if (lang === "en") {
+      const english = record[`${field}En`];
+      if (typeof english === "string" && english) return english;
+    }
+    return String(record[field] ?? "");
+  }
+  function skillsHtml() {
+    return skills.map((skill) => `<span class="skill">${escapeHtml(skill)}</span>`).join("\n          ");
+  }
+  function projectsHtml(lang) {
+    const selectedCopy = copy[lang];
+    return projects.map((project) => {
+      const title = escapeHtml(localized(lang, project, "title"));
+      const category = escapeHtml(localized(lang, project, "category"));
+      const description = escapeHtml(localized(lang, project, "description"));
+      const result = escapeHtml(localized(lang, project, "result"));
+      const repository = project.repository ? escapeHtml(project.repository) : "";
+      const live = project.live ? escapeHtml(project.live) : "";
+      const areas = escapeHtml(project.areas.join(" "));
+      const featured = project.featured ? " featured" : "";
+      const badge = project.ci ? `
+          <img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">` : "";
+      const flowSteps = lang === "en" && project.flowEn ? project.flowEn : project.flow;
+      const flow = flowSteps.map((step) => `<span>${escapeHtml(step)}</span>`).join('<i class="arrow" aria-hidden="true">\u2192</i>');
+      const tags = project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join("");
+      const liveButton = project.live ? `
+            <a
+              class="btn btn-ghost"
+              href="${live}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-btnlive>${escapeHtml(selectedCopy.viewDemo)}</span> \u2197
+            </a>` : "";
+      const repositoryButton = repository ? `
+            <a
+              class="btn btn-primary"
+              href="${repository}"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span data-btnrepo>${escapeHtml(selectedCopy.viewRepo)}</span> \u2197
+            </a>` : "";
+      return `<article class="project glass${featured}" data-areas="${areas}">
+          <small>${category}</small>
+
+          <h3>${title}</h3>
+
+          <div class="flow">${flow}</div>
+
+          <p>${description}</p>
+
+          <span class="metric">${result}</span>
+
+          <div class="tags">${tags}</div>${badge}
+
+          <div class="project-actions">${repositoryButton}${liveButton}
+          </div>
+        </article>`;
+    }).join("\n        ");
+  }
+  function servicesHtml(lang) {
+    return services.map((service) => {
+      const title = escapeHtml(localized(lang, service, "title"));
+      const description = escapeHtml(localized(lang, service, "description"));
+      const items = (lang === "en" && service.itemsEn ? service.itemsEn : service.items).map((item) => `<li>\u2713 ${escapeHtml(item)}</li>`).join("");
+      return `<article class="service glass">
+          <div class="service-icon">${escapeHtml(service.icon)}</div>
+
+          <h3>${title}</h3>
+
+          <p>${description}</p>
+
+          <ul>${items}</ul>
+        </article>`;
+    }).join("\n        ");
+  }
+  function casesHtml(lang) {
+    const selectedCopy = copy[lang];
+    return caseStudies.map((item) => {
+      const title = escapeHtml(localized(lang, item, "title"));
+      const challenge = escapeHtml(localized(lang, item, "challenge"));
+      const approach = escapeHtml(localized(lang, item, "approach"));
+      const result = escapeHtml(localized(lang, item, "result"));
+      const tech = item.technologies.map((t) => `<span>${escapeHtml(t)}</span>`).join("");
+      const flowSteps = lang === "en" && item.flowEn ? item.flowEn : item.flow;
+      const diagram = flowSteps.map((step) => `<li>${escapeHtml(step)}</li>`).join('<li class="case-flow-arrow" aria-hidden="true">\u2192</li>');
+      return `<article class="case glass">
+          <h3>${title}</h3>
+
+          <ol class="case-flow" aria-label="${escapeHtml(selectedCopy.caseDiagram)}: ${title}">${diagram}</ol>
+
+          <div class="case-block">
+            <span class="case-label">${escapeHtml(selectedCopy.caseProblem)}</span>
+            <p>${challenge}</p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">${escapeHtml(selectedCopy.caseApproach)}</span>
+            <p>${approach}</p>
+          </div>
+
+          <div class="case-block">
+            <span class="case-label">${escapeHtml(selectedCopy.caseResult)}</span>
+            <p>${result}</p>
+          </div>
+
+          <div class="tags">${tech}</div>
+        </article>`;
+    }).join("\n        ");
+  }
 
   // src/script.ts
   function readStoredLanguage() {
@@ -506,21 +639,10 @@
   }
   var storedLanguage = readStoredLanguage();
   var currentLanguage = isLang(storedLanguage) ? storedLanguage : "br";
-  function escapeHtml(value) {
-    return String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
-  }
-  function localized(item, field) {
-    const record = item;
-    if (currentLanguage === "en") {
-      const english = record[`${field}En`];
-      if (typeof english === "string" && english) return english;
-    }
-    return String(record[field] ?? "");
-  }
   function renderSkills() {
     const container = document.getElementById("skills");
     if (!container) return;
-    container.innerHTML = skills.map((skill) => `<span class="skill">${escapeHtml(skill)}</span>`).join("");
+    container.innerHTML = skillsHtml();
   }
   var currentFilter = "all";
   function applyProjectFilter(filter) {
@@ -536,134 +658,20 @@
   function renderProjects() {
     const container = document.getElementById("projects");
     if (!container) return;
-    const selectedCopy = copy[currentLanguage];
-    container.innerHTML = projects.map((project) => {
-      const title = escapeHtml(localized(project, "title"));
-      const category = escapeHtml(localized(project, "category"));
-      const description = escapeHtml(localized(project, "description"));
-      const result = escapeHtml(localized(project, "result"));
-      const repository = project.repository ? escapeHtml(project.repository) : "";
-      const live = project.live ? escapeHtml(project.live) : "";
-      const areas = escapeHtml(project.areas.join(" "));
-      const featured = project.featured ? " featured" : "";
-      const badge = project.ci ? `<img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">` : "";
-      const flowSteps = currentLanguage === "en" && project.flowEn ? project.flowEn : project.flow;
-      const flow = flowSteps.map((step) => `<span>${escapeHtml(step)}</span>`).join('<i class="arrow" aria-hidden="true">\u2192</i>');
-      const tags = project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join("");
-      const liveButton = project.live ? `
-            <a
-              class="btn btn-ghost"
-              href="${live}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive></span> \u2197
-            </a>
-            ` : "";
-      const repositoryButton = repository ? `
-            <a
-              class="btn btn-primary"
-              href="${repository}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo></span> \u2197
-            </a>
-            ` : "";
-      return `
-        <article class="project glass${featured}" data-areas="${areas}">
-          <small>${category}</small>
-
-          <h3>${title}</h3>
-
-          <div class="flow">${flow}</div>
-
-          <p>${description}</p>
-
-          <span class="metric">
-            ${result}
-          </span>
-
-          <div class="tags">
-            ${tags}
-          </div>
-
-          ${badge}
-
-          <div class="project-actions">
-            ${repositoryButton}
-            ${liveButton}
-          </div>
-        </article>
-      `;
-    }).join("");
-    document.querySelectorAll("[data-btnrepo]").forEach((element) => {
-      element.textContent = selectedCopy.viewRepo;
-    });
-    document.querySelectorAll("[data-btnlive]").forEach((element) => {
-      element.textContent = selectedCopy.viewDemo;
-    });
+    container.innerHTML = projectsHtml(currentLanguage);
     applyProjectFilter(currentFilter);
   }
   function renderServices() {
     const container = document.getElementById("servicesGrid");
     if (!container) return;
-    container.innerHTML = services.map((service) => {
-      const title = escapeHtml(localized(service, "title"));
-      const description = escapeHtml(localized(service, "description"));
-      const items = (currentLanguage === "en" && service.itemsEn ? service.itemsEn : service.items).map((item) => `<li>\u2713 ${escapeHtml(item)}</li>`).join("");
-      return `
-        <article class="service glass">
-          <div class="service-icon">
-            ${escapeHtml(service.icon)}
-          </div>
-
-          <h3>${title}</h3>
-
-          <p>${description}</p>
-
-          <ul>
-            ${items}
-          </ul>
-        </article>
-      `;
-    }).join("");
+    container.innerHTML = servicesHtml(currentLanguage);
   }
   function renderCases() {
     const container = document.getElementById("casesGrid");
     if (!container) return;
-    const selectedCopy = copy[currentLanguage];
-    container.innerHTML = caseStudies.map((item) => {
-      const title = escapeHtml(localized(item, "title"));
-      const challenge = escapeHtml(localized(item, "challenge"));
-      const approach = escapeHtml(localized(item, "approach"));
-      const result = escapeHtml(localized(item, "result"));
-      const tech = item.technologies.map((t) => `<span>${escapeHtml(t)}</span>`).join("");
-      return `
-        <article class="case glass">
-          <h3>${title}</h3>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseProblem)}</span>
-            <p>${challenge}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseApproach)}</span>
-            <p>${approach}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseResult)}</span>
-            <p>${result}</p>
-          </div>
-
-          <div class="tags">${tech}</div>
-        </article>
-      `;
-    }).join("");
+    container.innerHTML = casesHtml(currentLanguage);
   }
-  function setLanguage(language) {
+  function setLanguage(language, renderCards = true) {
     if (!isLang(language)) return;
     currentLanguage = language;
     storeLanguage(language);
@@ -697,16 +705,12 @@
     if (mobileMenu) {
       mobileMenu.setAttribute("aria-label", selectedCopy.menuLabel);
     }
-    renderProjects();
-    renderServices();
-    renderCases();
+    if (renderCards) {
+      renderProjects();
+      renderServices();
+      renderCases();
+    }
     updateMenuButtonLabel();
-    document.querySelectorAll("[data-btnrepo]").forEach((element) => {
-      element.textContent = selectedCopy.viewRepo;
-    });
-    document.querySelectorAll("[data-btnlive]").forEach((element) => {
-      element.textContent = selectedCopy.viewDemo;
-    });
     const backBtn = document.querySelector(".back-to-top");
     if (backBtn) backBtn.setAttribute("aria-label", selectedCopy.backToTop);
     document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language } }));
@@ -800,7 +804,9 @@
     form.addEventListener("submit", (event) => {
       const liveCopy = copy[currentLanguage];
       const action = form.getAttribute("action") || "";
-      if (!action.trim()) {
+      const accessKey = form.querySelector('input[name="access_key"]')?.value ?? "";
+      const keyConfigured = accessKey.trim() !== "" && !accessKey.includes("COLE_SUA_CHAVE");
+      if (!action.trim() || !keyConfigured) {
         event.preventDefault();
         const formData = new FormData(form);
         const name = formData.get("name") || "Novo lead";
@@ -943,6 +949,19 @@
       () => showToast(selectedCopy.toastEmailManual)
     );
   }
+  function setupCopyEmailButton() {
+    const button = document.getElementById("copyEmailBtn");
+    if (!button) return;
+    let timer;
+    button.addEventListener("click", () => {
+      copyEmail();
+      button.textContent = copy[currentLanguage].emailCopiedBtn;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        button.textContent = copy[currentLanguage].copyEmailBtn;
+      }, 2e3);
+    });
+  }
   function downloadResume(version) {
     const link = document.createElement("a");
     link.href = `assets/curriculo-sergio-meyer-${version}.pdf`;
@@ -957,6 +976,7 @@
       { label: c.cmdProjects, run: () => scrollToSection("portfolio") },
       { label: c.cmdOss, run: () => scrollToSection("opensource") },
       { label: c.cmdCases, run: () => scrollToSection("cases") },
+      { label: c.cmdCapabilities, run: () => scrollToSection("capabilities") },
       { label: c.cmdContact, run: () => scrollToSection("contact") },
       { label: c.cmdFilterData, run: () => {
         applyProjectFilter("data");
@@ -1065,8 +1085,9 @@
       if (event.target === root) close();
     });
   }
-  renderSkills();
-  setLanguage(currentLanguage);
+  if (!document.querySelector("#skills .skill")) renderSkills();
+  var hasPrerender = document.querySelector("#projects article") !== null;
+  setLanguage(currentLanguage, !hasPrerender || currentLanguage !== "br");
   setupLanguageButtons();
   setupProjectFilters();
   setupResumeMenus();
@@ -1074,6 +1095,7 @@
   setupCommandPalette();
   setupMobileMenu();
   setupContactForm();
+  setupCopyEmailButton();
   setupScrollSpy();
   setupBackToTop();
   window.portfolio = {

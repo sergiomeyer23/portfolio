@@ -207,7 +207,7 @@ The site includes:
 - Project showcase
 - Case studies section
 - Skills section
-- Services section
+- Core Capabilities section
 - Contact form
 - CV download
 - Mobile navigation
@@ -222,13 +222,13 @@ npx playwright install chromium
 npm run check
 ```
 
-`npm run check` runs the HTML, CSS and JavaScript checks plus the browser tests, including automated axe-core accessibility checks. These checks do not replace manual keyboard and screen-reader testing. Use `npm run lint` or `npm test` to run either part separately. The tests use a local server and intercept FormSubmit requests, so they never send a real message. If port 4173 is occupied, set `PORTFOLIO_TEST_PORT` to another port before running the tests. To use a compatible system Chromium instead of the Playwright download, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable.
+`npm run check` runs the HTML, CSS and JavaScript checks plus the browser tests, including automated axe-core accessibility checks. These checks do not replace manual keyboard and screen-reader testing. Use `npm run lint` or `npm test` to run either part separately. The tests use a local server and intercept Web3Forms requests, so they never send a real message. If port 4173 is occupied, set `PORTFOLIO_TEST_PORT` to another port before running the tests. To use a compatible system Chromium instead of the Playwright download, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to its executable.
 
 To serve the site locally, run `python3 -m http.server 8000` and open `http://localhost:8000`.
 
 ### Project data
 
-Projects, skills and services are defined as plain JavaScript arrays at the top of `script.js`. Adding a project means appending one object:
+Projects, skills, capabilities and case studies are defined in `src/data.ts`. `npm run build` bundles the TypeScript and pre-renders the cards (in Portuguese) into `index.html` between `prerender:*` marker comments, so search engines and recruiters see the content without JavaScript. Adding a project means appending one object:
 
 ```js
 {

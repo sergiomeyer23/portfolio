@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }, testInfo) => {
     const url = new URL(route.request().url());
     if (url.origin === localOrigin) {
       await route.continue();
-    } else if (url.hostname === "formsubmit.co") {
+    } else if (url.hostname === "api.web3forms.com") {
       await route.fulfill({
         status: 200,
         contentType: "text/html; charset=utf-8",
@@ -99,9 +99,11 @@ test("os projetos apontam para repositórios HTTPS e o currículo está disponí
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /assets\/og-image\.png$/);
 });
 
-test("o menu de currículo oferece as duas versões e fecha com Esc", async ({ page }) => {
+test("o menu de currículo fica só na nav, oferece as duas versões e fecha com Esc", async ({ page }) => {
   await page.goto("./");
-  const menu = page.locator(".hero .cv-menu");
+  await expect(page.locator(".hero .cv-menu")).toHaveCount(0);
+  await expect(page.locator(".hero .cta-row > a")).toHaveCount(2);
+  const menu = page.locator("header .cv-menu");
   const links = menu.locator("a");
 
   await expect(links.first()).toBeHidden();
@@ -288,8 +290,11 @@ test("valida o contato e envia apenas para o serviço simulado", async ({ page }
   await form.locator('textarea[name="message"]').fill("Mensagem simulada para os testes.");
   expect(await form.evaluate(element => element.checkValidity())).toBe(true);
 
+  await form.locator('input[name="access_key"]').evaluate(input => {
+    input.value = "chave-de-teste";
+  });
   const submission = page.waitForRequest(request =>
-    request.url().startsWith("https://formsubmit.co/") && request.method() === "POST"
+    request.url().startsWith("https://api.web3forms.com/submit") && request.method() === "POST"
   );
   await submit.click();
   const sentRequest = await submission;
@@ -298,6 +303,7 @@ test("valida o contato e envia apenas para o serviço simulado", async ({ page }
   expect(fields.get("name")).toBe("Pessoa de teste");
   expect(fields.get("email")).toBe("teste@example.com");
   expect(fields.get("message")).toBe("Mensagem simulada para os testes.");
+  expect(fields.get("access_key")).toBe("chave-de-teste");
   await expect(page.getByText("Envio simulado; nenhuma mensagem foi enviada.")).toBeVisible();
 });
 
@@ -471,7 +477,7 @@ test.describe("em telas móveis", () => {
 
     await expect(menu).toBeHidden();
     await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(page.getByRole("link", { name: "VEJA MEUS PROJETOS" })).toBeFocused();
+    await expect(page.getByRole("link", { name: "Ver projetos" })).toBeFocused();
   });
 
   test("fecha ao mudar para o layout de desktop", async ({ page }) => {
@@ -518,8 +524,13 @@ test.describe("sem JavaScript", () => {
     await page.goto("./");
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText("DATA & SOFTWARE ENGINEER");
+    // Cards pré-renderizados no HTML: visíveis mesmo sem JavaScript.
+    await expect(page.locator("#projects").getByRole("heading", { name: /Mercavel/ })).toBeVisible();
+    await expect(page.locator("#casesGrid article").first()).toBeVisible();
+    await expect(page.locator("#servicesGrid article").first()).toBeVisible();
+    await expect(page.locator("#skills .skill").first()).toBeVisible();
     await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
-    await expect(page.locator("#contactForm")).toHaveAttribute("action", /^https:\/\/formsubmit\.co\//);
+    await expect(page.locator("#contactForm")).toHaveAttribute("action", "https://api.web3forms.com/submit");
     await expect(page.locator("#contactForm")).toHaveAttribute("method", "POST");
   });
 });
@@ -739,4 +750,37 @@ test.describe("vitrine de engenharia", () => {
       expect(results.violations.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
     });
   }
+});
+
+test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-mail", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copied = "";
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: async text => { window.__copied = text; } }
+    });
+  });
+  await page.goto("./");
+
+  await expect(page.locator("body")).not.toContainText("#OPENTOWORK");
+  await expect(page.locator(".available")).toContainText("Disponível para vagas remotas • Brasil / Mundo");
+  await expect(page.locator("header .logo")).toContainText("SÉRGIO MEYER");
+  await expect(page.locator("footer")).toContainText("SÉRGIO MEYER");
+  await expect(page.locator("#capabilities")).toContainText("O que eu levo para um time de engenharia.");
+  await expect(page.locator(".nav-links a[href='#capabilities']")).toContainText("Capacidades");
+  await expect(page.locator("#contact")).toContainText("Português (nativo) • Inglês (proficiência profissional)");
+  await expect(page.locator("#contact")).not.toContainText("B1");
+  await expect(page.locator("#casesGrid .case-flow").first()).toBeVisible();
+  await expect(page.locator("#casesGrid")).toContainText("Arquitetura e decisões");
+
+  const copyButton = page.locator("#copyEmailBtn");
+  await expect(copyButton).toContainText("Copiar e-mail");
+  await copyButton.click();
+  await expect(copyButton).toContainText("Copiado!");
+  expect(await page.evaluate(() => window.__copied)).toBe("sergio.gabriel.meyer10@gmail.com");
+
+  await page.locator('.actions [data-lang="en"]').click();
+  await expect(page.locator(".available")).toContainText("Available for Remote Roles • Brazil / Worldwide");
+  await expect(page.locator("#capabilities")).toContainText("What I bring to an engineering team.");
+  await expect(page.locator("#contact")).toContainText("Portuguese (Native) • English (Professional Working Proficiency)");
+  await expect(page.locator("#casesGrid")).toContainText("Architecture & Decisions");
 });

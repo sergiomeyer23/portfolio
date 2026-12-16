@@ -19,7 +19,7 @@ export default [
     rules: js.configs.recommended.rules
   },
   {
-    files: ["eslint.config.mjs", "stylelint.config.mjs"],
+    files: ["eslint.config.mjs", "stylelint.config.mjs", "scripts/**/*.mjs"],
     languageOptions: {
       globals: globals.node,
       sourceType: "module"
