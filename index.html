@@ -319,7 +319,7 @@
           <li>
             <a
               class="pr glass"
-              href="https://github.com/Bayer-Group/MotherML"
+              href="https://github.com/Bayer-Group/MotherML/pull/91"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -330,7 +330,7 @@
           <li>
             <a
               class="pr glass"
-              href="https://github.com/Bayer-Group/MotherML"
+              href="https://github.com/Bayer-Group/MotherML/pull/106"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -491,11 +491,11 @@
           </span>
 
           <h2 data-i18n="projectsTitle">
-            Projetos publicados, com código para conferir.
+            Projetos que você pode abrir agora
           </h2>
 
           <p data-i18n="projectsDescription">
-            Pipelines, APIs e análises publicados no GitHub. Filtre por área para ver só o que interessa.
+            Demo primeiro. Código, testes e decisões de arquitetura logo atrás, para quem quiser auditar.
           </p>
 
         </div>
@@ -507,13 +507,14 @@
         <div
           class="filters"
           role="group"
-          aria-label="Filtrar projetos por área"
+          aria-label="Filtrar projetos"
           data-i18n-aria-label="filterGroupLabel"
         >
           <button type="button" class="filter" data-filter="all" aria-pressed="true" data-i18n="filterAll">Todos</button>
-          <button type="button" class="filter" data-filter="data" aria-pressed="false" data-i18n="filterData">Data &amp; Analytics</button>
-          <button type="button" class="filter" data-filter="software" aria-pressed="false" data-i18n="filterSoftware">Software &amp; Backend</button>
-          <button type="button" class="filter" data-filter="oss" aria-pressed="false" data-i18n="filterOss">Open Source</button>
+          <button type="button" class="filter" data-filter="open-now" aria-pressed="false" data-i18n="filterOpenNow">Abrir agora</button>
+          <button type="button" class="filter" data-filter="data" aria-pressed="false" data-i18n="filterData">Dados</button>
+          <button type="button" class="filter" data-filter="backend" aria-pressed="false" data-i18n="filterBackend">Backend</button>
+          <button type="button" class="filter" data-filter="fullstack" aria-pressed="false" data-i18n="filterFullstack">Full-stack</button>
         </div>
 
 
@@ -522,266 +523,240 @@
           id="projects"
         >
         <!-- prerender:projects:start -->
-        <article class="project glass featured" data-areas="software data">
-          <small>Full-Stack &amp; Ciência do Esporte</small>
+        <article class="project glass featured" data-categories="open-now data fullstack" data-status="live">
+          <img class="project-image" src="assets/projects/mercavel.svg" alt="Painel visual de Mercavel — Comparador de Preços" width="800" height="450" loading="eager" decoding="async">
 
-          <h3>Science Fit — Motor de Treino &amp; Nutrição Baseado em Evidências</h3>
-
-          <div class="flow"><span>Core fisiológico</span><i class="arrow" aria-hidden="true">→</i><span>Next.js</span><i class="arrow" aria-hidden="true">→</i><span>PostgreSQL</span><i class="arrow" aria-hidden="true">→</i><span>Vercel</span></div>
-
-          <p>Monorepo TypeScript (Core + Next.js) que modela TDEE/BMR dinâmico, faixas científicas de volume muscular (MEV/MAV/MRV), cálculo de e1RM ajustado por RIR, débito de sono com autorregulação de treino e tendência de peso por média móvel de 7 dias, coberto por 273 testes no core e 126 na interface.</p>
-
-          <span class="metric">Vitest (273 + 126 testes) • Vercel</span>
-
-          <div class="tags"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Vitest (273 + 126 tests)</span></div>
-
-          <div class="project-actions">
-            <a
-              class="btn btn-ghost"
-              href="https://science-fit-nine.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive>Ver demo</span> ↗
-            </a>
+          <div class="project-head">
+            <small>Data Engineering &amp; Full-Stack</small>
+            <span class="status-chip status-live">Ao vivo</span>
           </div>
-        </article>
-        <article class="project glass featured" data-areas="data software">
-          <small>Data Engineering &amp; Full-Stack</small>
 
           <h3>Mercavel — Comparador de Preços</h3>
 
-          <div class="flow"><span>4 shards · Actions</span><i class="arrow" aria-hidden="true">→</i><span>EAN + heurística</span><i class="arrow" aria-hidden="true">→</i><span>Supabase</span><i class="arrow" aria-hidden="true">→</i><span>React + TypeScript</span></div>
+          <p>Comparador de preços de Cascavel: mercados, postos e farmácias, com cesta comparada e data da coleta.</p>
 
-          <p>Comparador e rastreador diário de preços entre supermercados de Cascavel/PR. A coleta roda em 4 shards paralelos no GitHub Actions e o pareamento de produtos acontece em duas etapas: EAN exato e uma heurística de marca, nome e gramatura normalizados.</p>
-
-          <span class="metric">Coleta diária em 4 shards • Testes com Vitest</span>
+          <span class="metric">Ao vivo sem cadastro • 46 estabelecimentos conferidos em 26/12/2026</span>
 
           <div class="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Supabase</span><span>Vitest</span><span>GitHub Actions</span></div>
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI" alt="Status do CI: Mercavel — Comparador de Preços" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/Mercavel"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
+            <a class="btn btn-primary" href="https://www.mercavel.com.br/" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>Abrir ao vivo</span> ↗
             </a>
-            <a
-              class="btn btn-ghost"
-              href="https://mercavel.vercel.app/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive>Ver demo</span> ↗
+            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mercavel" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
             </a>
           </div>
         </article>
-        <article class="project glass" data-areas="software">
-          <small>Backend &amp; REST API</small>
+        <article class="project glass" data-categories="fullstack data" data-status="case-study">
+          <img class="project-image" src="assets/projects/science-fit.svg" alt="Painel visual de Science Fit — Motor de Treino &amp; Nutrição Baseado em Evidências" width="800" height="450" loading="lazy" decoding="async">
 
-          <h3>Expense Tracker API</h3>
+          <div class="project-head">
+            <small>Full-Stack &amp; Ciência do Esporte</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
 
-          <div class="flow"><span>Controller</span><i class="arrow" aria-hidden="true">→</i><span>Service</span><i class="arrow" aria-hidden="true">→</i><span>Repository</span><i class="arrow" aria-hidden="true">→</i><span>Flyway + PostgreSQL</span></div>
+          <h3>Science Fit — Motor de Treino &amp; Nutrição Baseado em Evidências</h3>
 
-          <p>API REST de gestão financeira pessoal em camadas (Controller, Service e Repository), com validação por DTOs e erros no formato RFC 7807. O schema é versionado com migrations Flyway, a documentação sai em OpenAPI (Swagger UI), o Actuator expõe a saúde da aplicação e o GitHub Actions roda os testes a cada push. PostgreSQL sobe via Docker Compose.</p>
+          <p>Motor de treino e nutrição baseado em evidências: TDEE dinâmico, volume muscular e autorregulação por sono.</p>
 
-          <span class="metric">Flyway • Swagger • Actuator • CI</span>
+          <span class="metric">Estudo de caso • demo em republicação (link anterior fora do ar em 26/12/2026)</span>
 
-          <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Flyway</span><span>OpenAPI</span><span>Actuator</span><span>Docker Compose</span><span>JUnit 5</span><span>GitHub Actions</span></div>
-          <img class="ci-badge" src="https://github.com/sergiomeyer23/expense-tracker-api/actions/workflows/ci.yml/badge.svg" alt="Status do CI: Expense Tracker API" height="20" loading="lazy" decoding="async">
+          <div class="tags"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Vitest</span></div>
 
           <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/expense-tracker-api"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
+            <span class="btn btn-ghost" aria-disabled="true">Demo em republicação</span>
+          </div>
+        </article>
+        <article class="project glass" data-categories="open-now fullstack" data-status="interactive-demo">
+          <img class="project-image" src="assets/projects/mangos.svg" alt="Painel visual de Mangos — Gestão de Caixa com IA" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>AI for Impact • Natural Language to Structured Data</small>
+            <span class="status-chip status-interactive-demo">Demo interativa</span>
+          </div>
+
+          <h3>Mangos — Gestão de Caixa com IA</h3>
+
+          <p>Gestão de caixa em linguagem natural para microempreendedores, com cálculo determinístico e diagnóstico simples.</p>
+
+          <span class="metric">Demo pública sem cadastro • 28 autotestes no repositório</span>
+
+          <div class="tags"><span>JavaScript</span><span>Google Gemini</span><span>Chart.js</span><span>localStorage</span><span>SheetJS</span></div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://sergiomeyer23.github.io/Mangos/" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>Testar simulação</span> ↗
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mangos" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
             </a>
           </div>
         </article>
-        <article class="project glass" data-areas="data">
-          <small>E-commerce Analytics &amp; Customer/Seller Insights</small>
+        <article class="project glass" data-categories="data" data-status="case-study">
+          <img class="project-image" src="assets/projects/olist.svg" alt="Painel visual de Olist Sales Performance Analysis" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>E-commerce Analytics &amp; Customer/Seller Insights</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
 
           <h3>Olist Sales Performance Analysis</h3>
 
-          <div class="flow"><span>9 CSVs</span><i class="arrow" aria-hidden="true">→</i><span>Cache Parquet</span><i class="arrow" aria-hidden="true">→</i><span>20 funções</span><i class="arrow" aria-hidden="true">→</i><span>Streamlit</span></div>
+          <p>Análise de vendas de e-commerce: sazonalidade, Pareto, frete, atraso e satisfação em dashboard Streamlit.</p>
 
-          <p>Pipeline analítico com limpeza de 9 CSVs, cache em Parquet, 20 funções de análise e dashboard Streamlit com 6 abas para investigar sazonalidade, Pareto, frete, atraso e satisfação.</p>
-
-          <span class="metric">R$ 13,2M analisados • 96 mil pedidos</span>
+          <span class="metric">96 mil pedidos e R$ 13,2M analisados • 9 CSVs, 20 funções, 6 abas</span>
 
           <div class="tags"><span>Python</span><span>Pandas</span><span>Plotly</span><span>Streamlit</span><span>Pytest</span></div>
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/olist-sales-performance-analysis/main?label=CI" alt="Status do CI: Olist Sales Performance Analysis" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/olist-sales-performance-analysis"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/olist-sales-performance-analysis" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
             </a>
           </div>
         </article>
-        <article class="project glass" data-areas="software">
-          <small>Windows Automation &amp; Failure Recovery</small>
+        <article class="project glass" data-categories="open-now data" data-status="open-source">
+          <img class="project-image" src="assets/projects/motherml.svg" alt="Painel visual de MotherML (Bayer-Group)" width="800" height="450" loading="lazy" decoding="async">
 
-          <h3>Print Guard: Impressão Agendada com Confirmação</h3>
-
-          <div class="flow"><span>Relatório PDF</span><i class="arrow" aria-hidden="true">→</i><span>Diário SQLite</span><i class="arrow" aria-hidden="true">→</i><span>Impressão</span><i class="arrow" aria-hidden="true">→</i><span>Job saiu da fila</span></div>
-
-          <p>CLI em Python que gera um relatório em PDF, imprime e só marca o dia como concluído depois que o job sai da fila de impressão. Cada tentativa é gravada num diário SQLite antes do envio, um lock do sistema operacional impede execuções simultâneas e, quando o resultado não pode ser confirmado, o estado fica unknown e nada é reimpresso sozinho. O backend do Windows foi validado numa fila de impressão real no CI, mas ainda não numa impressora física.</p>
-
-          <span class="metric">Testes com injeção de falhas • CI em Linux e Windows</span>
-
-          <div class="tags"><span>Python</span><span>SQLite</span><span>PowerShell</span><span>ReportLab</span><span>GitHub Actions</span></div>
-          <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/print-guard/main?label=CI" alt="Status do CI: Print Guard: Impressão Agendada com Confirmação" height="20" loading="lazy" decoding="async">
-
-          <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/print-guard"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
-            </a>
+          <div class="project-head">
+            <small>Open Source &amp; Machine Learning</small>
+            <span class="status-chip status-open-source">Open source</span>
           </div>
-        </article>
-        <article class="project glass" data-areas="software">
-          <small>AI for Impact • Natural Language to Structured Data</small>
-
-          <h3>Mangos — Gestão de Caixa com IA</h3>
-
-          <div class="flow"><span>Texto livre</span><i class="arrow" aria-hidden="true">→</i><span>LLM extrai</span><i class="arrow" aria-hidden="true">→</i><span>Cálculo determinístico</span><i class="arrow" aria-hidden="true">→</i><span>Diagnóstico</span></div>
-
-          <p>Aplicação web de gestão de caixa para jovens microempreendedores: aceita frases como “vendi 6 bolos a 12 e gastei 40 de ingrediente” e converte em lançamentos estruturados, com resultado por produto, sugestão de preço e diagnóstico em linguagem simples. Todo cálculo roda em funções determinísticas testadas (28 autotestes), com o LLM restrito à extração e à redação. Projeto do NAUFest Challenge 2026 (#AIForImpact).</p>
-
-          <span class="metric">28 autotestes • Funciona offline sem IA</span>
-
-          <div class="tags"><span>JavaScript</span><span>Google Gemini</span><span>Chart.js</span><span>localStorage</span><span>SheetJS</span></div>
-
-          <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/Mangos"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
-            </a>
-            <a
-              class="btn btn-ghost"
-              href="https://sergiomeyer23.github.io/Mangos/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive>Ver demo</span> ↗
-            </a>
-          </div>
-        </article>
-        <article class="project glass" data-areas="software">
-          <small>Full-Stack &amp; EdTech</small>
-
-          <h3>FalowAI</h3>
-
-          <div class="flow"><span>Pronúncia</span><i class="arrow" aria-hidden="true">→</i><span>Regras de XP</span><i class="arrow" aria-hidden="true">→</i><span>Painel de progresso</span></div>
-
-          <p>Plataforma de aprendizado adaptativo de inglês com laboratório de pronúncia, dashboard de progresso e motor de gamificação. As regras anti-farming de XP são testadas no backend.</p>
-
-          <span class="metric">Next.js no front • Spring Boot no back</span>
-
-          <div class="tags"><span>TypeScript</span><span>Next.js</span><span>Java</span><span>Spring Boot</span></div>
-
-          <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/FalowAI"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
-            </a>
-          </div>
-        </article>
-        <article class="project glass featured" data-areas="data">
-          <small>Data Engineering &amp; Quantitative Finance</small>
-
-          <h3>WEG Equity Pipeline</h3>
-
-          <div class="flow"><span>CVM + Yahoo Finance</span><i class="arrow" aria-hidden="true">→</i><span>ETL</span><i class="arrow" aria-hidden="true">→</i><span>Múltiplos + DCF</span><i class="arrow" aria-hidden="true">→</i><span>Streamlit</span></div>
-
-          <p>Pipeline ETL modular que extrai demonstrativos regulatórios da CVM e cotações do Yahoo Finance para a WEG (WEGE3.SA), calcula múltiplos fundamentalistas e roda valuation por Fluxo de Caixa Descontado (DCF). Publica um dashboard interativo e aceita execução determinística com --mock e --live.</p>
-
-          <span class="metric">DCF reproduzível: --mock determinístico, --live com dados reais</span>
-
-          <div class="tags"><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Pytest</span><span>GitHub Actions</span></div>
-          <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI" alt="Status do CI: WEG Equity Pipeline" height="20" loading="lazy" decoding="async">
-
-          <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/weg_equity_pipeline"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
-            </a>
-          </div>
-        </article>
-        <article class="project glass featured" data-areas="oss data">
-          <small>Open Source &amp; Machine Learning</small>
 
           <h3>MotherML (Bayer-Group)</h3>
 
-          <div class="flow"><span>PR #91 Registry fix</span><i class="arrow" aria-hidden="true">→</i><span>PR #106 Scaffold CV</span></div>
+          <p>Dois PRs mergeados no framework de ML da Bayer: correção do bug de str.lstrip e validação sem vazamento por scaffold.</p>
 
-          <p>Contribuições para o framework de Machine Learning em Python mantido pelo grupo Bayer, usado em predição de propriedades moleculares e dados de transcriptômica. O PR #91 corrige um bug no registro de modelos: o nome do algoritmo era derivado com str.lstrip, que remove caracteres e não um prefixo, então um módulo como m_mlp virava &quot;lp&quot; e não era encontrado. Incluí testes de regressão. O PR #106 adiciona um transformer que agrupa compostos por scaffold de Murcko na validação cruzada, evitando vazamento de dados entre moléculas parecidas.</p>
-
-          <span class="metric">2 PRs com testes de regressão • Bayer-Group</span>
+          <span class="metric">PR #91 e PR #106 mergeados, com testes de regressão</span>
 
           <div class="tags"><span>Python</span><span>Scikit-Learn</span><span>RDKit</span><span>Cross-validation</span></div>
           <img class="ci-badge" src="https://github.com/Bayer-Group/MotherML/actions/workflows/workflow.yml/badge.svg" alt="Status do CI: MotherML (Bayer-Group)" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/Bayer-Group/MotherML"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
+            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/91" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>Ver PR #91</span> ↗
+            </a>
+            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/106" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>Ver PR #106</span> ↗
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/Bayer-Group/MotherML" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
             </a>
           </div>
         </article>
-        <article class="project glass" data-areas="data software">
-          <small>Excel Automation &amp; Data Quality</small>
+        <article class="project glass" data-categories="data backend" data-status="case-study">
+          <img class="project-image" src="assets/projects/weg-equity-pipeline.svg" alt="Painel visual de WEG Equity Pipeline" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>Data Engineering &amp; Quantitative Finance</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
+
+          <h3>WEG Equity Pipeline</h3>
+
+          <p>Pipeline de dados da CVM e cotações para múltiplos e valuation DCF da WEG. Não é recomendação de investimento.</p>
+
+          <span class="metric">Execução --mock determinística, sem chave de API</span>
+
+          <div class="tags"><span>Python</span><span>Pandas</span><span>Streamlit</span><span>Pytest</span><span>GitHub Actions</span></div>
+          <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI" alt="Status do CI: WEG Equity Pipeline" height="20" loading="lazy" decoding="async">
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/weg_equity_pipeline" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
+            </a>
+          </div>
+        </article>
+        <article class="project glass" data-categories="backend" data-status="case-study">
+          <img class="project-image" src="assets/projects/expense-tracker-api.svg" alt="Painel visual de Expense Tracker API" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>Backend &amp; REST API</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
+
+          <h3>Expense Tracker API</h3>
+
+          <p>API REST de finanças pessoais em camadas, com Flyway, OpenAPI (Swagger), Actuator e erros RFC 7807.</p>
+
+          <span class="metric">CI no GitHub Actions • PostgreSQL via Docker Compose</span>
+
+          <div class="tags"><span>Java 21</span><span>Spring Boot</span><span>Spring Data JPA</span><span>PostgreSQL</span><span>Flyway</span><span>OpenAPI</span><span>Actuator</span><span>Docker Compose</span><span>JUnit 5</span><span>GitHub Actions</span></div>
+          <img class="ci-badge" src="https://github.com/sergiomeyer23/expense-tracker-api/actions/workflows/ci.yml/badge.svg" alt="Status do CI: Expense Tracker API" height="20" loading="lazy" decoding="async">
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/expense-tracker-api" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
+            </a>
+          </div>
+        </article>
+        <article class="project glass" data-categories="backend" data-status="case-study">
+          <img class="project-image" src="assets/projects/print-guard.svg" alt="Painel visual de Print Guard: Impressão Agendada com Confirmação" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>Windows Automation &amp; Failure Recovery</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
+
+          <h3>Print Guard: Impressão Agendada com Confirmação</h3>
+
+          <p>CLI que só marca o dia como concluído depois que o job sai da fila de impressão; sem confirmação, fica unknown.</p>
+
+          <span class="metric">Testes com injeção de falhas • fila real validada no CI • ainda não em impressora física</span>
+
+          <div class="tags"><span>Python</span><span>SQLite</span><span>PowerShell</span><span>ReportLab</span><span>GitHub Actions</span></div>
+          <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/print-guard/main?label=CI" alt="Status do CI: Print Guard: Impressão Agendada com Confirmação" height="20" loading="lazy" decoding="async">
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/print-guard" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
+            </a>
+          </div>
+        </article>
+        <article class="project glass" data-categories="fullstack backend" data-status="case-study">
+          <img class="project-image" src="assets/projects/falowai.svg" alt="Painel visual de FalowAI" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>Full-Stack &amp; EdTech</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
+
+          <h3>FalowAI</h3>
+
+          <p>Plataforma de inglês adaptativo com laboratório de pronúncia, progresso e gamificação anti-farming de XP.</p>
+
+          <span class="metric">Regras anti-farming de XP testadas no backend</span>
+
+          <div class="tags"><span>TypeScript</span><span>Next.js</span><span>Java</span><span>Spring Boot</span></div>
+
+          <div class="project-actions">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/FalowAI" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
+            </a>
+          </div>
+        </article>
+        <article class="project glass" data-categories="data backend" data-status="case-study">
+          <img class="project-image" src="assets/projects/automacao-vendas.svg" alt="Painel visual de Automação de Relatório de Vendas" width="800" height="450" loading="lazy" decoding="async">
+
+          <div class="project-head">
+            <small>Excel Automation &amp; Data Quality</small>
+            <span class="status-chip status-case-study">Estudo de caso</span>
+          </div>
 
           <h3>Automação de Relatório de Vendas</h3>
 
-          <div class="flow"><span>Excel .xlsx</span><i class="arrow" aria-hidden="true">→</i><span>Validação</span><i class="arrow" aria-hidden="true">→</i><span>Relatório</span></div>
+          <p>Lê planilhas de vendas, valida linhas e gera relatório Excel com resumo, vendas por produto e top 5.</p>
 
-          <p>Aplicação Java que lê planilhas de vendas, valida datas, quantidades e preços, filtra o mês de referência e gera um relatório Excel com resumo, vendas por produto e top 5. Linhas inválidas são reportadas em vez de contaminar os totais.</p>
-
-          <span class="metric">3 abas • 13 testes • CI</span>
+          <span class="metric">Relatório com 3 abas • CI no GitHub Actions</span>
 
           <div class="tags"><span>Java</span><span>Apache POI</span><span>Maven</span><span>JUnit 5</span></div>
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/automacao-planilha/main?label=CI" alt="Status do CI: Automação de Relatório de Vendas" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a
-              class="btn btn-primary"
-              href="https://github.com/sergiomeyer23/automacao-planilha"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>Ver repositório</span> ↗
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/automacao-planilha" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>Código</span> ↗
             </a>
           </div>
         </article>

@@ -3,11 +3,31 @@ export type Lang = "br" | "en";
 /** Textos da interface por idioma. A chave vem do atributo data-i18n. */
 export type CopyDict = Record<string, string>;
 
-export type ProjectArea = "data" | "software" | "oss";
+export type ProjectStatus = "live" | "interactive-demo" | "case-study" | "open-source";
+
+export type ProjectCategory = "open-now" | "data" | "backend" | "fullstack";
+
+export interface ProjectLink {
+  label: string;
+  labelEn: string;
+  url: string;
+}
 
 export interface Project {
+  slug: string;
   title: string;
   titleEn: string;
+  status: ProjectStatus;
+  summary: string;
+  summaryEn: string;
+  proof: string;
+  proofEn: string;
+  demoUrl?: string;
+  repoUrl?: string;
+  primaryLinks?: ProjectLink[];
+  image: string;
+  imageAlt: string;
+  imageAltEn: string;
   category: string;
   categoryEn: string;
   description: string;
@@ -15,13 +35,11 @@ export interface Project {
   result: string;
   resultEn: string;
   technologies: string[];
-  repository?: string;
-  areas: ProjectArea[];
+  categories: ProjectCategory[];
   flow: string[];
   flowEn?: string[];
   featured?: boolean;
   ci?: string;
-  live?: string;
 }
 
 export interface Service {

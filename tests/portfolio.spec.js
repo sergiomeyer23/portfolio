@@ -143,7 +143,8 @@ test("a lista de projetos tem os destaques de engenharia e não tem exercícios 
   }
   await expect(projects.getByRole("heading", { name: /Pandas Fundamentos/ })).toHaveCount(0);
   await expect(projects.getByRole("heading", { name: /Retail Sales Analyzer/ })).toHaveCount(0);
-  await expect(page.locator("#opensource a[href='https://github.com/Bayer-Group/MotherML']")).toHaveCount(2);
+  await expect(page.locator("#opensource a[href='https://github.com/Bayer-Group/MotherML/pull/91']")).toHaveCount(1);
+  await expect(page.locator("#opensource a[href='https://github.com/Bayer-Group/MotherML/pull/106']")).toHaveCount(1);
   await expect(page.locator("#opensource")).toContainText("PR #91");
   await expect(page.locator("#opensource")).toContainText("PR #106");
 });
@@ -154,20 +155,20 @@ test("os filtros por área reorganizam o grid e sobrevivem à troca de idioma", 
   const total = await cards.count();
   expect(total).toBeGreaterThan(5);
 
-  await page.getByRole("button", { name: "Open Source", exact: true }).click();
-  await expect(page.getByRole("button", { name: "Open Source", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await expect(cards).toHaveCount(1);
-  await expect(cards.first()).toContainText("MotherML");
+  await page.getByRole("button", { name: "Abrir agora", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Abrir agora", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(3);
+  await expect(cards.first()).toContainText("Mercavel");
 
   await page.locator('.actions [data-lang="en"]').click();
-  await expect(cards).toHaveCount(1);
-  await expect(page.getByRole("button", { name: "Open Source", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(3);
+  await expect(page.getByRole("button", { name: "Open now", exact: true })).toHaveAttribute("aria-pressed", "true");
 
-  await page.getByRole("button", { name: "Software & Backend" }).click();
+  await page.getByRole("button", { name: "Backend", exact: true }).click();
   await expect(cards.first()).toBeVisible();
   for (const card of await cards.all()) {
-    const areas = await card.getAttribute("data-areas");
-    expect(areas.split(" ")).toContain("software");
+    const categories = await card.getAttribute("data-categories");
+    expect(categories.split(" ")).toContain("backend");
   }
 
   await page.getByRole("button", { name: "All", exact: true }).click();
@@ -184,12 +185,12 @@ test("a paleta de comandos abre com Ctrl+K, filtra, executa e devolve o foco", a
   await expect(dialog).toBeVisible();
   await expect(page.locator("#cmdInput")).toBeFocused();
 
-  await page.keyboard.type("filtrar projetos: data");
+  await page.keyboard.type("filtrar projetos: dados");
   await expect(page.locator("#cmdList .cmd-item")).toHaveCount(1);
   await page.keyboard.press("Enter");
   await expect(dialog).toBeHidden();
   await expect(page.locator("#cmdOpen")).toBeFocused();
-  await expect(page.getByRole("button", { name: "Data & Analytics", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "Dados", exact: true })).toHaveAttribute("aria-pressed", "true");
 
   await page.keyboard.press("Control+K");
   await page.keyboard.type("zzzz");
@@ -222,13 +223,38 @@ test("o card do Print Guard aparece nos dois idiomas com o repositório correto"
   await expect(page.locator("#casesGrid article", { hasText: "Print Guard" })).toHaveCount(1);
 });
 
-test("o card do Science Fit aponta para o app ao vivo e não expõe o repositório privado", async ({ page }) => {
+test("demo-first: ordem, chips, CTAs honestos e Science Fit como estudo de caso", async ({ page }) => {
   await page.goto("./");
 
-  const card = page.locator("#projects article", { hasText: "Science Fit" });
-  await expect(card).toHaveCount(1);
-  await expect(card.locator("[data-btnrepo]")).toHaveCount(0);
-  await expect(card.locator("a[href='https://science-fit-nine.vercel.app/']")).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Projetos que você pode abrir agora" })).toBeVisible();
+  const cards = page.locator("#projects article");
+  await expect(cards).toHaveCount(10);
+  await expect(cards.first()).toContainText("Mercavel");
+  await expect(cards.first().locator(".status-chip")).toHaveText("Ao vivo");
+  await expect(cards.first().locator("a.btn-primary")).toHaveAttribute("href", "https://www.mercavel.com.br/");
+  await expect(cards.first().locator("[data-btnrepo]")).toHaveText("Código");
+
+  const science = page.locator("#projects article", { hasText: "Science Fit" });
+  await expect(science.locator(".status-chip")).toHaveText("Estudo de caso");
+  await expect(science.locator("a[href*='science-fit']")).toHaveCount(0);
+  await expect(science).toContainText("demo em republicação");
+
+  const mangos = page.locator("#projects article", { hasText: "Mangos" });
+  await expect(mangos.locator(".status-chip")).toHaveText("Demo interativa");
+  await expect(mangos.locator("a.btn-primary")).toHaveAttribute("href", "https://sergiomeyer23.github.io/Mangos/");
+
+  const mother = page.locator("#projects article", { hasText: "MotherML" });
+  await expect(mother.locator(".status-chip")).toHaveText("Open source");
+  await expect(mother.locator("a[href$='/pull/91']")).toHaveCount(1);
+  await expect(mother.locator("a[href$='/pull/106']")).toHaveCount(1);
+
+  for (const card of await cards.all()) {
+    await expect(card.locator(".status-chip")).toHaveCount(1);
+    await expect(card.locator("img.project-image")).toHaveCount(1);
+    const alt = await card.locator("img.project-image").getAttribute("alt");
+    expect(alt.length).toBeGreaterThan(10);
+  }
+  await expect(page.locator("#projects a[href='#']")).toHaveCount(0);
 });
 
 test("troca o idioma e o mantém após recarregar", async ({ page }) => {
@@ -243,7 +269,7 @@ test("troca o idioma e o mantém após recarregar", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page).toHaveTitle(/Sérgio Meyer \| Data & Software Engineer/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("DATA & SOFTWARE ENGINEER");
-  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("View repository");
+  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("Code");
   expect(await page.evaluate(() => localStorage.getItem("portfolio-lang"))).toBe("en");
 
   await page.reload();
@@ -252,7 +278,7 @@ test("troca o idioma e o mantém após recarregar", async ({ page }) => {
 
   await page.locator('.actions [data-lang="br"]').click();
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("Ver repositório");
+  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("Código");
 });
 
 test("continua funcionando quando o armazenamento está indisponível", async ({ page }) => {
@@ -276,7 +302,7 @@ test("ignora um idioma salvo que não existe", async ({ page }) => {
   await page.goto("./");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("Ver repositório");
+  await expect(page.locator("#projects [data-btnrepo]").first()).toHaveText("Código");
 });
 
 test("valida o contato e envia apenas para o serviço simulado", async ({ page }) => {
