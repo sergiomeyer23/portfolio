@@ -29,70 +29,99 @@ export function skillsHtml(): string {
     .join("\n          ");
 }
 
+const statusCopyKey = {
+  live: "statusLive",
+  "interactive-demo": "statusInteractiveDemo",
+  "case-study": "statusCaseStudy",
+  "open-source": "statusOpenSource"
+} as const;
+
+/** Validação demo-first: "ao vivo"/demo exige URL verificável, nunca "#". */
+export function validateProjects(list: Project[] = projects): void {
+  for (const project of list) {
+    if ((project.status === "live" || project.status === "interactive-demo") && !project.demoUrl) {
+      throw new Error(`Projeto ${project.slug}: status ${project.status} exige demoUrl verificada.`);
+    }
+    const urls = [project.demoUrl, project.repoUrl, ...(project.primaryLinks ?? []).map(link => link.url)];
+    for (const url of urls) {
+      if (url !== undefined && !/^https:\/\/[^\s]+$/.test(url)) {
+        throw new Error(`Projeto ${project.slug}: URL inválida ou não verificada: ${url}`);
+      }
+    }
+  }
+}
+
 export function projectsHtml(lang: Lang): string {
+  validateProjects();
   const selectedCopy = copy[lang];
 
   return projects
-    .map(project => {
+    .map((project, index) => {
       const title = escapeHtml(localized(lang, project, "title"));
       const category = escapeHtml(localized(lang, project, "category"));
-      const description = escapeHtml(localized(lang, project, "description"));
-      const result = escapeHtml(localized(lang, project, "result"));
-      const repository = project.repository ? escapeHtml(project.repository) : "";
-      const live = project.live ? escapeHtml(project.live) : "";
-      const areas = escapeHtml(project.areas.join(" "));
+      const summary = escapeHtml(localized(lang, project, "summary"));
+      const proof = escapeHtml(localized(lang, project, "proof"));
+      const imageAlt = escapeHtml(localized(lang, project, "imageAlt"));
+      const categories = escapeHtml(project.categories.join(" "));
       const featured = project.featured ? " featured" : "";
+      const statusLabel = escapeHtml(selectedCopy[statusCopyKey[project.status]]);
       const badge = project.ci
         ? `\n          <img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">`
         : "";
-
-      const flowSteps = lang === "en" && project.flowEn ? project.flowEn : project.flow;
-      const flow = flowSteps
-        .map(step => `<span>${escapeHtml(step)}</span>`)
-        .join('<i class="arrow" aria-hidden="true">→</i>');
 
       const tags = project.technologies
         .map(technology => `<span>${escapeHtml(technology)}</span>`)
         .join("");
 
-      const liveButton = project.live
+      const primaryButtons: string[] = [];
+      if (project.primaryLinks?.length) {
+        for (const link of project.primaryLinks) {
+          primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>${escapeHtml(lang === "en" ? link.labelEn : link.label)}</span> ↗
+            </a>`);
+        }
+      } else if (project.demoUrl) {
+        const label = project.status === "live" ? selectedCopy.openLive : selectedCopy.testSimulation;
+        primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>${escapeHtml(label)}</span> ↗
+            </a>`);
+      } else if (project.repoUrl) {
+        // Sem demo real: o primário é o código, rotulado honestamente.
+        primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> ↗
+            </a>`);
+      } else {
+        primaryButtons.push(`
+            <span class="btn btn-ghost" aria-disabled="true">${escapeHtml(selectedCopy.demoPending)}</span>`);
+      }
+
+      const codeButton = project.repoUrl && (project.demoUrl || project.primaryLinks?.length)
         ? `
-            <a
-              class="btn btn-ghost"
-              href="${live}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive>${escapeHtml(selectedCopy.viewDemo)}</span> ↗
+            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> ↗
             </a>`
         : "";
 
-      const repositoryButton = repository
-        ? `
-            <a
-              class="btn btn-primary"
-              href="${repository}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>${escapeHtml(selectedCopy.viewRepo)}</span> ↗
-            </a>`
-        : "";
+      return `<article class="project glass${featured}" data-categories="${categories}" data-status="${project.status}">
+          <img class="project-image" src="${escapeHtml(project.image)}" alt="${imageAlt}" width="800" height="450" loading="${index === 0 ? "eager" : "lazy"}" decoding="async">
 
-      return `<article class="project glass${featured}" data-areas="${areas}">
-          <small>${category}</small>
+          <div class="project-head">
+            <small>${category}</small>
+            <span class="status-chip status-${project.status}">${statusLabel}</span>
+          </div>
 
           <h3>${title}</h3>
 
-          <div class="flow">${flow}</div>
+          <p>${summary}</p>
 
-          <p>${description}</p>
-
-          <span class="metric">${result}</span>
+          <span class="metric">${proof}</span>
 
           <div class="tags">${tags}</div>${badge}
 
-          <div class="project-actions">${repositoryButton}${liveButton}
+          <div class="project-actions">${primaryButtons.join("")}${codeButton}
           </div>
         </article>`;
     })

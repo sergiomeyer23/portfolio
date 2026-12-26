@@ -297,7 +297,7 @@ import type { DagBudget, Lang } from "./types";
       budgets.map(item => [item.name, item.p99, item.throughput])
     );
     const repositories = app.projects.flatMap(project =>
-      project.ci && project.repository ? [`  - ${project.title}: ${project.repository}`] : []
+      project.ci && project.repoUrl ? [`  - ${project.title}: ${project.repoUrl}`] : []
     );
 
     return [

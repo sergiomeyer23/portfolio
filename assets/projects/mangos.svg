@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="Painel visual de Mangos">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d1420"/><stop offset="1" stop-color="#111c2e"/></linearGradient></defs>
+  <rect width="800" height="450" fill="url(#g)"/>
+  <rect x="24" y="24" width="752" height="402" rx="18" fill="none" stroke="#f59e0b" stroke-width="2" opacity="0.55"/>
+  <circle cx="400" cy="165" r="34" fill="none" stroke="#f59e0b" stroke-width="3"/>
+  <text x="400" y="178" text-anchor="middle" font-family="monospace" font-size="30" fill="#f59e0b">M</text>
+  <text x="400" y="262" text-anchor="middle" font-family="monospace" font-size="34" fill="#e2e8f0">Mangos</text>
+  <text x="400" y="305" text-anchor="middle" font-family="monospace" font-size="19" fill="#94a3b8">Gestão de caixa com IA</text>
+</svg>

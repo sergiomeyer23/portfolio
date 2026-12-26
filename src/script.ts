@@ -1,6 +1,6 @@
 import { copy, projects, skills } from "./data";
 import { casesHtml, escapeHtml, projectsHtml, servicesHtml, skillsHtml } from "./render";
-import type { Lang, ProjectArea } from "./types";
+import type { Lang, ProjectCategory } from "./types";
 
 function readStoredLanguage() {
   try {
@@ -42,7 +42,7 @@ function renderSkills(): void {
   container.innerHTML = skillsHtml();
 }
 
-type Filter = "all" | ProjectArea;
+type Filter = "all" | ProjectCategory;
 
 let currentFilter: Filter = "all";
 
@@ -50,8 +50,8 @@ function applyProjectFilter(filter: Filter): void {
   currentFilter = filter;
 
   document.querySelectorAll<HTMLElement>("#projects .project").forEach(card => {
-    const areas = (card.dataset.areas || "").split(" ");
-    card.hidden = !(filter === "all" || areas.includes(filter));
+    const categories = (card.dataset.categories || "").split(" ");
+    card.hidden = !(filter === "all" || categories.includes(filter));
   });
 
   document.querySelectorAll<HTMLElement>("[data-filter]").forEach(button => {
@@ -485,15 +485,16 @@ function getCommands() {
     { label: c.cmdCases, run: () => scrollToSection("cases") },
     { label: c.cmdCapabilities, run: () => scrollToSection("capabilities") },
     { label: c.cmdContact, run: () => scrollToSection("contact") },
+    { label: c.cmdFilterOpenNow, run: () => { applyProjectFilter("open-now"); scrollToSection("portfolio"); } },
     { label: c.cmdFilterData, run: () => { applyProjectFilter("data"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterSoftware, run: () => { applyProjectFilter("software"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterOss, run: () => { applyProjectFilter("oss"); scrollToSection("portfolio"); } },
+    { label: c.cmdFilterBackend, run: () => { applyProjectFilter("backend"); scrollToSection("portfolio"); } },
+    { label: c.cmdFilterFullstack, run: () => { applyProjectFilter("fullstack"); scrollToSection("portfolio"); } },
     { label: c.cmdFilterAll, run: () => { applyProjectFilter("all"); scrollToSection("portfolio"); } },
     { label: c.cmdLanguage, run: () => setLanguage(currentLanguage === "br" ? "en" : "br") },
     { label: c.cmdCopyEmail, run: copyEmail },
     { label: c.cmdCvData, run: () => downloadResume("data") },
     { label: c.cmdCvSoftware, run: () => downloadResume("software") },
-    { label: c.cmdScienceFit, run: () => window.open("https://science-fit-nine.vercel.app/", "_blank", "noopener") },
+    { label: c.cmdMercavel, run: () => window.open("https://www.mercavel.com.br/", "_blank", "noopener") },
     { label: c.cmdTerminal, run: () => document.dispatchEvent(new CustomEvent("portfolio:toggle-terminal")) }
   ];
 }

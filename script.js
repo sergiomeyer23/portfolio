@@ -65,13 +65,22 @@
       mini3: "APIs e interfaces",
       skillsTitle: "Skills & Ferramentas",
       projectsEyebrow: "Portfolio",
-      projectsTitle: "Projetos publicados, com c\xF3digo para conferir.",
-      projectsDescription: "Pipelines, APIs e an\xE1lises publicados no GitHub. Filtre por \xE1rea para ver s\xF3 o que interessa.",
-      filterGroupLabel: "Filtrar projetos por \xE1rea",
+      projectsTitle: "Projetos que voc\xEA pode abrir agora",
+      projectsDescription: "Demo primeiro. C\xF3digo, testes e decis\xF5es de arquitetura logo atr\xE1s, para quem quiser auditar.",
+      filterGroupLabel: "Filtrar projetos",
       filterAll: "Todos",
-      filterData: "Data & Analytics",
-      filterSoftware: "Software & Backend",
-      filterOss: "Open Source",
+      filterOpenNow: "Abrir agora",
+      filterData: "Dados",
+      filterBackend: "Backend",
+      filterFullstack: "Full-stack",
+      statusLive: "Ao vivo",
+      statusInteractiveDemo: "Demo interativa",
+      statusCaseStudy: "Estudo de caso",
+      statusOpenSource: "Open source",
+      openLive: "Abrir ao vivo",
+      testSimulation: "Testar simula\xE7\xE3o",
+      viewCode: "C\xF3digo",
+      demoPending: "Demo em republica\xE7\xE3o",
       ossEyebrow: "Open Source",
       ossTitle: "Contribui\xE7\xF5es ao MotherML, da Bayer.",
       ossText: "O MotherML \xE9 um framework de machine learning em Python, mantido pelo grupo Bayer e usado em predi\xE7\xE3o de propriedades moleculares e em dados de transcript\xF4mica. Enviei dois PRs para ele.",
@@ -87,16 +96,17 @@
       cmdCases: "Ir para Estudos de caso",
       cmdCapabilities: "Ir para Capacidades",
       cmdContact: "Ir para Contato",
-      cmdFilterData: "Filtrar projetos: Data & Analytics",
-      cmdFilterSoftware: "Filtrar projetos: Software & Backend",
-      cmdFilterOss: "Filtrar projetos: Open Source",
+      cmdFilterOpenNow: "Filtrar projetos: Abrir agora",
+      cmdFilterData: "Filtrar projetos: Dados",
+      cmdFilterBackend: "Filtrar projetos: Backend",
+      cmdFilterFullstack: "Filtrar projetos: Full-stack",
       cmdFilterAll: "Mostrar todos os projetos",
       cmdLanguage: "Mudar idioma para English",
       cmdCopyEmail: "Copiar e-mail",
       cmdCvData: "Baixar curr\xEDculo: Data & Analytics (PDF)",
       cmdCvSoftware: "Baixar curr\xEDculo: Software & Backend (PDF)",
       cmdTerminal: "Abrir terminal interativo",
-      cmdScienceFit: "Abrir Science Fit (app ao vivo)",
+      cmdMercavel: "Abrir Mercavel (ao vivo)",
       cvData: "Data & Analytics (PDF)",
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "Status do CI",
@@ -128,8 +138,8 @@
       messagePlaceholder: "Conte um pouco sobre seu desafio de dados, dashboard ou automa\xE7\xE3o.",
       send: "Enviar mensagem",
       footer: "Todos os direitos reservados.",
-      viewRepo: "Ver reposit\xF3rio",
-      viewDemo: "Ver demo",
+      viewRepo: "C\xF3digo",
+      viewDemo: "Abrir demo",
       backToTop: "Voltar ao topo",
       menuClose: "Fechar menu",
       mailtoLink: "sergio.gabriel.meyer10@gmail.com",
@@ -172,13 +182,22 @@
       mini3: "APIs and interfaces",
       skillsTitle: "Skills & Tools",
       projectsEyebrow: "Portfolio",
-      projectsTitle: "Published projects, with code you can inspect.",
-      projectsDescription: "Pipelines, APIs and analyses published on GitHub. Filter by area to see only what matters to you.",
-      filterGroupLabel: "Filter projects by area",
+      projectsTitle: "Projects you can open right now",
+      projectsDescription: "Demo first. Code, tests and architecture decisions right behind it, for anyone who wants to audit.",
+      filterGroupLabel: "Filter projects",
       filterAll: "All",
-      filterData: "Data & Analytics",
-      filterSoftware: "Software & Backend",
-      filterOss: "Open Source",
+      filterOpenNow: "Open now",
+      filterData: "Data",
+      filterBackend: "Backend",
+      filterFullstack: "Full-stack",
+      statusLive: "Live",
+      statusInteractiveDemo: "Interactive demo",
+      statusCaseStudy: "Case study",
+      statusOpenSource: "Open source",
+      openLive: "Open live",
+      testSimulation: "Test simulation",
+      viewCode: "Code",
+      demoPending: "Demo being republished",
       ossEyebrow: "Open Source",
       ossTitle: "Contributions to MotherML, by Bayer.",
       ossText: "MotherML is a Python machine learning framework maintained by the Bayer group and used for molecular property prediction and transcriptomics data. I have sent it two PRs.",
@@ -194,16 +213,17 @@
       cmdCases: "Go to Case studies",
       cmdCapabilities: "Go to Core Capabilities",
       cmdContact: "Go to Contact",
-      cmdFilterData: "Filter projects: Data & Analytics",
-      cmdFilterSoftware: "Filter projects: Software & Backend",
-      cmdFilterOss: "Filter projects: Open Source",
+      cmdFilterOpenNow: "Filter projects: Open now",
+      cmdFilterData: "Filter projects: Data",
+      cmdFilterBackend: "Filter projects: Backend",
+      cmdFilterFullstack: "Filter projects: Full-stack",
       cmdFilterAll: "Show all projects",
       cmdLanguage: "Switch language to Portugu\xEAs",
       cmdCopyEmail: "Copy email",
       cmdCvData: "Download r\xE9sum\xE9: Data & Analytics (PDF)",
       cmdCvSoftware: "Download r\xE9sum\xE9: Software & Backend (PDF)",
       cmdTerminal: "Open interactive terminal",
-      cmdScienceFit: "Open Science Fit (live app)",
+      cmdMercavel: "Open Mercavel (live)",
       cvData: "Data & Analytics (PDF)",
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "CI status",
@@ -235,8 +255,8 @@
       messagePlaceholder: "Tell me a bit about your data, dashboard, or automation challenge.",
       send: "Send message",
       footer: "All rights reserved.",
-      viewRepo: "View repository",
-      viewDemo: "View demo",
+      viewRepo: "Code",
+      viewDemo: "Open demo",
       backToTop: "Back to top",
       menuClose: "Close menu",
       mailtoLink: "sergio.gabriel.meyer10@gmail.com",
@@ -248,89 +268,68 @@
   };
   var projects = [
     {
-      title: "Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
-      titleEn: "Science Fit \u2014 Evidence-Based Training & Nutrition Engine",
-      category: "Full-Stack & Ci\xEAncia do Esporte",
-      categoryEn: "Full-Stack & Sports Science",
-      description: "Monorepo TypeScript (Core + Next.js) que modela TDEE/BMR din\xE2mico, faixas cient\xEDficas de volume muscular (MEV/MAV/MRV), c\xE1lculo de e1RM ajustado por RIR, d\xE9bito de sono com autorregula\xE7\xE3o de treino e tend\xEAncia de peso por m\xE9dia m\xF3vel de 7 dias, coberto por 273 testes no core e 126 na interface.",
-      descriptionEn: "TypeScript monorepo (Core + Next.js) modeling dynamic TDEE/BMR, scientific muscle volume landmarks (MEV/MAV/MRV), RIR-adjusted e1RM estimation, sleep-debt workout autoregulation, and 7-day moving average weight trends, backed by 273 core tests and 126 UI tests.",
-      result: "Vitest (273 + 126 testes) \u2022 Vercel",
-      resultEn: "Vitest (273 + 126 tests) \u2022 Vercel",
-      technologies: ["TypeScript", "Next.js", "PostgreSQL", "Vitest (273 + 126 tests)"],
-      live: "https://science-fit-nine.vercel.app/",
-      areas: ["software", "data"],
-      featured: true,
-      flow: ["Core fisiol\xF3gico", "Next.js", "PostgreSQL", "Vercel"],
-      flowEn: ["Physiology core", "Next.js", "PostgreSQL", "Vercel"]
-    },
-    {
       title: "Mercavel \u2014 Comparador de Pre\xE7os",
       titleEn: "Mercavel \u2014 Price Comparison",
+      slug: "mercavel",
+      status: "live",
+      summary: "Comparador de pre\xE7os de Cascavel: mercados, postos e farm\xE1cias, com cesta comparada e data da coleta.",
+      summaryEn: "Price comparison for Cascavel: supermarkets, gas stations and pharmacies, with a compared basket and collection dates.",
+      proof: "Ao vivo sem cadastro \u2022 46 estabelecimentos conferidos em 26/12/2026",
+      proofEn: "Live, no sign-up \u2022 46 establishments checked on Dec 26, 2026",
+      image: "assets/projects/mercavel.svg",
+      imageAlt: "Painel visual de Mercavel \u2014 Comparador de Pre\xE7os",
+      imageAltEn: "Visual panel for Mercavel \u2014 Comparador de Pre\xE7os",
+      categories: ["open-now", "data", "fullstack"],
       category: "Data Engineering & Full-Stack",
       categoryEn: "Data Engineering & Full-Stack",
-      description: "Comparador e rastreador di\xE1rio de pre\xE7os entre supermercados de Cascavel/PR. A coleta roda em 4 shards paralelos no GitHub Actions e o pareamento de produtos acontece em duas etapas: EAN exato e uma heur\xEDstica de marca, nome e gramatura normalizados.",
-      descriptionEn: "Daily price tracker and comparison across supermarkets in Cascavel/PR. Collection runs in 4 parallel GitHub Actions shards and product matching happens in two steps: exact EAN, then a heuristic on normalized brand, name and weight.",
+      description: "Comparador e rastreador di\xE1rio de pre\xE7os entre mercados, postos e farm\xE1cias de Cascavel/PR. A coleta roda em 4 shards paralelos no GitHub Actions e o pareamento de produtos acontece em duas etapas: EAN exato e uma heur\xEDstica de marca, nome e gramatura normalizados.",
+      descriptionEn: "Daily price tracker and comparison across supermarkets, gas stations and pharmacies in Cascavel/PR. Collection runs in 4 parallel GitHub Actions shards and product matching happens in two steps: exact EAN, then a heuristic on normalized brand, name and weight.",
       result: "Coleta di\xE1ria em 4 shards \u2022 Testes com Vitest",
       resultEn: "Daily collection in 4 shards \u2022 Vitest tests",
       technologies: ["TypeScript", "React", "Node.js", "Supabase", "Vitest", "GitHub Actions"],
-      repository: "https://github.com/sergiomeyer23/Mercavel",
+      repoUrl: "https://github.com/sergiomeyer23/Mercavel",
       ci: "https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI",
-      live: "https://mercavel.vercel.app/",
-      areas: ["data", "software"],
+      demoUrl: "https://www.mercavel.com.br/",
       featured: true,
       flow: ["4 shards \xB7 Actions", "EAN + heur\xEDstica", "Supabase", "React + TypeScript"],
       flowEn: ["4 shards \xB7 Actions", "EAN + heuristic", "Supabase", "React + TypeScript"]
     },
     {
-      title: "Expense Tracker API",
-      titleEn: "Expense Tracker API",
-      category: "Backend & REST API",
-      categoryEn: "Backend & REST API",
-      description: "API REST de gest\xE3o financeira pessoal em camadas (Controller, Service e Repository), com valida\xE7\xE3o por DTOs e erros no formato RFC 7807. O schema \xE9 versionado com migrations Flyway, a documenta\xE7\xE3o sai em OpenAPI (Swagger UI), o Actuator exp\xF5e a sa\xFAde da aplica\xE7\xE3o e o GitHub Actions roda os testes a cada push. PostgreSQL sobe via Docker Compose.",
-      descriptionEn: "Personal finance REST API in layers (Controller, Service and Repository), with DTO validation and RFC 7807 error responses. The schema is versioned with Flyway migrations, docs are served as OpenAPI (Swagger UI), Actuator exposes application health and GitHub Actions runs the tests on every push. PostgreSQL runs through Docker Compose.",
-      result: "Flyway \u2022 Swagger \u2022 Actuator \u2022 CI",
-      resultEn: "Flyway \u2022 Swagger \u2022 Actuator \u2022 CI",
-      technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Flyway", "OpenAPI", "Actuator", "Docker Compose", "JUnit 5", "GitHub Actions"],
-      repository: "https://github.com/sergiomeyer23/expense-tracker-api",
-      ci: "https://github.com/sergiomeyer23/expense-tracker-api/actions/workflows/ci.yml/badge.svg",
-      areas: ["software"],
-      flow: ["Controller", "Service", "Repository", "Flyway + PostgreSQL"]
-    },
-    {
-      title: "Olist Sales Performance Analysis",
-      titleEn: "Olist Sales Performance Analysis",
-      category: "E-commerce Analytics & Customer/Seller Insights",
-      categoryEn: "E-commerce Analytics & Customer/Seller Insights",
-      description: "Pipeline anal\xEDtico com limpeza de 9 CSVs, cache em Parquet, 20 fun\xE7\xF5es de an\xE1lise e dashboard Streamlit com 6 abas para investigar sazonalidade, Pareto, frete, atraso e satisfa\xE7\xE3o.",
-      descriptionEn: "Analytical pipeline covering 9 CSVs, Parquet cache, 20 analysis functions and a 6-tab Streamlit dashboard to explore seasonality, Pareto, freight, delays and satisfaction.",
-      result: "R$ 13,2M analisados \u2022 96 mil pedidos",
-      resultEn: "BRL 13.2M analyzed \u2022 96k orders",
-      technologies: ["Python", "Pandas", "Plotly", "Streamlit", "Pytest"],
-      repository: "https://github.com/sergiomeyer23/olist-sales-performance-analysis",
-      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/olist-sales-performance-analysis/main?label=CI",
-      areas: ["data"],
-      flow: ["9 CSVs", "Cache Parquet", "20 fun\xE7\xF5es", "Streamlit"],
-      flowEn: ["9 CSVs", "Parquet cache", "20 functions", "Streamlit"]
-    },
-    {
-      title: "Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
-      titleEn: "Print Guard: Scheduled Printing with Confirmation",
-      category: "Windows Automation & Failure Recovery",
-      categoryEn: "Windows Automation & Failure Recovery",
-      description: "CLI em Python que gera um relat\xF3rio em PDF, imprime e s\xF3 marca o dia como conclu\xEDdo depois que o job sai da fila de impress\xE3o. Cada tentativa \xE9 gravada num di\xE1rio SQLite antes do envio, um lock do sistema operacional impede execu\xE7\xF5es simult\xE2neas e, quando o resultado n\xE3o pode ser confirmado, o estado fica unknown e nada \xE9 reimpresso sozinho. O backend do Windows foi validado numa fila de impress\xE3o real no CI, mas ainda n\xE3o numa impressora f\xEDsica.",
-      descriptionEn: "Python CLI that renders a PDF report, prints it and marks the day done only after the job leaves the print queue. Each attempt is written to a SQLite journal before sending, an OS-level lock blocks simultaneous runs and, when the outcome can't be confirmed, the state stays unknown and nothing is reprinted automatically. The Windows backend was validated against a real print queue in CI, but not yet on a physical printer.",
-      result: "Testes com inje\xE7\xE3o de falhas \u2022 CI em Linux e Windows",
-      resultEn: "Fault-injection tests \u2022 Linux and Windows CI",
-      technologies: ["Python", "SQLite", "PowerShell", "ReportLab", "GitHub Actions"],
-      repository: "https://github.com/sergiomeyer23/print-guard",
-      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/print-guard/main?label=CI",
-      areas: ["software"],
-      flow: ["Relat\xF3rio PDF", "Di\xE1rio SQLite", "Impress\xE3o", "Job saiu da fila"],
-      flowEn: ["PDF report", "SQLite journal", "Print", "Job left the queue"]
+      title: "Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
+      titleEn: "Science Fit \u2014 Evidence-Based Training & Nutrition Engine",
+      slug: "science-fit",
+      status: "case-study",
+      summary: "Motor de treino e nutri\xE7\xE3o baseado em evid\xEAncias: TDEE din\xE2mico, volume muscular e autorregula\xE7\xE3o por sono.",
+      summaryEn: "Evidence-based training and nutrition engine: dynamic TDEE, muscle volume landmarks and sleep autoregulation.",
+      proof: "Estudo de caso \u2022 demo em republica\xE7\xE3o (link anterior fora do ar em 26/12/2026)",
+      proofEn: "Case study \u2022 demo being republished (previous link was down on Dec 26, 2026)",
+      image: "assets/projects/science-fit.svg",
+      imageAlt: "Painel visual de Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
+      imageAltEn: "Visual panel for Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
+      categories: ["fullstack", "data"],
+      category: "Full-Stack & Ci\xEAncia do Esporte",
+      categoryEn: "Full-Stack & Sports Science",
+      description: "Monorepo TypeScript (Core + Next.js) que modela TDEE/BMR din\xE2mico, faixas cient\xEDficas de volume muscular (MEV/MAV/MRV), c\xE1lculo de e1RM ajustado por RIR, d\xE9bito de sono com autorregula\xE7\xE3o de treino e tend\xEAncia de peso por m\xE9dia m\xF3vel de 7 dias.",
+      descriptionEn: "TypeScript monorepo (Core + Next.js) modeling dynamic TDEE/BMR, scientific muscle volume landmarks (MEV/MAV/MRV), RIR-adjusted e1RM estimation, sleep-debt workout autoregulation, and 7-day moving average weight trends.",
+      result: "Estudo de caso \u2022 demo em republica\xE7\xE3o",
+      resultEn: "Case study \u2022 demo being republished",
+      technologies: ["TypeScript", "Next.js", "PostgreSQL", "Vitest"],
+      flow: ["Core fisiol\xF3gico", "Next.js", "PostgreSQL", "Vercel"],
+      flowEn: ["Physiology core", "Next.js", "PostgreSQL", "Vercel"]
     },
     {
       title: "Mangos \u2014 Gest\xE3o de Caixa com IA",
       titleEn: "Mangos \u2014 Cash Management with AI",
+      slug: "mangos",
+      status: "interactive-demo",
+      summary: "Gest\xE3o de caixa em linguagem natural para microempreendedores, com c\xE1lculo determin\xEDstico e diagn\xF3stico simples.",
+      summaryEn: "Natural-language cash management for micro-entrepreneurs, with deterministic math and a plain-language diagnosis.",
+      proof: "Demo p\xFAblica sem cadastro \u2022 28 autotestes no reposit\xF3rio",
+      proofEn: "Public demo, no sign-up \u2022 28 self-tests in the repository",
+      image: "assets/projects/mangos.svg",
+      imageAlt: "Painel visual de Mangos \u2014 Gest\xE3o de Caixa com IA",
+      imageAltEn: "Visual panel for Mangos \u2014 Gest\xE3o de Caixa com IA",
+      categories: ["open-now", "fullstack"],
       category: "AI for Impact \u2022 Natural Language to Structured Data",
       categoryEn: "AI for Impact \u2022 Natural Language to Structured Data",
       description: "Aplica\xE7\xE3o web de gest\xE3o de caixa para jovens microempreendedores: aceita frases como \u201Cvendi 6 bolos a 12 e gastei 40 de ingrediente\u201D e converte em lan\xE7amentos estruturados, com resultado por produto, sugest\xE3o de pre\xE7o e diagn\xF3stico em linguagem simples. Todo c\xE1lculo roda em fun\xE7\xF5es determin\xEDsticas testadas (28 autotestes), com o LLM restrito \xE0 extra\xE7\xE3o e \xE0 reda\xE7\xE3o. Projeto do NAUFest Challenge 2026 (#AIForImpact).",
@@ -338,47 +337,53 @@
       result: "28 autotestes \u2022 Funciona offline sem IA",
       resultEn: "28 self-tests \u2022 Works offline without AI",
       technologies: ["JavaScript", "Google Gemini", "Chart.js", "localStorage", "SheetJS"],
-      repository: "https://github.com/sergiomeyer23/Mangos",
-      live: "https://sergiomeyer23.github.io/Mangos/",
-      areas: ["software"],
+      repoUrl: "https://github.com/sergiomeyer23/Mangos",
+      demoUrl: "https://sergiomeyer23.github.io/Mangos/",
       flow: ["Texto livre", "LLM extrai", "C\xE1lculo determin\xEDstico", "Diagn\xF3stico"],
       flowEn: ["Free text", "LLM extracts", "Deterministic math", "Diagnosis"]
     },
     {
-      title: "FalowAI",
-      titleEn: "FalowAI",
-      category: "Full-Stack & EdTech",
-      categoryEn: "Full-Stack & EdTech",
-      description: "Plataforma de aprendizado adaptativo de ingl\xEAs com laborat\xF3rio de pron\xFAncia, dashboard de progresso e motor de gamifica\xE7\xE3o. As regras anti-farming de XP s\xE3o testadas no backend.",
-      descriptionEn: "Adaptive English learning platform with a pronunciation lab, a progress dashboard and a gamification engine. The anti-farming XP rules are tested in the backend.",
-      result: "Next.js no front \u2022 Spring Boot no back",
-      resultEn: "Next.js frontend \u2022 Spring Boot backend",
-      technologies: ["TypeScript", "Next.js", "Java", "Spring Boot"],
-      repository: "https://github.com/sergiomeyer23/FalowAI",
-      areas: ["software"],
-      flow: ["Pron\xFAncia", "Regras de XP", "Painel de progresso"],
-      flowEn: ["Pronunciation", "XP rules", "Progress dashboard"]
-    },
-    {
-      title: "WEG Equity Pipeline",
-      titleEn: "WEG Equity Pipeline",
-      category: "Data Engineering & Quantitative Finance",
-      categoryEn: "Data Engineering & Quantitative Finance",
-      description: "Pipeline ETL modular que extrai demonstrativos regulat\xF3rios da CVM e cota\xE7\xF5es do Yahoo Finance para a WEG (WEGE3.SA), calcula m\xFAltiplos fundamentalistas e roda valuation por Fluxo de Caixa Descontado (DCF). Publica um dashboard interativo e aceita execu\xE7\xE3o determin\xEDstica com --mock e --live.",
-      descriptionEn: "Modular ETL pipeline that extracts regulatory statements from CVM and quotes from Yahoo Finance for WEG (WEGE3.SA), computes fundamental multiples and runs a Discounted Cash Flow (DCF) valuation. It publishes an interactive dashboard and supports deterministic runs with --mock and --live.",
-      result: "DCF reproduz\xEDvel: --mock determin\xEDstico, --live com dados reais",
-      resultEn: "Reproducible DCF: deterministic --mock, --live with real data",
-      technologies: ["Python", "Pandas", "Streamlit", "Pytest", "GitHub Actions"],
-      repository: "https://github.com/sergiomeyer23/weg_equity_pipeline",
-      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI",
-      areas: ["data"],
-      featured: true,
-      flow: ["CVM + Yahoo Finance", "ETL", "M\xFAltiplos + DCF", "Streamlit"],
-      flowEn: ["CVM + Yahoo Finance", "ETL", "Multiples + DCF", "Streamlit"]
+      title: "Olist Sales Performance Analysis",
+      titleEn: "Olist Sales Performance Analysis",
+      slug: "olist",
+      status: "case-study",
+      summary: "An\xE1lise de vendas de e-commerce: sazonalidade, Pareto, frete, atraso e satisfa\xE7\xE3o em dashboard Streamlit.",
+      summaryEn: "E-commerce sales analysis: seasonality, Pareto, freight, delays and satisfaction in a Streamlit dashboard.",
+      proof: "96 mil pedidos e R$ 13,2M analisados \u2022 9 CSVs, 20 fun\xE7\xF5es, 6 abas",
+      proofEn: "96k orders and BRL 13.2M analyzed \u2022 9 CSVs, 20 functions, 6 tabs",
+      image: "assets/projects/olist.svg",
+      imageAlt: "Painel visual de Olist Sales Performance Analysis",
+      imageAltEn: "Visual panel for Olist Sales Performance Analysis",
+      categories: ["data"],
+      category: "E-commerce Analytics & Customer/Seller Insights",
+      categoryEn: "E-commerce Analytics & Customer/Seller Insights",
+      description: "Pipeline anal\xEDtico com limpeza de 9 CSVs, cache em Parquet, 20 fun\xE7\xF5es de an\xE1lise e dashboard Streamlit com 6 abas para investigar sazonalidade, Pareto, frete, atraso e satisfa\xE7\xE3o.",
+      descriptionEn: "Analytical pipeline covering 9 CSVs, Parquet cache, 20 analysis functions and a 6-tab Streamlit dashboard to explore seasonality, Pareto, freight, delays and satisfaction.",
+      result: "R$ 13,2M analisados \u2022 96 mil pedidos",
+      resultEn: "BRL 13.2M analyzed \u2022 96k orders",
+      technologies: ["Python", "Pandas", "Plotly", "Streamlit", "Pytest"],
+      repoUrl: "https://github.com/sergiomeyer23/olist-sales-performance-analysis",
+      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/olist-sales-performance-analysis/main?label=CI",
+      flow: ["9 CSVs", "Cache Parquet", "20 fun\xE7\xF5es", "Streamlit"],
+      flowEn: ["9 CSVs", "Parquet cache", "20 functions", "Streamlit"]
     },
     {
       title: "MotherML (Bayer-Group)",
       titleEn: "MotherML (Bayer-Group)",
+      slug: "motherml",
+      status: "open-source",
+      summary: "Dois PRs mergeados no framework de ML da Bayer: corre\xE7\xE3o do bug de str.lstrip e valida\xE7\xE3o sem vazamento por scaffold.",
+      summaryEn: "Two merged PRs in Bayer's ML framework: the str.lstrip bug fix and scaffold-based leakage-free validation.",
+      proof: "PR #91 e PR #106 mergeados, com testes de regress\xE3o",
+      proofEn: "PR #91 and PR #106 merged, with regression tests",
+      image: "assets/projects/motherml.svg",
+      imageAlt: "Painel visual de MotherML (Bayer-Group)",
+      imageAltEn: "Visual panel for MotherML (Bayer-Group)",
+      categories: ["open-now", "data"],
+      primaryLinks: [
+        { label: "Ver PR #91", labelEn: "View PR #91", url: "https://github.com/Bayer-Group/MotherML/pull/91" },
+        { label: "Ver PR #106", labelEn: "View PR #106", url: "https://github.com/Bayer-Group/MotherML/pull/106" }
+      ],
       category: "Open Source & Machine Learning",
       categoryEn: "Open Source & Machine Learning",
       description: 'Contribui\xE7\xF5es para o framework de Machine Learning em Python mantido pelo grupo Bayer, usado em predi\xE7\xE3o de propriedades moleculares e dados de transcript\xF4mica. O PR #91 corrige um bug no registro de modelos: o nome do algoritmo era derivado com str.lstrip, que remove caracteres e n\xE3o um prefixo, ent\xE3o um m\xF3dulo como m_mlp virava "lp" e n\xE3o era encontrado. Inclu\xED testes de regress\xE3o. O PR #106 adiciona um transformer que agrupa compostos por scaffold de Murcko na valida\xE7\xE3o cruzada, evitando vazamento de dados entre mol\xE9culas parecidas.',
@@ -386,15 +391,121 @@
       result: "2 PRs com testes de regress\xE3o \u2022 Bayer-Group",
       resultEn: "2 PRs with regression tests \u2022 Bayer-Group",
       technologies: ["Python", "Scikit-Learn", "RDKit", "Cross-validation"],
-      repository: "https://github.com/Bayer-Group/MotherML",
+      repoUrl: "https://github.com/Bayer-Group/MotherML",
       ci: "https://github.com/Bayer-Group/MotherML/actions/workflows/workflow.yml/badge.svg",
-      areas: ["oss", "data"],
-      featured: true,
       flow: ["PR #91 Registry fix", "PR #106 Scaffold CV"]
+    },
+    {
+      title: "WEG Equity Pipeline",
+      titleEn: "WEG Equity Pipeline",
+      slug: "weg-equity-pipeline",
+      status: "case-study",
+      summary: "Pipeline de dados da CVM e cota\xE7\xF5es para m\xFAltiplos e valuation DCF da WEG. N\xE3o \xE9 recomenda\xE7\xE3o de investimento.",
+      summaryEn: "CVM filings and quotes pipeline for WEG multiples and DCF valuation. Not investment advice.",
+      proof: "Execu\xE7\xE3o --mock determin\xEDstica, sem chave de API",
+      proofEn: "Deterministic --mock run, no API key needed",
+      image: "assets/projects/weg-equity-pipeline.svg",
+      imageAlt: "Painel visual de WEG Equity Pipeline",
+      imageAltEn: "Visual panel for WEG Equity Pipeline",
+      categories: ["data", "backend"],
+      category: "Data Engineering & Quantitative Finance",
+      categoryEn: "Data Engineering & Quantitative Finance",
+      description: "Pipeline ETL modular que extrai demonstrativos regulat\xF3rios da CVM e cota\xE7\xF5es do Yahoo Finance para a WEG (WEGE3.SA), calcula m\xFAltiplos fundamentalistas e roda valuation por Fluxo de Caixa Descontado (DCF). Publica um dashboard interativo e aceita execu\xE7\xE3o determin\xEDstica com --mock e --live.",
+      descriptionEn: "Modular ETL pipeline that extracts regulatory statements from CVM and quotes from Yahoo Finance for WEG (WEGE3.SA), computes fundamental multiples and runs a Discounted Cash Flow (DCF) valuation. It publishes an interactive dashboard and supports deterministic runs with --mock and --live.",
+      result: "DCF reproduz\xEDvel: --mock determin\xEDstico, --live com dados reais",
+      resultEn: "Reproducible DCF: deterministic --mock, --live with real data",
+      technologies: ["Python", "Pandas", "Streamlit", "Pytest", "GitHub Actions"],
+      repoUrl: "https://github.com/sergiomeyer23/weg_equity_pipeline",
+      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI",
+      flow: ["CVM + Yahoo Finance", "ETL", "M\xFAltiplos + DCF", "Streamlit"],
+      flowEn: ["CVM + Yahoo Finance", "ETL", "Multiples + DCF", "Streamlit"]
+    },
+    {
+      title: "Expense Tracker API",
+      titleEn: "Expense Tracker API",
+      slug: "expense-tracker-api",
+      status: "case-study",
+      summary: "API REST de finan\xE7as pessoais em camadas, com Flyway, OpenAPI (Swagger), Actuator e erros RFC 7807.",
+      summaryEn: "Layered personal-finance REST API with Flyway, OpenAPI (Swagger), Actuator and RFC 7807 errors.",
+      proof: "CI no GitHub Actions \u2022 PostgreSQL via Docker Compose",
+      proofEn: "GitHub Actions CI \u2022 PostgreSQL via Docker Compose",
+      image: "assets/projects/expense-tracker-api.svg",
+      imageAlt: "Painel visual de Expense Tracker API",
+      imageAltEn: "Visual panel for Expense Tracker API",
+      categories: ["backend"],
+      category: "Backend & REST API",
+      categoryEn: "Backend & REST API",
+      description: "API REST de gest\xE3o financeira pessoal em camadas (Controller, Service e Repository), com valida\xE7\xE3o por DTOs e erros no formato RFC 7807. O schema \xE9 versionado com migrations Flyway, a documenta\xE7\xE3o sai em OpenAPI (Swagger UI), o Actuator exp\xF5e a sa\xFAde da aplica\xE7\xE3o e o GitHub Actions roda os testes a cada push. PostgreSQL sobe via Docker Compose.",
+      descriptionEn: "Personal finance REST API in layers (Controller, Service and Repository), with DTO validation and RFC 7807 error responses. The schema is versioned with Flyway migrations, docs are served as OpenAPI (Swagger UI), Actuator exposes application health and GitHub Actions runs the tests on every push. PostgreSQL runs through Docker Compose.",
+      result: "Flyway \u2022 Swagger \u2022 Actuator \u2022 CI",
+      resultEn: "Flyway \u2022 Swagger \u2022 Actuator \u2022 CI",
+      technologies: ["Java 21", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Flyway", "OpenAPI", "Actuator", "Docker Compose", "JUnit 5", "GitHub Actions"],
+      repoUrl: "https://github.com/sergiomeyer23/expense-tracker-api",
+      ci: "https://github.com/sergiomeyer23/expense-tracker-api/actions/workflows/ci.yml/badge.svg",
+      flow: ["Controller", "Service", "Repository", "Flyway + PostgreSQL"]
+    },
+    {
+      title: "Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
+      titleEn: "Print Guard: Scheduled Printing with Confirmation",
+      slug: "print-guard",
+      status: "case-study",
+      summary: "CLI que s\xF3 marca o dia como conclu\xEDdo depois que o job sai da fila de impress\xE3o; sem confirma\xE7\xE3o, fica unknown.",
+      summaryEn: "CLI that marks the day done only after the print job leaves the queue; unconfirmed outcomes stay unknown.",
+      proof: "Testes com inje\xE7\xE3o de falhas \u2022 fila real validada no CI \u2022 ainda n\xE3o em impressora f\xEDsica",
+      proofEn: "Fault-injection tests \u2022 real print queue validated in CI \u2022 not yet on a physical printer",
+      image: "assets/projects/print-guard.svg",
+      imageAlt: "Painel visual de Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
+      imageAltEn: "Visual panel for Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
+      categories: ["backend"],
+      category: "Windows Automation & Failure Recovery",
+      categoryEn: "Windows Automation & Failure Recovery",
+      description: "CLI em Python que gera um relat\xF3rio em PDF, imprime e s\xF3 marca o dia como conclu\xEDdo depois que o job sai da fila de impress\xE3o. Cada tentativa \xE9 gravada num di\xE1rio SQLite antes do envio, um lock do sistema operacional impede execu\xE7\xF5es simult\xE2neas e, quando o resultado n\xE3o pode ser confirmado, o estado fica unknown e nada \xE9 reimpresso sozinho. O backend do Windows foi validado numa fila de impress\xE3o real no CI, mas ainda n\xE3o numa impressora f\xEDsica.",
+      descriptionEn: "Python CLI that renders a PDF report, prints it and marks the day done only after the job leaves the print queue. Each attempt is written to a SQLite journal before sending, an OS-level lock blocks simultaneous runs and, when the outcome can't be confirmed, the state stays unknown and nothing is reprinted automatically. The Windows backend was validated against a real print queue in CI, but not yet on a physical printer.",
+      result: "Testes com inje\xE7\xE3o de falhas \u2022 CI em Linux e Windows",
+      resultEn: "Fault-injection tests \u2022 Linux and Windows CI",
+      technologies: ["Python", "SQLite", "PowerShell", "ReportLab", "GitHub Actions"],
+      repoUrl: "https://github.com/sergiomeyer23/print-guard",
+      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/print-guard/main?label=CI",
+      flow: ["Relat\xF3rio PDF", "Di\xE1rio SQLite", "Impress\xE3o", "Job saiu da fila"],
+      flowEn: ["PDF report", "SQLite journal", "Print", "Job left the queue"]
+    },
+    {
+      title: "FalowAI",
+      titleEn: "FalowAI",
+      slug: "falowai",
+      status: "case-study",
+      summary: "Plataforma de ingl\xEAs adaptativo com laborat\xF3rio de pron\xFAncia, progresso e gamifica\xE7\xE3o anti-farming de XP.",
+      summaryEn: "Adaptive English platform with a pronunciation lab, progress tracking and anti-farming XP gamification.",
+      proof: "Regras anti-farming de XP testadas no backend",
+      proofEn: "Anti-farming XP rules tested in the backend",
+      image: "assets/projects/falowai.svg",
+      imageAlt: "Painel visual de FalowAI",
+      imageAltEn: "Visual panel for FalowAI",
+      categories: ["fullstack", "backend"],
+      category: "Full-Stack & EdTech",
+      categoryEn: "Full-Stack & EdTech",
+      description: "Plataforma de aprendizado adaptativo de ingl\xEAs com laborat\xF3rio de pron\xFAncia, dashboard de progresso e motor de gamifica\xE7\xE3o. As regras anti-farming de XP s\xE3o testadas no backend.",
+      descriptionEn: "Adaptive English learning platform with a pronunciation lab, a progress dashboard and a gamification engine. The anti-farming XP rules are tested in the backend.",
+      result: "Next.js no front \u2022 Spring Boot no back",
+      resultEn: "Next.js frontend \u2022 Spring Boot backend",
+      technologies: ["TypeScript", "Next.js", "Java", "Spring Boot"],
+      repoUrl: "https://github.com/sergiomeyer23/FalowAI",
+      flow: ["Pron\xFAncia", "Regras de XP", "Painel de progresso"],
+      flowEn: ["Pronunciation", "XP rules", "Progress dashboard"]
     },
     {
       title: "Automa\xE7\xE3o de Relat\xF3rio de Vendas",
       titleEn: "Sales Report Automation",
+      slug: "automacao-vendas",
+      status: "case-study",
+      summary: "L\xEA planilhas de vendas, valida linhas e gera relat\xF3rio Excel com resumo, vendas por produto e top 5.",
+      summaryEn: "Reads sales spreadsheets, validates rows and generates an Excel report with summary, sales by product and top 5.",
+      proof: "Relat\xF3rio com 3 abas \u2022 CI no GitHub Actions",
+      proofEn: "3-tab report \u2022 GitHub Actions CI",
+      image: "assets/projects/automacao-vendas.svg",
+      imageAlt: "Painel visual de Automa\xE7\xE3o de Relat\xF3rio de Vendas",
+      imageAltEn: "Visual panel for Automa\xE7\xE3o de Relat\xF3rio de Vendas",
+      categories: ["data", "backend"],
       category: "Excel Automation & Data Quality",
       categoryEn: "Excel Automation & Data Quality",
       description: "Aplica\xE7\xE3o Java que l\xEA planilhas de vendas, valida datas, quantidades e pre\xE7os, filtra o m\xEAs de refer\xEAncia e gera um relat\xF3rio Excel com resumo, vendas por produto e top 5. Linhas inv\xE1lidas s\xE3o reportadas em vez de contaminar os totais.",
@@ -402,9 +513,8 @@
       result: "3 abas \u2022 13 testes \u2022 CI",
       resultEn: "3 tabs \u2022 13 tests \u2022 CI",
       technologies: ["Java", "Apache POI", "Maven", "JUnit 5"],
-      repository: "https://github.com/sergiomeyer23/automacao-planilha",
+      repoUrl: "https://github.com/sergiomeyer23/automacao-planilha",
       ci: "https://img.shields.io/github/check-runs/sergiomeyer23/automacao-planilha/main?label=CI",
-      areas: ["data", "software"],
       flow: ["Excel .xlsx", "Valida\xE7\xE3o", "Relat\xF3rio"],
       flowEn: ["Excel .xlsx", "Validation", "Report"]
     }
@@ -508,54 +618,84 @@
   function skillsHtml() {
     return skills.map((skill) => `<span class="skill">${escapeHtml(skill)}</span>`).join("\n          ");
   }
+  var statusCopyKey = {
+    live: "statusLive",
+    "interactive-demo": "statusInteractiveDemo",
+    "case-study": "statusCaseStudy",
+    "open-source": "statusOpenSource"
+  };
+  function validateProjects(list = projects) {
+    for (const project of list) {
+      if ((project.status === "live" || project.status === "interactive-demo") && !project.demoUrl) {
+        throw new Error(`Projeto ${project.slug}: status ${project.status} exige demoUrl verificada.`);
+      }
+      const urls = [project.demoUrl, project.repoUrl, ...(project.primaryLinks ?? []).map((link) => link.url)];
+      for (const url of urls) {
+        if (url !== void 0 && !/^https:\/\/[^\s]+$/.test(url)) {
+          throw new Error(`Projeto ${project.slug}: URL inv\xE1lida ou n\xE3o verificada: ${url}`);
+        }
+      }
+    }
+  }
   function projectsHtml(lang) {
+    validateProjects();
     const selectedCopy = copy[lang];
-    return projects.map((project) => {
+    return projects.map((project, index) => {
       const title = escapeHtml(localized(lang, project, "title"));
       const category = escapeHtml(localized(lang, project, "category"));
-      const description = escapeHtml(localized(lang, project, "description"));
-      const result = escapeHtml(localized(lang, project, "result"));
-      const repository = project.repository ? escapeHtml(project.repository) : "";
-      const live = project.live ? escapeHtml(project.live) : "";
-      const areas = escapeHtml(project.areas.join(" "));
+      const summary = escapeHtml(localized(lang, project, "summary"));
+      const proof = escapeHtml(localized(lang, project, "proof"));
+      const imageAlt = escapeHtml(localized(lang, project, "imageAlt"));
+      const categories = escapeHtml(project.categories.join(" "));
       const featured = project.featured ? " featured" : "";
+      const statusLabel = escapeHtml(selectedCopy[statusCopyKey[project.status]]);
       const badge = project.ci ? `
           <img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">` : "";
-      const flowSteps = lang === "en" && project.flowEn ? project.flowEn : project.flow;
-      const flow = flowSteps.map((step) => `<span>${escapeHtml(step)}</span>`).join('<i class="arrow" aria-hidden="true">\u2192</i>');
       const tags = project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join("");
-      const liveButton = project.live ? `
-            <a
-              class="btn btn-ghost"
-              href="${live}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnlive>${escapeHtml(selectedCopy.viewDemo)}</span> \u2197
+      const primaryButtons = [];
+      if (project.primaryLinks?.length) {
+        for (const link of project.primaryLinks) {
+          primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>${escapeHtml(lang === "en" ? link.labelEn : link.label)}</span> \u2197
+            </a>`);
+        }
+      } else if (project.demoUrl) {
+        const label = project.status === "live" ? selectedCopy.openLive : selectedCopy.testSimulation;
+        primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnprimary>${escapeHtml(label)}</span> \u2197
+            </a>`);
+      } else if (project.repoUrl) {
+        primaryButtons.push(`
+            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> \u2197
+            </a>`);
+      } else {
+        primaryButtons.push(`
+            <span class="btn btn-ghost" aria-disabled="true">${escapeHtml(selectedCopy.demoPending)}</span>`);
+      }
+      const codeButton = project.repoUrl && (project.demoUrl || project.primaryLinks?.length) ? `
+            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+              <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> \u2197
             </a>` : "";
-      const repositoryButton = repository ? `
-            <a
-              class="btn btn-primary"
-              href="${repository}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span data-btnrepo>${escapeHtml(selectedCopy.viewRepo)}</span> \u2197
-            </a>` : "";
-      return `<article class="project glass${featured}" data-areas="${areas}">
-          <small>${category}</small>
+      return `<article class="project glass${featured}" data-categories="${categories}" data-status="${project.status}">
+          <img class="project-image" src="${escapeHtml(project.image)}" alt="${imageAlt}" width="800" height="450" loading="${index === 0 ? "eager" : "lazy"}" decoding="async">
+
+          <div class="project-head">
+            <small>${category}</small>
+            <span class="status-chip status-${project.status}">${statusLabel}</span>
+          </div>
 
           <h3>${title}</h3>
 
-          <div class="flow">${flow}</div>
+          <p>${summary}</p>
 
-          <p>${description}</p>
-
-          <span class="metric">${result}</span>
+          <span class="metric">${proof}</span>
 
           <div class="tags">${tags}</div>${badge}
 
-          <div class="project-actions">${repositoryButton}${liveButton}
+          <div class="project-actions">${primaryButtons.join("")}${codeButton}
           </div>
         </article>`;
     }).join("\n        ");
@@ -648,8 +788,8 @@
   function applyProjectFilter(filter) {
     currentFilter = filter;
     document.querySelectorAll("#projects .project").forEach((card) => {
-      const areas = (card.dataset.areas || "").split(" ");
-      card.hidden = !(filter === "all" || areas.includes(filter));
+      const categories = (card.dataset.categories || "").split(" ");
+      card.hidden = !(filter === "all" || categories.includes(filter));
     });
     document.querySelectorAll("[data-filter]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
@@ -978,16 +1118,20 @@
       { label: c.cmdCases, run: () => scrollToSection("cases") },
       { label: c.cmdCapabilities, run: () => scrollToSection("capabilities") },
       { label: c.cmdContact, run: () => scrollToSection("contact") },
+      { label: c.cmdFilterOpenNow, run: () => {
+        applyProjectFilter("open-now");
+        scrollToSection("portfolio");
+      } },
       { label: c.cmdFilterData, run: () => {
         applyProjectFilter("data");
         scrollToSection("portfolio");
       } },
-      { label: c.cmdFilterSoftware, run: () => {
-        applyProjectFilter("software");
+      { label: c.cmdFilterBackend, run: () => {
+        applyProjectFilter("backend");
         scrollToSection("portfolio");
       } },
-      { label: c.cmdFilterOss, run: () => {
-        applyProjectFilter("oss");
+      { label: c.cmdFilterFullstack, run: () => {
+        applyProjectFilter("fullstack");
         scrollToSection("portfolio");
       } },
       { label: c.cmdFilterAll, run: () => {
@@ -998,7 +1142,7 @@
       { label: c.cmdCopyEmail, run: copyEmail },
       { label: c.cmdCvData, run: () => downloadResume("data") },
       { label: c.cmdCvSoftware, run: () => downloadResume("software") },
-      { label: c.cmdScienceFit, run: () => window.open("https://science-fit-nine.vercel.app/", "_blank", "noopener") },
+      { label: c.cmdMercavel, run: () => window.open("https://www.mercavel.com.br/", "_blank", "noopener") },
       { label: c.cmdTerminal, run: () => document.dispatchEvent(new CustomEvent("portfolio:toggle-terminal")) }
     ];
   }
