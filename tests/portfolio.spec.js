@@ -340,7 +340,7 @@ test("o atalho para o conteúdo transfere o foco ao conteúdo principal", async 
   await page.keyboard.press("Enter");
   await expect(page.locator("main#home")).toBeFocused();
   await page.keyboard.press("Tab");
-  const firstAction = page.locator(".hero .btn-primary");
+  const firstAction = page.locator(".world-spot").first();
   await expect(firstAction).toBeFocused();
   expect(await firstAction.evaluate(element => element.matches(":focus-visible"))).toBe(true);
   expect(await firstAction.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThanOrEqual(2);
@@ -503,7 +503,7 @@ test.describe("em telas móveis", () => {
 
     await expect(menu).toBeHidden();
     await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(page.getByRole("link", { name: "Ver projetos" })).toBeFocused();
+    await expect(page.locator(".world-spot").first()).toBeFocused();
   });
 
   test("fecha ao mudar para o layout de desktop", async ({ page }) => {
@@ -809,4 +809,25 @@ test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-ma
   await expect(page.locator("#capabilities")).toContainText("What I bring to an engineering team.");
   await expect(page.locator("#contact")).toContainText("Portuguese (Native) • English (Professional Working Proficiency)");
   await expect(page.locator("#casesGrid")).toContainText("Architecture & Decisions");
+});
+
+test("mundo isométrico: 10 hotspots, painel sincronizado, hash e PT/EN", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator(".world-spot")).toHaveCount(10);
+  await expect(page.locator(".world-panel-title")).toContainText("Mercavel");
+  await expect(page.locator(".world-panel")).toContainText("Comparador de preços de Cascavel");
+  await expect(page.locator(".world-panel")).toContainText("46 estabelecimentos");
+  await expect(page.locator(".world-panel")).not.toContainText("Supermarket management");
+  await page.locator('.world-spot[aria-label="Mangos"]').click();
+  await expect(page.locator(".world-panel-title")).toContainText("Mangos");
+  await expect(page).toHaveURL(/#projeto-mangos$/);
+  await page.locator('.world-list-item:has-text("Science Fit")').click();
+  await expect(page.locator(".world-panel")).toContainText("Estudo de caso");
+  await expect(page.locator(".world-panel .world-cta")).toBeDisabled();
+  await page.locator('.world-spot[aria-label="Relatórios de Vendas"]').click();
+  await expect(page.locator(".world-panel-title")).toContainText("Relatórios de Vendas");
+  await expect(page.locator(".world-building")).toBeVisible();
+  await page.locator('.actions [data-lang="en"]').click();
+  await expect(page.locator(".world-panel")).toContainText("SELECTED PROJECT");
+  await expect(page.locator(".world-panel")).toContainText("Case study");
 });
