@@ -5,7 +5,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "../..");
 const prefix = "/portfolio/";
 const port = Number(process.env.PORTFOLIO_TEST_PORT || 4173);
-const rootFiles = new Set(["index.html", "style.css", "script.js", "engineering.js", "terminal.js", "robots.txt", "sitemap.xml"]);
+const rootFiles = new Set(["index.html", "style.css", "script.js", "engineering.js", "terminal.js", "world.js", "robots.txt", "sitemap.xml"]);
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
@@ -14,6 +14,7 @@ const contentTypes = {
   ".pdf": "application/pdf",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".webp": "image/webp",
   ".txt": "text/plain; charset=utf-8",
   ".xml": "application/xml; charset=utf-8"
 };
