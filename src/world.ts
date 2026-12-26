@@ -100,7 +100,7 @@ function render(): void {
   <div class="world-layout">
     <div class="world-stage" id="worldStage" role="group" aria-label="${t.worldLabel}">
       <div class="world-zoom" style="transform:scale(${zoom})">
-        <img class="world-img" src="assets/world/mundo.webp" width="1518" height="1060" fetchpriority="high" decoding="async"
+        <img class="world-img" src="assets/world/mundo.svg" width="1518" height="1060" fetchpriority="high" decoding="async"
           alt="${lang === "br" ? "Ilha isométrica em miniatura com prédios dos 10 projetos de Sérgio Meyer, praça central, árvores e rio" : "Isometric miniature island with buildings for Sérgio Meyer's 10 projects, central plaza, trees and a river"}">
         ${hotspots}
       </div>
@@ -118,7 +118,7 @@ function render(): void {
     <aside class="world-panel" aria-live="polite">
       <div class="world-panel-top"><span>${t.selected}</span><span>${String(selected + 1).padStart(2, "0")} / 10</span></div>
       <div class="world-panel-img">
-        <img src="assets/world/${p.slug}.webp" alt="${escapeHtml(lang === "br" ? p.imageAlt : p.imageAltEn)}" loading="lazy" decoding="async">
+        <img src="assets/world/${p.slug}.svg" alt="${escapeHtml(lang === "br" ? p.imageAlt : p.imageAltEn)}" loading="lazy" decoding="async">
         <span class="world-panel-chip">${spot.icon} ${escapeHtml(spot.short)}</span>
         <span class="world-status">${t.status[p.status]}</span>
       </div>
