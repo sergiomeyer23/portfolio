@@ -1,4 +1,4 @@
-// Pré-renderiza os cards (skills, projetos, estudos de caso e capacidades)
+// Pré-renderiza os cards (skills, projetos e capacidades)
 // em PT direto no index.html, entre os comentários <!-- prerender:*:start/end -->.
 // A fonte é a mesma do navegador (src/data.ts + src/render.ts), então o HTML
 // estático e o JS nunca divergem. Rode via `npm run build`.
@@ -14,7 +14,7 @@ const bundlePath = join(cacheDir, "prerender-bundle.mjs");
 
 buildSync({
   stdin: {
-    contents: 'export { skillsHtml, projectsHtml, servicesHtml, casesHtml } from "./src/render.ts";',
+    contents: 'export { skillsHtml, projectsHtml, servicesHtml } from "./src/render.ts";',
     resolveDir: root,
     loader: "ts"
   },
@@ -31,7 +31,6 @@ const render = await import(`${pathToFileURL(bundlePath).href}?v=${Date.now()}`)
 const sections = {
   skills: render.skillsHtml(),
   projects: render.projectsHtml("br"),
-  cases: render.casesHtml("br"),
   services: render.servicesHtml("br")
 };
 

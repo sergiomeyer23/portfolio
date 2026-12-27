@@ -1,5 +1,5 @@
-import { caseStudies, copy, projects, services, skills } from "./data";
-import type { CaseStudy, Lang, Project, Service } from "./types";
+import { copy, projects, services, skills } from "./data";
+import type { Lang, Project, Service } from "./types";
 
 // Templates puros (sem DOM): usados no navegador para trocar de idioma e no
 // build (scripts/prerender.mjs) para gravar os cards em PT direto no index.html.
@@ -14,7 +14,7 @@ export function escapeHtml(value: unknown): string {
     .replace(/'/g, "&#39;");
 }
 
-function localized(lang: Lang, item: Project | Service | CaseStudy, field: string): string {
+function localized(lang: Lang, item: Project | Service, field: string): string {
   const record = item as unknown as Record<string, unknown>;
   if (lang === "en") {
     const english = record[`${field}En`];
@@ -150,46 +150,3 @@ export function servicesHtml(lang: Lang): string {
     .join("\n        ");
 }
 
-export function casesHtml(lang: Lang): string {
-  const selectedCopy = copy[lang];
-
-  return caseStudies
-    .map(item => {
-      const title = escapeHtml(localized(lang, item, "title"));
-      const challenge = escapeHtml(localized(lang, item, "challenge"));
-      const approach = escapeHtml(localized(lang, item, "approach"));
-      const result = escapeHtml(localized(lang, item, "result"));
-      const tech = item.technologies
-        .map(t => `<span>${escapeHtml(t)}</span>`)
-        .join("");
-
-      const flowSteps = lang === "en" && item.flowEn ? item.flowEn : item.flow;
-      const diagram = flowSteps
-        .map(step => `<li>${escapeHtml(step)}</li>`)
-        .join('<li class="case-flow-arrow" aria-hidden="true">→</li>');
-
-      return `<article class="case glass">
-          <h3>${title}</h3>
-
-          <ol class="case-flow" aria-label="${escapeHtml(selectedCopy.caseDiagram)}: ${title}">${diagram}</ol>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseProblem)}</span>
-            <p>${challenge}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseApproach)}</span>
-            <p>${approach}</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">${escapeHtml(selectedCopy.caseResult)}</span>
-            <p>${result}</p>
-          </div>
-
-          <div class="tags">${tech}</div>
-        </article>`;
-    })
-    .join("\n        ");
-}

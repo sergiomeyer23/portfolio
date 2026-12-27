@@ -85,23 +85,11 @@
         <a href="#home" data-i18n="navHome">Início</a>
         <a href="#about" data-i18n="navAbout">Sobre</a>
         <a href="#portfolio" data-i18n="navPortfolio">Projetos</a>
-        <a href="#cases" data-i18n="navCases">Estudos de caso</a>
         <a href="#capabilities" data-i18n="navServices">Capacidades</a>
         <a href="#contact" data-i18n="navContact">Contato</a>
       </div>
 
       <div class="actions">
-
-        <button
-          class="cmd-open"
-          id="cmdOpen"
-          type="button"
-          aria-haspopup="dialog"
-          aria-keyshortcuts="Control+K Meta+K"
-        >
-          <span data-i18n="cmdButton">Buscar</span>
-          <kbd aria-hidden="true">Ctrl K</kbd>
-        </button>
 
         <div class="lang" role="group" aria-label="Idioma" data-i18n-aria-label="languageLabel">
           <button type="button" class="active" data-lang="br" aria-pressed="true">BR</button>
@@ -140,7 +128,6 @@
     <a href="#home" data-i18n="navHome">Início</a>
     <a href="#about" data-i18n="navAbout">Sobre</a>
     <a href="#portfolio" data-i18n="navPortfolio">Projetos</a>
-    <a href="#cases" data-i18n="navCases">Estudos de caso</a>
     <a href="#capabilities" data-i18n="navServices">Capacidades</a>
     <a href="#contact" data-i18n="navContact">Contato</a>
 
@@ -153,12 +140,6 @@
 
 
   <main id="home" tabindex="-1">
-
-    <!-- Mundo isométrico clicável (imagem + hotspots, etapa 1) -->
-    <section class="world" id="mundo" aria-label="Projetos de Sérgio Meyer em um mundo isométrico clicável">
-      <div id="worldRoot"></div>
-      <noscript><p class="world-noscript">Ative o JavaScript para explorar o mundo, ou veja a <a href="#portfolio">lista de projetos</a>.</p></noscript>
-    </section>
 
     <!-- Hero -->
 
@@ -296,61 +277,6 @@
     </section>
 
 
-    <!-- Telemetria -->
-
-    <section class="telemetry" id="telemetry">
-      <div class="container" id="telemetryRoot"></div>
-    </section>
-
-
-    <!-- Open source -->
-
-    <section class="section oss" id="opensource" aria-labelledby="ossTitle">
-
-      <div class="container oss-grid">
-
-        <div>
-          <span class="eyebrow" data-i18n="ossEyebrow">Open Source</span>
-
-          <h2 id="ossTitle" data-i18n="ossTitle">
-            Contribuições ao MotherML, da Bayer.
-          </h2>
-
-          <p class="text-block" data-i18n="ossText">
-            O MotherML é um framework de machine learning em Python, mantido pelo grupo Bayer e usado em predição de propriedades moleculares e em dados de transcriptômica. Enviei dois PRs para ele.
-          </p>
-        </div>
-
-        <ul class="oss-prs">
-          <li>
-            <a
-              class="pr glass"
-              href="https://github.com/Bayer-Group/MotherML/pull/91"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <code>PR #91</code>
-              <span data-i18n="ossPr91">Correção no Model Registry: nomes de algoritmo corrompidos por lstrip, com testes de regressão</span>
-            </a>
-          </li>
-          <li>
-            <a
-              class="pr glass"
-              href="https://github.com/Bayer-Group/MotherML/pull/106"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <code>PR #106</code>
-              <span data-i18n="ossPr106">Murcko Scaffold Grouping: validação cruzada sem vazamento entre compostos parecidos</span>
-            </a>
-          </li>
-        </ul>
-
-      </div>
-
-    </section>
-
-
     <!-- Sobre -->
 
     <section class="section" id="about">
@@ -403,32 +329,6 @@
             <p data-i18n="aboutText3">
             É esse histórico que me dá vantagem prática: entendo o problema comercial por trás do dado, da execução em loja ao comportamento do shopper, e construo a solução de ponta a ponta.
           </p>
-
-          </div>
-
-
-          <div class="mini-grid">
-
-            <div class="mini glass">
-              <b>ETL</b>
-              <span data-i18n="mini1">
-                pipelines automatizados
-              </span>
-            </div>
-
-            <div class="mini glass">
-              <b>SQL + Python</b>
-              <span data-i18n="mini2">
-                extração e análise
-              </span>
-            </div>
-
-            <div class="mini glass">
-              <b>Java + TypeScript</b>
-              <span data-i18n="mini3">
-                APIs e interfaces
-              </span>
-            </div>
 
           </div>
 
@@ -507,7 +407,6 @@
         </div>
 
 
-        <div class="eng-block" id="dagRoot"></div>
 
 
         <div
@@ -771,124 +670,6 @@
 
       </div>
 
-    </section>
-
-
-        <!-- Casos de estudo -->
-
-    <section class="section" id="cases">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow" data-i18n="casesEyebrow">Estudos de caso</span>
-          <h2 data-i18n="casesTitle">De problema a decisão.</h2>
-          <p data-i18n="casesDescription">
-            Problemas reais, a abordagem que usei e o resultado.
-          </p>
-        </div>
-        <div class="cases" id="casesGrid">
-        <!-- prerender:cases:start -->
-        <article class="case glass">
-          <h3>Olist Sales Performance Analysis</h3>
-
-          <ol class="case-flow" aria-label="Diagrama de arquitetura: Olist Sales Performance Analysis"><li>9 CSVs</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Cache Parquet</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>20 funções de análise</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Dashboard Streamlit</li></ol>
-
-          <div class="case-block">
-            <span class="case-label">Problema</span>
-            <p>Entender onde estavam concentrados os R$ 13,2M de faturamento e por que alguns vendedores entregavam pior do que outros — sem criar relatório manual todo mês.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Arquitetura e decisões</span>
-            <p>Pipeline de 9 CSVs com cache em Parquet, 20 funções de análise e dashboard Streamlit com 6 abas (sazonalidade, Pareto, frete, atraso, satisfação).</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Resultado</span>
-            <p>Base analítica reutilizável + Pareto visual por vendedor e categoria.</p>
-          </div>
-
-          <div class="tags"><span>Python</span><span>Pandas</span><span>Plotly</span><span>Streamlit</span></div>
-        </article>
-        <article class="case glass">
-          <h3>Mercavel — Comparador de Preços</h3>
-
-          <ol class="case-flow" aria-label="Diagrama de arquitetura: Mercavel — Comparador de Preços"><li>APIs públicas dos mercados</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Coleta diária</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Supabase</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Tabela + cesta comparada</li></ol>
-
-          <div class="case-block">
-            <span class="case-label">Problema</span>
-            <p>Consumidor de Cascavel não tinha visibilidade clara de qual mercado era mais barato na semana; comparação manual era inviável.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Arquitetura e decisões</span>
-            <p>Coleta automática diária das APIs públicas de catálogo dos mercados, guardando a data da coleta e o link da oferta; site com tabela por mercado, média por categoria e cesta comparada.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Resultado</span>
-            <p>Comparação real e auditável entre múltiplos mercados.</p>
-          </div>
-
-          <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Supabase</span></div>
-        </article>
-        <article class="case glass">
-          <h3>Mangos — Gestão de Caixa com IA</h3>
-
-          <ol class="case-flow" aria-label="Diagrama de arquitetura: Mangos — Gestão de Caixa com IA"><li>Texto livre</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>LLM extrai</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Cálculo determinístico</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Diagnóstico e preço sugerido</li></ol>
-
-          <div class="case-block">
-            <span class="case-label">Problema</span>
-            <p>Microempreendedores jovens perdiam receita por não controlar caixa nem precificar corretamente; digitar formulários não funcionava.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Arquitetura e decisões</span>
-            <p>Entrada em linguagem natural convertida em lançamentos estruturados; cálculos determinísticos testados (28 autotestes) com LLM restrito à extração/redação.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Resultado</span>
-            <p>Funciona offline mesmo sem IA e sugere preço por produto.</p>
-          </div>
-
-          <div class="tags"><span>JavaScript</span><span>Google Gemini</span><span>Chart.js</span><span>localStorage</span></div>
-        </article>
-        <article class="case glass">
-          <h3>Print Guard: Impressão Agendada com Confirmação</h3>
-
-          <ol class="case-flow" aria-label="Diagrama de arquitetura: Print Guard: Impressão Agendada com Confirmação"><li>Relatório PDF</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Diário SQLite + lock</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Fila de impressão</li><li class="case-flow-arrow" aria-hidden="true">→</li><li>Confirmação ou unknown</li></ol>
-
-          <div class="case-block">
-            <span class="case-label">Problema</span>
-            <p>Uma tarefa agendada que imprime um relatório pode terminar com sucesso enquanto nada sai da impressora: o job fica preso na fila ou o computador reinicia no meio do envio. Reimprimir às cegas gera cópias duplicadas, e não reimprimir perde o relatório.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Arquitetura e decisões</span>
-            <p>Cada tentativa vai para um diário SQLite antes de chamar a impressora e um lock do sistema operacional impede duas execuções ao mesmo tempo. O dia só vira ok quando o job sai da fila. Se o resultado não pode ser confirmado, fica unknown e só uma pessoa decide reimprimir.</p>
-          </div>
-
-          <div class="case-block">
-            <span class="case-label">Resultado</span>
-            <p>Falhas viram alertas em vez de silêncio. Testado com injeção de falhas e contra uma fila de impressão real do Windows no CI.</p>
-          </div>
-
-          <div class="tags"><span>Python</span><span>SQLite</span><span>PowerShell</span><span>GitHub Actions</span></div>
-        </article>
-        <!-- prerender:cases:end -->
-        </div>
-        <div class="eng-block" id="adrRoot"></div>
-      </div>
-    </section>
-
-
-    <!-- Benchmark -->
-
-    <section class="section" id="benchmark">
-      <div class="container">
-        <div class="section-head" id="benchHead"></div>
-        <div id="benchRoot"></div>
-      </div>
     </section>
 
 
@@ -1214,32 +995,9 @@
   </footer>
 
 
-  <!-- Paleta de comandos (Ctrl+K / ⌘K) -->
-
-  <div class="cmd" id="cmd" hidden>
-    <div class="cmd-panel glass" role="dialog" aria-modal="true" aria-labelledby="cmdTitle">
-      <p class="visually-hidden" id="cmdTitle" data-i18n="cmdTitle">Navegar pelo portfólio</p>
-
-      <input
-        id="cmdInput"
-        type="text"
-        autocomplete="off"
-        placeholder="Digite um comando"
-        aria-label="Buscar comando"
-        data-i18n-placeholder="cmdPlaceholder"
-        data-i18n-aria-label="cmdInputLabel"
-      >
-
-      <ul class="cmd-list" id="cmdList"></ul>
-    </div>
-  </div>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js" defer></script>
-  <script src="engineering.js" defer></script>
-  <script src="terminal.js" defer></script>
-  <script src="world.js" defer></script>
 
 </body>
 </html>
