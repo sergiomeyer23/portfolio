@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.10 (2026-12-27)
+- Currículos acessíveis também no menu mobile (antes só apareciam acima de 980px)
+- Corrige o destaque de "Início" no menu ao voltar ao topo e o "Copiado!" exibido mesmo quando a cópia do e-mail falhava
+- Versão em inglês sem restos em português: skills, textos alternativos, link de e-mail do rodapé e a frase da carteira de clientes
+- Acessibilidade: links dos cards com nome único e aviso de nova aba, `autocomplete` no formulário, contraste dos campos e `aria-current` no menu
+- Foto em WebP com fallback JPEG, apple-touch-icon PNG 180x180 e og-image com a URL real do site
+- Dados estruturados como `ProfilePage`; badge de CI do Mercavel lê o workflow `ci.yml`
+- README alinhado aos projetos do site, sem links quebrados
+- Ajustes de revisão: "Copiado!" some se uma nova cópia falhar, barra sob a seção ativa do menu e foco de volta ao botão do menu mobile ao baixar um currículo
+
 ## v0.9 (2026-12-26)
 - Página estática enxuta: hero, sobre + skills, 10 cards demo-first, 3 capacidades e contato
 - Remove o mundo isométrico e seus SVGs, a telemetria, a seção open-source separada (PRs do MotherML seguem no card), os estudos de caso duplicados, o benchmark, o DAG/ADR, o terminal e a paleta de comandos

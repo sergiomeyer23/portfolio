@@ -453,6 +453,42 @@ test.describe("em telas móveis", () => {
     await expect(button).toHaveAccessibleName("Open menu");
   });
 
+  test("oferece os dois currículos no menu móvel", async ({ page }) => {
+    await page.goto("./");
+    await page.locator("#menuBtn").click();
+    const links = page.locator('#mobileMenu a[href$=".pdf"]');
+
+    await expect(links).toHaveCount(2);
+    await expect(links.nth(0)).toBeVisible();
+    await expect(links.nth(0)).toHaveAccessibleName("CV Data & Analytics (PDF)");
+    await expect(links.nth(1)).toBeVisible();
+    await expect(links.nth(1)).toHaveAccessibleName("CV Software & Backend (PDF)");
+  });
+
+  test("devolve o foco ao botão do menu ao baixar um currículo", async ({ page }) => {
+    await page.goto("./");
+    const button = page.locator("#menuBtn");
+    const menu = page.locator("#mobileMenu");
+
+    for (const name of ["CV Data & Analytics (PDF)", "CV Software & Backend (PDF)"]) {
+      await button.click();
+      await menu.getByRole("link", { name }).focus();
+      const download = page.waitForEvent("download");
+      await page.keyboard.press("Enter");
+      expect((await download).suggestedFilename()).toMatch(/^curriculo-sergio-meyer-.+\.pdf$/);
+      await expect(menu).toBeHidden();
+      await expect(button).toBeFocused();
+    }
+
+    // Links de âncora seguem para a seção, sem puxar o foco de volta ao botão.
+    await button.click();
+    await menu.getByRole("link", { name: "Projetos" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#portfolio$/);
+    await expect(menu).toBeHidden();
+    await expect(button).not.toBeFocused();
+  });
+
   test("fecha o menu ao clicar fora", async ({ page }) => {
     await page.goto("./");
     await page.locator("#menuBtn").click();
@@ -559,6 +595,216 @@ test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-ma
   await expect(page.locator("#capabilities")).toContainText("What I bring to an engineering team.");
   await expect(page.locator("#contact")).toContainText("Portuguese (Native) • English (Professional Working Proficiency)");
 });
+
+test("o menu destaca Início de novo ao voltar para o topo", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("./");
+  const active = page.locator(".nav-links a.active");
+
+  await expect(active).toHaveText("Início");
+  await page.locator("#about").evaluate(section => section.scrollIntoView());
+  await expect(active).toHaveText("Sobre");
+  await expect(active).toHaveAttribute("aria-current", "true");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(active).toHaveText("Início");
+  await expect(page.locator(".nav-links a[aria-current]")).toHaveCount(1);
+});
+
+test("a seção ativa do menu tem um indicador além da cor, sem deslocar o layout", async ({ page }) => {
+  await page.goto("./");
+  const active = page.locator(".nav-links a.active");
+  await expect(active).toHaveText("Início");
+
+  const barWidth = link => parseFloat(getComputedStyle(link, "::after").borderBottomWidth) || 0;
+  expect(await active.evaluate(barWidth)).toBeGreaterThanOrEqual(2);
+  expect(await page.locator(".nav-links a:not(.active)").first().evaluate(barWidth)).toBe(0);
+
+  const [withBar, withoutBar] = await active.evaluate(link => {
+    const measure = () => JSON.stringify(link.getBoundingClientRect());
+    const before = measure();
+    link.classList.remove("active");
+    return [before, measure()];
+  });
+  expect(withoutBar).toBe(withBar);
+});
+
+test("só confirma a cópia do e-mail quando ela funciona", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: () => Promise.reject(new Error("Cópia bloqueada no teste")) }
+    });
+  });
+  await page.goto("./");
+
+  const copyButton = page.locator("#copyEmailBtn");
+  await copyButton.click();
+  await expect(page.locator("#toast")).toContainText("Não foi possível copiar");
+  // Leitura imediata: o rótulo "Copiado!" some sozinho e um expect com espera o esconderia.
+  expect((await copyButton.textContent()).trim()).toBe("Copiar e-mail");
+});
+
+test("uma falha logo após copiar desfaz a confirmação no idioma atual", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copyFails = false;
+    Object.defineProperty(navigator, "clipboard", {
+      value: {
+        writeText: () => window.__copyFails ? Promise.reject(new Error("Cópia bloqueada no teste")) : Promise.resolve()
+      }
+    });
+  });
+  // Relógio parado: o rótulo só pode voltar pela falha, nunca pelo temporizador de 2 s.
+  await page.clock.install();
+  await page.goto("./");
+  await page.clock.pauseAt(Date.now() + 60_000);
+  const copyButton = page.locator("#copyEmailBtn");
+
+  for (const { lang, copied, original, failure } of [
+    { lang: "br", copied: "Copiado!", original: "Copiar e-mail", failure: "Não foi possível copiar" },
+    { lang: "en", copied: "Copied!", original: "Copy Email", failure: "Could not copy" }
+  ]) {
+    await page.locator(`.actions [data-lang="${lang}"]`).click();
+    await page.evaluate(() => { window.__copyFails = false; });
+    await copyButton.click();
+    await expect(copyButton).toHaveText(copied);
+
+    await page.evaluate(() => { window.__copyFails = true; });
+    await copyButton.click();
+    await expect(page.locator("#toast")).toContainText(failure);
+    await expect(copyButton).toHaveText(original);
+  }
+
+  // O temporizador da primeira cópia foi cancelado: não encurta uma confirmação posterior.
+  await page.evaluate(() => { window.__copyFails = false; });
+  await copyButton.click();
+  await expect(copyButton).toHaveText("Copied!");
+  await page.clock.runFor(1900);
+  await expect(copyButton).toHaveText("Copied!");
+  await page.clock.runFor(200);
+  await expect(copyButton).toHaveText("Copy Email");
+});
+
+test("a versão em inglês não deixa textos em português", async ({ page }) => {
+  await page.goto("./");
+  await page.locator('.actions [data-lang="en"]').click();
+
+  await expect(page.locator("#skills")).toContainText("REST APIs");
+  await expect(page.locator("#skills")).toContainText("Advanced Excel");
+  await expect(page.locator("#skills")).not.toContainText("Avançado");
+  await expect(page.locator("footer").getByRole("link", { name: "Email", exact: true })).toBeVisible();
+  await expect(page.locator(".photo-inner img")).toHaveAttribute("alt", "Sérgio Meyer, data and software engineer");
+  await expect(page.locator(".portrait-card img")).toHaveAttribute("alt", "Photo of Sérgio Meyer");
+  await expect(page.locator("#about")).toContainText("4,000 active customers");
+
+  for (const card of await page.locator("#projects article").all()) {
+    const title = await card.locator("h3").textContent();
+    await expect(card.locator("img.project-image")).toHaveAttribute("alt", `Visual panel for ${title}`);
+  }
+
+  await page.locator('.actions [data-lang="br"]').click();
+  await expect(page.locator("#skills")).toContainText("Excel Avançado");
+  await expect(page.locator(".portrait-card img")).toHaveAttribute("alt", "Foto de Sérgio Meyer");
+});
+
+test("os links dos cards têm nomes acessíveis únicos e avisam sobre a nova aba", async ({ page }) => {
+  await page.goto("./");
+  const mercavel = page.locator("#projects article").first();
+  await expect(mercavel.getByRole("link", {
+    name: "Código: Mercavel — Comparador de Preços (abre em nova aba)",
+    exact: true
+  })).toBeVisible();
+
+  const names = await page.locator("#projects .project-actions a").evaluateAll(links =>
+    links.map(link => link.getAttribute("aria-label"))
+  );
+  expect(names).not.toContain(null);
+  expect(new Set(names).size).toBe(names.length);
+
+  for (const { lang, notice } of [
+    { lang: "br", notice: "(abre em nova aba)" },
+    { lang: "en", notice: "(opens in a new tab)" }
+  ]) {
+    await page.locator(`.actions [data-lang="${lang}"]`).click();
+    const links = await page.locator("#projects .project-actions a").evaluateAll(elements =>
+      elements.map(element => ({
+        name: element.getAttribute("aria-label") ?? "",
+        visibleText: element.querySelector("span").textContent.trim(),
+        title: element.closest("article").querySelector("h3").textContent.trim()
+      }))
+    );
+    expect(links.length).toBe(names.length);
+    expect(new Set(links.map(link => link.name)).size).toBe(links.length);
+    for (const { name, visibleText, title } of links) {
+      expect(visibleText).not.toBe("");
+      expect(name).toBe(`${visibleText}: ${title} ${notice}`);
+    }
+  }
+});
+
+test("o formulário identifica nome e e-mail para preenchimento automático", async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator('#contactForm input[name="name"]')).toHaveAttribute("autocomplete", "name");
+  await expect(page.locator('#contactForm input[name="email"]')).toHaveAttribute("autocomplete", "email");
+});
+
+test("os metadados de compartilhamento e os dados estruturados são válidos", async ({ page, request }) => {
+  await page.goto("./");
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  expect(data["@type"]).toBe("ProfilePage");
+  expect(data.mainEntity["@type"]).toBe("Person");
+  expect(data.mainEntity.name).toBe("Sérgio Meyer");
+
+  const icon = await request.get(await page.locator('link[rel="apple-touch-icon"]').getAttribute("href"));
+  expect(icon.headers()["content-type"]).toBe("image/png");
+  const png = await icon.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([180, 180]);
+
+  // Decodificar no navegador detecta arquivo corrompido, não só cabeçalho errado.
+  const ogSize = await page.evaluate(async () => {
+    const image = new Image();
+    image.src = "assets/og-image.png";
+    await image.decode();
+    return [String(image.naturalWidth), String(image.naturalHeight)];
+  });
+  expect(ogSize).toEqual([
+    await page.locator('meta[property="og:image:width"]').getAttribute("content"),
+    await page.locator('meta[property="og:image:height"]').getAttribute("content")
+  ]);
+
+  for (const selector of [".photo-inner img", ".portrait-card img"]) {
+    const photo = page.locator(selector);
+    await photo.scrollIntoViewIfNeeded();
+    await expect.poll(() => photo.evaluate(image => image.currentSrc)).toMatch(/sergio-open-to-work\.webp$/);
+    await expect.poll(() => photo.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+for (const width of [320, 768, 981, 1100, 1440]) {
+  test(`nenhum conteúdo ultrapassa a largura da tela em ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("./");
+
+    for (const language of ["br", "en"]) {
+      // O seletor visível muda com a largura: no layout móvel ele fica dentro do menu.
+      const menuButton = page.locator("#menuBtn");
+      const isMobile = await menuButton.isVisible();
+      if (isMobile) await menuButton.click();
+      await page.locator(`${isMobile ? "#mobileMenu" : ".actions"} [data-lang="${language}"]`).click();
+      await expect(page.locator("html")).toHaveAttribute("lang", language === "br" ? "pt-BR" : "en");
+      if (isMobile) await menuButton.click();
+      const overflowing = await page.locator("header *, main *, footer *").evaluateAll(elements =>
+        elements
+          .filter(element => {
+            const box = element.getBoundingClientRect();
+            // O campo antispam (.honey) fica fora da borda esquerda de propósito.
+            const pastLeft = box.left < -1 && !element.matches(".honey");
+            return box.width > 0 && (box.right > window.innerWidth + 1 || pastLeft);
+          })
+          .map(element => `${element.tagName}.${element.className}`)
+      );
+      expect(overflowing, `idioma ${language}`).toEqual([]);
+    }
+  });
+}
 
 test("página enxuta: sem mundo, telemetria, cases, benchmark, terminal ou paleta", async ({ page }) => {
   await page.goto("./");

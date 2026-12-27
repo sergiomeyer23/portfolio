@@ -3,6 +3,9 @@ export type Lang = "br" | "en";
 /** Textos da interface por idioma. A chave vem do atributo data-i18n. */
 export type CopyDict = Record<string, string>;
 
+/** Texto único ou, quando muda entre idiomas, um valor por idioma. */
+export type LocalizedText = string | Record<Lang, string>;
+
 export type ProjectStatus = "live" | "interactive-demo" | "case-study" | "open-source";
 
 export type ProjectCategory = "open-now" | "data" | "backend" | "fullstack";

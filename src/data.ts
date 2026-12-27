@@ -1,6 +1,6 @@
-import type { CopyDict, Lang, Project, Service } from "./types";
+import type { CopyDict, Lang, LocalizedText, Project, Service } from "./types";
 
-export const skills: string[] = [
+export const skills: LocalizedText[] = [
   "Python",
   "Pandas",
   "SQL",
@@ -8,7 +8,7 @@ export const skills: string[] = [
   "ETL",
   "Java",
   "Spring Boot",
-  "APIs REST",
+  { br: "APIs REST", en: "REST APIs" },
   "TypeScript",
   "React",
   "Node.js",
@@ -26,7 +26,7 @@ export const skills: string[] = [
   "Data Storytelling",
   "Statistical Analysis",
   "A/B Testing",
-  "Excel Avançado"
+  { br: "Excel Avançado", en: "Advanced Excel" }
 ];
 
 export const copy: Record<Lang, CopyDict> = {
@@ -53,6 +53,9 @@ export const copy: Record<Lang, CopyDict> = {
 
     bubbleValue: "2 PRs",
     bubbleLabel: "MotherML (Bayer)",
+
+    heroImageAlt: "Sérgio Meyer, engenheiro de dados e software",
+    aboutImageAlt: "Foto de Sérgio Meyer",
 
     aboutEyebrow: "Sobre mim",
     aboutTitle: "Engenharia de dados e software, com cabeça de negócio.",
@@ -84,6 +87,7 @@ export const copy: Record<Lang, CopyDict> = {
     testSimulation: "Testar simulação",
     viewCode: "Código",
     demoPending: "Demo em republicação",
+    opensInNewTab: "abre em nova aba",
 
 
     cvData: "Data & Analytics (PDF)",
@@ -150,12 +154,15 @@ export const copy: Record<Lang, CopyDict> = {
     bubbleValue: "2 PRs",
     bubbleLabel: "MotherML (Bayer)",
 
+    heroImageAlt: "Sérgio Meyer, data and software engineer",
+    aboutImageAlt: "Photo of Sérgio Meyer",
+
     aboutEyebrow: "About me",
     aboutTitle: "Data and software engineering, grounded in the business.",
     aboutText1:
       "I'm Sérgio Meyer, a data and software engineer. I build ETL pipelines in Python and SQL, audit databases, and develop backend and full-stack systems with Java, Spring Boot, TypeScript, and React.",
     aboutText2:
-      "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail — managing the analytical routines for a 4,000-customer portfolio and supporting a 50-person sales team.",
+      "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail — managing the analytical routines for a portfolio of 4,000 active customers and providing strategic support to a 50-person sales team.",
     aboutText3:
       "That background is my practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
 
@@ -180,6 +187,7 @@ export const copy: Record<Lang, CopyDict> = {
     testSimulation: "Test simulation",
     viewCode: "Code",
     demoPending: "Demo being republished",
+    opensInNewTab: "opens in a new tab",
 
 
     cvData: "Data & Analytics (PDF)",
@@ -235,13 +243,13 @@ export const projects: Project[] = [
     proofEn: "Live, no sign-up • 46 establishments checked on Dec 26, 2026",
     image: "assets/projects/mercavel.svg",
     imageAlt: "Painel visual de Mercavel — Comparador de Preços",
-    imageAltEn: "Visual panel for Mercavel — Comparador de Preços",
+    imageAltEn: "Visual panel for Mercavel — Price Comparison",
     categories: ["open-now", "data", "fullstack"],
     category: "Data Engineering & Full-Stack",
     categoryEn: "Data Engineering & Full-Stack",
     technologies: ["TypeScript", "React", "Node.js", "Supabase", "Vitest", "GitHub Actions"],
     repoUrl: "https://github.com/sergiomeyer23/Mercavel",
-    ci: "https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI",
+    ci: "https://github.com/sergiomeyer23/Mercavel/actions/workflows/ci.yml/badge.svg?branch=main",
     demoUrl: "https://www.mercavel.com.br/",
     featured: true
   },
@@ -256,7 +264,7 @@ export const projects: Project[] = [
     proofEn: "Case study • demo being republished (previous link was down on Dec 26, 2026)",
     image: "assets/projects/science-fit.svg",
     imageAlt: "Painel visual de Science Fit — Motor de Treino & Nutrição Baseado em Evidências",
-    imageAltEn: "Visual panel for Science Fit — Motor de Treino & Nutrição Baseado em Evidências",
+    imageAltEn: "Visual panel for Science Fit — Evidence-Based Training & Nutrition Engine",
     categories: ["fullstack", "data"],
     category: "Full-Stack & Ciência do Esporte",
     categoryEn: "Full-Stack & Sports Science",
@@ -273,7 +281,7 @@ export const projects: Project[] = [
     proofEn: "Public demo, no sign-up • 28 self-tests in the repository",
     image: "assets/projects/mangos.svg",
     imageAlt: "Painel visual de Mangos — Gestão de Caixa com IA",
-    imageAltEn: "Visual panel for Mangos — Gestão de Caixa com IA",
+    imageAltEn: "Visual panel for Mangos — Cash Management with AI",
     categories: ["open-now", "fullstack"],
     category: "AI for Impact • Natural Language to Structured Data",
     categoryEn: "AI for Impact • Natural Language to Structured Data",
@@ -372,7 +380,7 @@ export const projects: Project[] = [
     proofEn: "Fault-injection tests • real print queue validated in CI • not yet on a physical printer",
     image: "assets/projects/print-guard.svg",
     imageAlt: "Painel visual de Print Guard: Impressão Agendada com Confirmação",
-    imageAltEn: "Visual panel for Print Guard: Impressão Agendada com Confirmação",
+    imageAltEn: "Visual panel for Print Guard: Scheduled Printing with Confirmation",
     categories: ["backend"],
     category: "Windows Automation & Failure Recovery",
     categoryEn: "Windows Automation & Failure Recovery",
@@ -409,7 +417,7 @@ export const projects: Project[] = [
     proofEn: "3-tab report • GitHub Actions CI",
     image: "assets/projects/automacao-vendas.svg",
     imageAlt: "Painel visual de Automação de Relatório de Vendas",
-    imageAltEn: "Visual panel for Automação de Relatório de Vendas",
+    imageAltEn: "Visual panel for Sales Report Automation",
     categories: ["data", "backend"],
     category: "Excel Automation & Data Quality",
     categoryEn: "Excel Automation & Data Quality",

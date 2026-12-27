@@ -23,8 +23,9 @@ Não há backend: o formulário de contato posta para o Web3Forms (chave gratuit
   JS não re-renderiza os cards, só cuida de filtros e troca de idioma.
   Todo dado externo passa por `escapeHtml()` antes de entrar no DOM.
 - **Formulário com duas vias**: Web3Forms quando a `access_key` está configurada;
-  fallback para `mailto:` enquanto ela for o placeholder. Assim o contato nunca fica
-  indisponível mesmo sem JavaScript.
+  fallback para `mailto:` enquanto ela for o placeholder. O fallback depende de
+  JavaScript: sem JS e sem chave configurada o formulário não entrega a mensagem, e o
+  contato fica pelo link `mailto:` da seção.
 
 - **Filtros em Vanilla JS**: cada projeto tem `categories`
   (`open-now`, `data`, `backend`, `fullstack`); `applyProjectFilter()` alterna o

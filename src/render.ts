@@ -23,9 +23,9 @@ function localized(lang: Lang, item: Project | Service, field: string): string {
   return String(record[field] ?? "");
 }
 
-export function skillsHtml(): string {
+export function skillsHtml(lang: Lang): string {
   return skills
-    .map(skill => `<span class="skill">${escapeHtml(skill)}</span>`)
+    .map(skill => `<span class="skill">${escapeHtml(typeof skill === "string" ? skill : skill[lang])}</span>`)
     .join("\n          ");
 }
 
@@ -73,34 +73,39 @@ export function projectsHtml(lang: Lang): string {
         .map(technology => `<span>${escapeHtml(technology)}</span>`)
         .join("");
 
+      // Vários cards repetem "Código": o nome acessível inclui o projeto e avisa da nova aba.
+      const linkName = (label: string): string =>
+        `aria-label="${escapeHtml(label)}: ${title} (${escapeHtml(selectedCopy.opensInNewTab)})"`;
+
       const primaryButtons: string[] = [];
       if (project.primaryLinks?.length) {
         for (const link of project.primaryLinks) {
+          const label = lang === "en" ? link.labelEn : link.label;
           primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
-              <span data-btnprimary>${escapeHtml(lang === "en" ? link.labelEn : link.label)}</span> ↗
+            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" ${linkName(label)}>
+              <span data-btnprimary>${escapeHtml(label)}</span> ↗
             </a>`);
         }
       } else if (project.demoUrl) {
         const label = project.status === "live" ? selectedCopy.openLive : selectedCopy.testSimulation;
         primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(label)}>
               <span data-btnprimary>${escapeHtml(label)}</span> ↗
             </a>`);
       } else if (project.repoUrl) {
         // Sem demo real: o primário é o código, rotulado honestamente.
         primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(selectedCopy.viewCode)}>
               <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> ↗
             </a>`);
       } else {
         primaryButtons.push(`
-            <span class="btn btn-ghost" aria-disabled="true">${escapeHtml(selectedCopy.demoPending)}</span>`);
+            <span class="btn btn-ghost">${escapeHtml(selectedCopy.demoPending)}</span>`);
       }
 
       const codeButton = project.repoUrl && (project.demoUrl || project.primaryLinks?.length)
         ? `
-            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(selectedCopy.viewCode)}>
               <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> ↗
             </a>`
         : "";

@@ -39,7 +39,7 @@ let currentLanguage: Lang = isLang(storedLanguage) ? storedLanguage : "br";
 function renderSkills(): void {
   const container = document.getElementById("skills");
   if (!container) return;
-  container.innerHTML = skillsHtml();
+  container.innerHTML = skillsHtml(currentLanguage);
 }
 
 type Filter = "all" | ProjectCategory;
@@ -113,6 +113,16 @@ function setLanguage(language: string, renderCards = true): void {
     });
 
   document
+    .querySelectorAll<HTMLElement>("[data-i18n-alt]")
+    .forEach(element => {
+      const key = element.dataset.i18nAlt ?? "";
+
+      if (selectedCopy[key]) {
+        element.setAttribute("alt", selectedCopy[key]);
+      }
+    });
+
+  document
     .querySelectorAll<HTMLElement>("[data-lang]")
     .forEach(button => {
       const selected = button.dataset.lang === language;
@@ -123,10 +133,6 @@ function setLanguage(language: string, renderCards = true): void {
   document.documentElement.lang =
     language === "br" ? "pt-BR" : "en";
 
-  document.title = language === "br"
-    ? "Sérgio Meyer | Data & Software Engineer — Python · SQL · Java"
-    : "Sérgio Meyer | Data & Software Engineer — Python · SQL · Java";
-
   const mobileMenu = document.getElementById("mobileMenu");
   if (mobileMenu) {
     mobileMenu.setAttribute("aria-label", selectedCopy.menuLabel);
@@ -135,6 +141,7 @@ function setLanguage(language: string, renderCards = true): void {
   // No carregamento em PT os cards já vêm pré-renderizados no HTML;
   // o JS só re-renderiza ao trocar de idioma (ou se o HTML vier vazio).
   if (renderCards) {
+    renderSkills();
     renderProjects();
     renderServices();
   }
@@ -189,7 +196,8 @@ function setupMobileMenu() {
   });
 
   mobileMenu.querySelectorAll<HTMLElement>("a").forEach(link => {
-    link.addEventListener("click", () => closeMenu());
+    // Um download mantém a página atual; sem isso o foco se perderia com o menu oculto.
+    link.addEventListener("click", () => closeMenu({ restoreFocus: link.hasAttribute("download") }));
   });
 
   document.addEventListener("click", event => {
@@ -306,7 +314,10 @@ function setupScrollSpy() {
   const targets = links
     .map(link => {
       const id = link.getAttribute("href");
-      const section = id ? document.querySelector<HTMLElement>(id) : null;
+      // #home é o <main>, que contém todas as seções e nunca deixa de cruzar a tela;
+      // observar o hero faz "Início" voltar a ficar ativo ao subir a página.
+      const target = id === "#home" ? ".hero" : id;
+      const section = target ? document.querySelector<HTMLElement>(target) : null;
       return section ? { link, section } : null;
     })
     .filter((target): target is { link: HTMLElement; section: HTMLElement } => target !== null);
@@ -317,7 +328,10 @@ function setupScrollSpy() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         targets.forEach(({ link, section }) => {
-          link.classList.toggle("active", section === entry.target);
+          const current = section === entry.target;
+          link.classList.toggle("active", current);
+          if (current) link.setAttribute("aria-current", "true");
+          else link.removeAttribute("aria-current");
         });
       }
     });
@@ -424,20 +438,19 @@ function showToast(message: string): void {
 }
 
 
-function copyEmail() {
+/** Copia o e-mail e informa se a cópia realmente aconteceu. */
+async function copyEmail(): Promise<boolean> {
   const selectedCopy = copy[currentLanguage];
-  const address = selectedCopy.mailtoLink;
-  const clipboard = navigator.clipboard;
 
-  if (!clipboard || !clipboard.writeText) {
+  try {
+    // Sem HTTPS ou em navegadores antigos, clipboard não existe e cai no catch.
+    await navigator.clipboard.writeText(selectedCopy.mailtoLink);
+    showToast(selectedCopy.toastEmailCopied);
+    return true;
+  } catch (error) {
     showToast(selectedCopy.toastEmailManual);
-    return;
+    return false;
   }
-
-  clipboard.writeText(address).then(
-    () => showToast(selectedCopy.toastEmailCopied),
-    () => showToast(selectedCopy.toastEmailManual)
-  );
 }
 
 function setupCopyEmailButton(): void {
@@ -445,20 +458,26 @@ function setupCopyEmailButton(): void {
   if (!button) return;
 
   let timer: number | undefined;
-  button.addEventListener("click", () => {
-    copyEmail();
-    button.textContent = copy[currentLanguage].emailCopiedBtn;
+  const restoreLabel = () => {
+    button.textContent = copy[currentLanguage].copyEmailBtn;
+  };
+
+  button.addEventListener("click", async () => {
+    const copied = await copyEmail();
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      button.textContent = copy[currentLanguage].copyEmailBtn;
-    }, 2000);
+    if (!copied) {
+      // Uma cópia anterior pode ter deixado "Copiado!" no botão.
+      restoreLabel();
+      return;
+    }
+    button.textContent = copy[currentLanguage].emailCopiedBtn;
+    timer = window.setTimeout(restoreLabel, 2000);
   });
 }
 
 
 
 
-if (!document.querySelector("#skills .skill")) renderSkills();
 const hasPrerender = document.querySelector("#projects article") !== null;
 setLanguage(currentLanguage, !hasPrerender || currentLanguage !== "br");
 
