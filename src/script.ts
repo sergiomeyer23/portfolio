@@ -1,5 +1,5 @@
-import { copy, projects, skills } from "./data";
-import { casesHtml, escapeHtml, projectsHtml, servicesHtml, skillsHtml } from "./render";
+import { copy } from "./data";
+import { projectsHtml, servicesHtml, skillsHtml } from "./render";
 import type { Lang, ProjectCategory } from "./types";
 
 function readStoredLanguage() {
@@ -72,11 +72,6 @@ function renderServices() {
   container.innerHTML = servicesHtml(currentLanguage);
 }
 
-function renderCases() {
-  const container = document.getElementById("casesGrid");
-  if (!container) return;
-  container.innerHTML = casesHtml(currentLanguage);
-}
 
 
 function setLanguage(language: string, renderCards = true): void {
@@ -142,14 +137,12 @@ function setLanguage(language: string, renderCards = true): void {
   if (renderCards) {
     renderProjects();
     renderServices();
-    renderCases();
   }
   updateMenuButtonLabel();
 
   const backBtn = document.querySelector<HTMLElement>(".back-to-top");
   if (backBtn) backBtn.setAttribute("aria-label", selectedCopy.backToTop);
 
-  document.dispatchEvent(new CustomEvent("portfolio:languagechange", { detail: { language } }));
 }
 
 function setupLanguageButtons() {
@@ -430,12 +423,6 @@ function showToast(message: string): void {
   toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
 }
 
-function scrollToSection(id: string): void {
-  const target = document.getElementById(id);
-  if (!target) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-}
 
 function copyEmail() {
   const selectedCopy = copy[currentLanguage];
@@ -468,144 +455,8 @@ function setupCopyEmailButton(): void {
   });
 }
 
-function downloadResume(version: string): void {
-  const link = document.createElement("a");
-  link.href = `assets/curriculo-sergio-meyer-${version}.pdf`;
-  link.download = "";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
 
-function getCommands() {
-  const c = copy[currentLanguage];
-  return [
-    { label: c.cmdProjects, run: () => scrollToSection("portfolio") },
-    { label: c.cmdOss, run: () => scrollToSection("opensource") },
-    { label: c.cmdCases, run: () => scrollToSection("cases") },
-    { label: c.cmdCapabilities, run: () => scrollToSection("capabilities") },
-    { label: c.cmdContact, run: () => scrollToSection("contact") },
-    { label: c.cmdFilterOpenNow, run: () => { applyProjectFilter("open-now"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterData, run: () => { applyProjectFilter("data"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterBackend, run: () => { applyProjectFilter("backend"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterFullstack, run: () => { applyProjectFilter("fullstack"); scrollToSection("portfolio"); } },
-    { label: c.cmdFilterAll, run: () => { applyProjectFilter("all"); scrollToSection("portfolio"); } },
-    { label: c.cmdLanguage, run: () => setLanguage(currentLanguage === "br" ? "en" : "br") },
-    { label: c.cmdCopyEmail, run: copyEmail },
-    { label: c.cmdCvData, run: () => downloadResume("data") },
-    { label: c.cmdCvSoftware, run: () => downloadResume("software") },
-    { label: c.cmdMercavel, run: () => window.open("https://www.mercavel.com.br/", "_blank", "noopener") },
-    { label: c.cmdTerminal, run: () => document.dispatchEvent(new CustomEvent("portfolio:toggle-terminal")) }
-  ];
-}
 
-interface Command {
-  label: string;
-  run: () => void;
-}
-
-function setupCommandPalette(): void {
-  const root = document.getElementById("cmd");
-  const input = document.getElementById("cmdInput") as HTMLInputElement | null;
-  const list = document.getElementById("cmdList");
-  const opener = document.getElementById("cmdOpen");
-  if (!root || !input || !list) return;
-
-  let visible: Command[] = [];
-  let returnFocus: Element | null = null;
-
-  const render = () => {
-    const query = input.value.trim().toLowerCase();
-    visible = getCommands().filter(command => command.label.toLowerCase().includes(query));
-
-    list.innerHTML = visible.length
-      ? visible
-          .map((command, index) => `<li><button type="button" class="cmd-item" data-cmd="${index}">${escapeHtml(command.label)}</button></li>`)
-          .join("")
-      : `<li class="cmd-empty">${escapeHtml(copy[currentLanguage].cmdEmpty)}</li>`;
-  };
-
-  const open = () => {
-    if (!root.hidden) return;
-    returnFocus = document.activeElement;
-    root.hidden = false;
-    input.value = "";
-    render();
-    input.focus();
-  };
-
-  const close = () => {
-    if (root.hidden) return;
-    root.hidden = true;
-    if (returnFocus instanceof HTMLElement) returnFocus.focus();
-  };
-
-  const run = (command: Command | undefined): void => {
-    close();
-    if (command) command.run();
-  };
-
-  const items = () => Array.from(list.querySelectorAll<HTMLElement>(".cmd-item"));
-
-  if (opener) opener.addEventListener("click", open);
-
-  document.addEventListener("keydown", event => {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-      event.preventDefault();
-      if (root.hidden) open(); else close();
-      return;
-    }
-
-    if (root.hidden) return;
-
-    if (event.key === "Escape") {
-      event.preventDefault();
-      close();
-    } else if (event.key === "Tab") {
-      const focusable: HTMLElement[] = [input, ...items()];
-      const index = focusable.indexOf(document.activeElement as HTMLElement);
-      const next = event.shiftKey ? index - 1 : index + 1;
-      event.preventDefault();
-      focusable[(next + focusable.length) % focusable.length].focus();
-    }
-  });
-
-  input.addEventListener("input", render);
-
-  input.addEventListener("keydown", event => {
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      const first = items()[0];
-      if (first) first.focus();
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      run(visible[0]);
-    }
-  });
-
-  list.addEventListener("keydown", event => {
-    const buttons = items();
-    const index = buttons.indexOf(document.activeElement as HTMLElement);
-    if (index === -1) return;
-
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      buttons[Math.min(index + 1, buttons.length - 1)].focus();
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      if (index === 0) input.focus(); else buttons[index - 1].focus();
-    }
-  });
-
-  list.addEventListener("click", event => {
-    const button = (event.target as HTMLElement).closest<HTMLElement>(".cmd-item");
-    if (button) run(visible[Number(button.dataset.cmd)]);
-  });
-
-  root.addEventListener("mousedown", event => {
-    if (event.target === root) close();
-  });
-}
 
 if (!document.querySelector("#skills .skill")) renderSkills();
 const hasPrerender = document.querySelector("#projects article") !== null;
@@ -615,19 +466,9 @@ setupLanguageButtons();
 setupProjectFilters();
 setupResumeMenus();
 setupSpotlight();
-setupCommandPalette();
 setupMobileMenu();
 setupContactForm();
 setupCopyEmailButton();
 setupScrollSpy();
 setupBackToTop();
 
-// Superfície pública para engineering.js e terminal.js (sem acoplamento por variáveis globais soltas).
-window.portfolio = {
-  getLanguage: () => currentLanguage,
-  projects,
-  skills,
-  escapeHtml,
-  downloadResume,
-  showToast
-};

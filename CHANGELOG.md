@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9 (2026-12-26)
+- Página estática enxuta: hero, sobre + skills, 10 cards demo-first, 3 capacidades e contato
+- Remove o mundo isométrico e seus SVGs, a telemetria, a seção open-source separada (PRs do MotherML seguem no card), os estudos de caso duplicados, o benchmark, o DAG/ADR, o terminal e a paleta de comandos
+- Build gera só `script.js`; testes atualizados para a página enxuta, mantendo acessibilidade, mobile, demo-first e contato
+
 ## v0.8 (2026-11-04)
 - Corrige a descrição do PR #91 do MotherML no site e nos currículos: é uma correção de bug no registro de modelos (nomes de algoritmo derivados com `str.lstrip`), com testes de regressão, e não a criação do registro
 - Currículos em PDF com o LinkedIn atualizado e versões em inglês

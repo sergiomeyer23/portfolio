@@ -32,7 +32,6 @@ test("renderiza o conteúdo principal e os links internos", async ({ page }) => 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("DATA & SOFTWARE ENGINEER");
   await expect(page.locator("#projects article").first()).toBeVisible();
   await expect(page.locator("#projects").getByRole("heading", { name: "Olist Sales Performance Analysis" })).toBeVisible();
-  await expect(page.locator("#casesGrid article").first()).toBeVisible();
   await expect(page.locator("#servicesGrid article").first()).toBeVisible();
   await expect(page.locator("#skills .skill").first()).toBeVisible();
 
@@ -143,10 +142,11 @@ test("a lista de projetos tem os destaques de engenharia e não tem exercícios 
   }
   await expect(projects.getByRole("heading", { name: /Pandas Fundamentos/ })).toHaveCount(0);
   await expect(projects.getByRole("heading", { name: /Retail Sales Analyzer/ })).toHaveCount(0);
-  await expect(page.locator("#opensource a[href='https://github.com/Bayer-Group/MotherML/pull/91']")).toHaveCount(1);
-  await expect(page.locator("#opensource a[href='https://github.com/Bayer-Group/MotherML/pull/106']")).toHaveCount(1);
-  await expect(page.locator("#opensource")).toContainText("PR #91");
-  await expect(page.locator("#opensource")).toContainText("PR #106");
+  const mother = page.locator("#projects article", { hasText: "MotherML" });
+  await expect(mother.locator("a[href='https://github.com/Bayer-Group/MotherML/pull/91']")).toHaveCount(1);
+  await expect(mother.locator("a[href='https://github.com/Bayer-Group/MotherML/pull/106']")).toHaveCount(1);
+  await expect(mother).toContainText("PR #91");
+  await expect(mother).toContainText("PR #106");
 });
 
 test("os filtros por área reorganizam o grid e sobrevivem à troca de idioma", async ({ page }) => {
@@ -175,36 +175,6 @@ test("os filtros por área reorganizam o grid e sobrevivem à troca de idioma", 
   await expect(cards).toHaveCount(total);
 });
 
-test("a paleta de comandos abre com Ctrl+K, filtra, executa e devolve o foco", async ({ page }) => {
-  await page.goto("./");
-  const dialog = page.getByRole("dialog");
-
-  await expect(dialog).toBeHidden();
-  await page.locator("#cmdOpen").focus();
-  await page.keyboard.press("Control+K");
-  await expect(dialog).toBeVisible();
-  await expect(page.locator("#cmdInput")).toBeFocused();
-
-  await page.keyboard.type("filtrar projetos: dados");
-  await expect(page.locator("#cmdList .cmd-item")).toHaveCount(1);
-  await page.keyboard.press("Enter");
-  await expect(dialog).toBeHidden();
-  await expect(page.locator("#cmdOpen")).toBeFocused();
-  await expect(page.getByRole("button", { name: "Dados", exact: true })).toHaveAttribute("aria-pressed", "true");
-
-  await page.keyboard.press("Control+K");
-  await page.keyboard.type("zzzz");
-  await expect(page.locator("#cmdList")).toContainText("Nenhum comando encontrado.");
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-});
-
-test("a paleta de comandos troca o idioma", async ({ page }) => {
-  await page.goto("./");
-  await page.locator("#cmdOpen").click();
-  await page.getByRole("button", { name: "Mudar idioma para English" }).click();
-  await expect(page.locator("html")).toHaveAttribute("lang", "en");
-});
 
 test("o card do Print Guard aparece nos dois idiomas com o repositório correto", async ({ page }) => {
   await page.goto("./");
@@ -220,7 +190,6 @@ test("o card do Print Guard aparece nos dois idiomas com o repositório correto"
   await page.locator('.actions [data-lang="en"]').click();
   await expect(card).toContainText("Fault-injection tests");
   await expect(card).toContainText("Scheduled Printing with Confirmation");
-  await expect(page.locator("#casesGrid article", { hasText: "Print Guard" })).toHaveCount(1);
 });
 
 test("demo-first: ordem, chips, CTAs honestos e Science Fit como estudo de caso", async ({ page }) => {
@@ -340,7 +309,7 @@ test("o atalho para o conteúdo transfere o foco ao conteúdo principal", async 
   await page.keyboard.press("Enter");
   await expect(page.locator("main#home")).toBeFocused();
   await page.keyboard.press("Tab");
-  const firstAction = page.locator(".world-spot").first();
+  const firstAction = page.locator(".hero .btn-primary").first();
   await expect(firstAction).toBeFocused();
   expect(await firstAction.evaluate(element => element.matches(":focus-visible"))).toBe(true);
   expect(await firstAction.evaluate(element => parseFloat(getComputedStyle(element).outlineWidth))).toBeGreaterThanOrEqual(2);
@@ -503,7 +472,7 @@ test.describe("em telas móveis", () => {
 
     await expect(menu).toBeHidden();
     await expect(button).toHaveAttribute("aria-expanded", "false");
-    await expect(page.locator(".world-spot").first()).toBeFocused();
+    await expect(page.locator(".hero .btn-primary").first()).toBeFocused();
   });
 
   test("fecha ao mudar para o layout de desktop", async ({ page }) => {
@@ -552,230 +521,12 @@ test.describe("sem JavaScript", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("DATA & SOFTWARE ENGINEER");
     // Cards pré-renderizados no HTML: visíveis mesmo sem JavaScript.
     await expect(page.locator("#projects").getByRole("heading", { name: /Mercavel/ })).toBeVisible();
-    await expect(page.locator("#casesGrid article").first()).toBeVisible();
-    await expect(page.locator("#servicesGrid article").first()).toBeVisible();
+      await expect(page.locator("#servicesGrid article").first()).toBeVisible();
     await expect(page.locator("#skills .skill").first()).toBeVisible();
     await expect(page.locator('#contact a[href^="mailto:"]')).toBeVisible();
     await expect(page.locator("#contactForm")).toHaveAttribute("action", "https://api.web3forms.com/submit");
     await expect(page.locator("#contactForm")).toHaveAttribute("method", "POST");
   });
-});
-
-test.describe("vitrine de engenharia", () => {
-  test("a barra de telemetria mostra números verificáveis do próprio site", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("./");
-
-    const values = page.locator("#telemetryRoot .tele-value");
-    await expect(values).toHaveCount(4);
-    await expect(values.nth(0)).toHaveText("96K");
-    await expect(values.nth(1)).toHaveText("4");
-    await expect(values.nth(3)).toHaveText("2");
-  });
-
-  test("o nó do DAG abre o painel com contratos, falhas e orçamento, e Esc devolve o foco", async ({ page }) => {
-    await page.goto("./");
-
-    const node = page.locator('#dagRoot [data-node="process"]');
-    await node.scrollIntoViewIfNeeded();
-    await node.focus();
-    await page.keyboard.press("Enter");
-
-    const panel = page.locator("#dagPanel");
-    await expect(panel).toBeVisible();
-    await expect(panel.getByRole("heading", { name: /Processamento & Transformação/ })).toBeFocused();
-    await expect(panel).toContainText("Schema Arrow");
-    await expect(panel).toContainText("Idempotência por event_id");
-    await expect(panel).toContainText("≤ 120 ms");
-    await expect(node).toHaveAttribute("aria-expanded", "true");
-
-    await page.keyboard.press("Escape");
-    await expect(panel).toBeHidden();
-    await expect(node).toBeFocused();
-  });
-
-  test("o fluxo animado do DAG só roda enquanto o diagrama está visível", async ({ page }) => {
-    await page.goto("./");
-
-    const root = page.locator("#dagRoot");
-    await root.scrollIntoViewIfNeeded();
-    await expect(root).toHaveClass(/is-live/);
-
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(root).not.toHaveClass(/is-live/);
-  });
-
-  test("o painel do DAG cabe no mobile sem rolagem horizontal", async ({ page }) => {
-    await page.setViewportSize({ width: 375, height: 812 });
-    await page.goto("./");
-
-    await page.locator('#dagRoot [data-node="ingest"]').click();
-    const panel = page.locator("#dagPanel");
-    await expect(panel).toBeVisible();
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-    expect(overflow).toBeLessThanOrEqual(0);
-  });
-
-  test("o ADR viewer expande e recolhe os registros", async ({ page }) => {
-    await page.goto("./");
-
-    const first = page.locator("#adrRoot .adr-trigger").first();
-    await expect(first).toHaveAttribute("aria-expanded", "true");
-    await first.click();
-    await expect(first).toHaveAttribute("aria-expanded", "false");
-
-    const third = page.locator("#adrRoot .adr-trigger", { hasText: "ADR-003" });
-    await third.click();
-    await expect(page.locator("#adrRoot .adr-panel:visible")).toContainText("Project Loom");
-    await expect(page.locator("#adrRoot .adr-panel:visible")).toContainText("Exemplo de referência");
-  });
-
-  test("o simulador de benchmark reage aos controles e troca as abas de código", async ({ page }) => {
-    await page.goto("./");
-
-    const volume = page.locator("#benchVolume");
-    await volume.scrollIntoViewIfNeeded();
-    await volume.fill("3");
-    await expect(page.locator("#benchVolumeOut")).toHaveText("1 bilhão");
-
-    await page.locator("#benchMode").fill("0");
-    await expect(page.locator("#benchModeOut")).toHaveText("Núcleo único");
-    await expect(page.locator("#benchResults")).toContainText("Mais rápido neste cenário");
-    await expect(page.locator("#benchResults")).toContainText("MB");
-
-    await page.getByRole("tab", { name: "SQL · DuckDB" }).click();
-    await expect(page.locator("#benchPanel-sql")).toBeVisible();
-    await expect(page.locator("#benchPanel-sql")).toContainText("read_csv");
-    await expect(page.locator("#benchPanel-java")).toBeHidden();
-  });
-
-  test("a vitrine acompanha a troca de idioma", async ({ page }) => {
-    await page.goto("./");
-    await page.locator('.actions [data-lang="en"]').click();
-
-    await expect(page.locator("#dagRoot h3")).toHaveText("Pipeline topology");
-    await expect(page.locator("#adrRoot h3")).toHaveText("Architecture decision records");
-    await expect(page.locator("#benchVolumeOut")).toHaveText("100 million");
-  });
-
-  test.describe("terminal", () => {
-    test("abre com a crase, executa comandos e mantém o histórico na sessão", async ({ page }) => {
-      await page.goto("./");
-
-      await page.keyboard.press("`");
-      const terminal = page.locator("#term");
-      await expect(terminal).toBeVisible();
-      await expect(page.locator("#termInput")).toBeFocused();
-
-      await page.locator("#termInput").fill("tech-stack");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText('"languages"');
-      await expect(page.locator("#termOut")).toContainText('"name": "Java"');
-
-      await page.locator("#termInput").fill("clear");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut .term-line")).toHaveCount(0);
-
-      await page.locator("#termInput").fill("help");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText("pipeline --status");
-
-      await page.reload();
-      await page.locator(".term-toggle").click();
-      await expect(page.locator("#termOut")).toContainText("pipeline --status");
-
-      await page.keyboard.press("ArrowUp");
-      await expect(page.locator("#termInput")).toHaveValue("help");
-    });
-
-    test("query filtra a tabela experiencia e informa erros de SQL", async ({ page }) => {
-      await page.setViewportSize({ width: 1440, height: 900 });
-      await page.goto("./");
-      await page.locator(".term-toggle").click();
-
-      await page.locator("#termInput").fill("query SELECT periodo, cargo FROM experiencia WHERE tecnologia LIKE '%Java%';");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText("Expense Tracker API");
-      await expect(page.locator("#termOut")).toContainText("(1 linha)");
-
-      await page.locator("#termInput").fill("query SELECT salario FROM experiencia;");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText('column "salario" does not exist');
-
-      await page.locator("#termInput").fill("pipeline --status");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText("orçamentos de projeto");
-
-      await page.locator("#termInput").fill("comando-inexistente");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#termOut")).toContainText("comando não encontrado");
-    });
-
-    test("download cv dispara o PDF do currículo", async ({ page }) => {
-      await page.goto("./");
-      await page.locator(".term-toggle").click();
-
-      const downloadPromise = page.waitForEvent("download");
-      await page.locator("#termInput").fill("download cv data");
-      await page.keyboard.press("Enter");
-      const download = await downloadPromise;
-      expect(download.suggestedFilename()).toContain("curriculo-sergio-meyer-data");
-    });
-
-    test("a crase não abre o terminal enquanto o foco está em um campo de texto", async ({ page }) => {
-      await page.goto("./");
-
-      const name = page.locator('#contactForm input[name="name"]');
-      await name.scrollIntoViewIfNeeded();
-      await name.focus();
-      await page.keyboard.type("a`b");
-
-      await expect(name).toHaveValue("a`b");
-      await expect(page.locator("#term")).toBeHidden();
-    });
-
-    test("Ctrl+K continua abrindo a paleta e Esc fecha o terminal devolvendo o foco", async ({ page }) => {
-      await page.goto("./");
-
-      await page.keyboard.press("Control+k");
-      await expect(page.locator("#cmd")).toBeVisible();
-      await expect(page.locator("#term")).toBeHidden();
-      await page.keyboard.press("Escape");
-
-      const toggle = page.locator(".term-toggle");
-      await toggle.focus();
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#term")).toBeVisible();
-      await page.keyboard.press("Escape");
-      await expect(page.locator("#term")).toBeHidden();
-      await expect(toggle).toBeFocused();
-    });
-
-    test("a paleta de comandos oferece abrir o terminal", async ({ page }) => {
-      await page.goto("./");
-      await page.keyboard.press("Control+k");
-      await page.locator("#cmdInput").fill("terminal");
-      await page.keyboard.press("Enter");
-      await expect(page.locator("#term")).toBeVisible();
-    });
-  });
-
-  for (const scenario of ["terminal aberto", "painel do DAG aberto"]) {
-    test(`não apresenta violações WCAG com ${scenario}`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("./");
-
-      if (scenario === "terminal aberto") {
-        await page.locator(".term-toggle").click();
-      } else {
-        await page.locator('#dagRoot [data-node="store"]').click();
-      }
-
-      const results = await new AxeBuilder({ page }).withTags(wcagTags).analyze();
-      expect(results.violations.map(violation => ({ id: violation.id, targets: violation.nodes.map(node => node.target) }))).toEqual([]);
-    });
-  }
 });
 
 test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-mail", async ({ page }) => {
@@ -795,8 +546,7 @@ test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-ma
   await expect(page.locator(".nav-links a[href='#capabilities']")).toContainText("Capacidades");
   await expect(page.locator("#contact")).toContainText("Português (nativo) • Inglês (proficiência profissional)");
   await expect(page.locator("#contact")).not.toContainText("B1");
-  await expect(page.locator("#casesGrid .case-flow").first()).toBeVisible();
-  await expect(page.locator("#casesGrid")).toContainText("Arquitetura e decisões");
+  await expect(page.locator("#servicesGrid article")).toHaveCount(3);
 
   const copyButton = page.locator("#copyEmailBtn");
   await expect(copyButton).toContainText("Copiar e-mail");
@@ -808,26 +558,23 @@ test("posicionamento: sem #OPENTOWORK, marca alinhada, capacidades e copiar e-ma
   await expect(page.locator(".available")).toContainText("Available for Remote Roles • Brazil / Worldwide");
   await expect(page.locator("#capabilities")).toContainText("What I bring to an engineering team.");
   await expect(page.locator("#contact")).toContainText("Portuguese (Native) • English (Professional Working Proficiency)");
-  await expect(page.locator("#casesGrid")).toContainText("Architecture & Decisions");
 });
 
-test("mundo isométrico: 10 hotspots, painel sincronizado, hash e PT/EN", async ({ page }) => {
+test("página enxuta: sem mundo, telemetria, cases, benchmark, terminal ou paleta", async ({ page }) => {
   await page.goto("./");
-  await expect(page.locator(".world-spot")).toHaveCount(10);
-  await expect(page.locator(".world-panel-title")).toContainText("Mercavel");
-  await expect(page.locator(".world-panel")).toContainText("Comparador de preços de Cascavel");
-  await expect(page.locator(".world-panel")).toContainText("46 estabelecimentos");
-  await expect(page.locator(".world-panel")).not.toContainText("Supermarket management");
-  await page.locator('.world-spot[aria-label="Mangos"]').click();
-  await expect(page.locator(".world-panel-title")).toContainText("Mangos");
-  await expect(page).toHaveURL(/#projeto-mangos$/);
-  await page.locator('.world-list-item:has-text("Science Fit")').click();
-  await expect(page.locator(".world-panel")).toContainText("Estudo de caso");
-  await expect(page.locator(".world-panel .world-cta")).toBeDisabled();
-  await page.locator('.world-spot[aria-label="Relatórios de Vendas"]').click();
-  await expect(page.locator(".world-panel-title")).toContainText("Relatórios de Vendas");
-  await expect(page.locator(".world-building")).toBeVisible();
+
+  for (const selector of ["#mundo", ".world", "#telemetry", "#opensource", "#cases", "#benchmark", "#dagRoot", "#adrRoot", "#term", "#cmd", "#cmdOpen"]) {
+    await expect(page.locator(selector)).toHaveCount(0);
+  }
+  await expect(page.locator(".nav-links a")).toHaveCount(5);
+  await expect(page.locator(".nav-links")).not.toContainText("Estudos de caso");
+  await expect(page.locator("#projects article")).toHaveCount(10);
+  await expect(page.locator("#servicesGrid article")).toHaveCount(3);
+  await expect(page.locator("#projects article").first()).toContainText("46 estabelecimentos");
+  await expect(page.locator("#projects article").first().locator("a.btn-primary")).toHaveAttribute("href", "https://www.mercavel.com.br/");
+
   await page.locator('.actions [data-lang="en"]').click();
-  await expect(page.locator(".world-panel")).toContainText("SELECTED PROJECT");
-  await expect(page.locator(".world-panel")).toContainText("Case study");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#projects article").first()).toContainText("46 establishments");
+  await expect(page.locator(".nav-links")).not.toContainText("Case studies");
 });
