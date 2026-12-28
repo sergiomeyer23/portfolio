@@ -10,7 +10,7 @@
     "ETL",
     "Java",
     "Spring Boot",
-    "APIs REST",
+    { br: "APIs REST", en: "REST APIs" },
     "TypeScript",
     "React",
     "Node.js",
@@ -28,7 +28,7 @@
     "Data Storytelling",
     "Statistical Analysis",
     "A/B Testing",
-    "Excel Avan\xE7ado"
+    { br: "Excel Avan\xE7ado", en: "Advanced Excel" }
   ];
   var copy = {
     br: {
@@ -51,6 +51,8 @@
       ctaContact: "Fale comigo",
       bubbleValue: "2 PRs",
       bubbleLabel: "MotherML (Bayer)",
+      heroImageAlt: "S\xE9rgio Meyer, engenheiro de dados e software",
+      aboutImageAlt: "Foto de S\xE9rgio Meyer",
       aboutEyebrow: "Sobre mim",
       aboutTitle: "Engenharia de dados e software, com cabe\xE7a de neg\xF3cio.",
       aboutText1: "Sou S\xE9rgio Meyer, engenheiro de dados e de software. Construo pipelines de ETL em Python e SQL, audito bancos de dados e desenvolvo sistemas backend e full-stack com Java, Spring Boot, TypeScript e React.",
@@ -74,6 +76,7 @@
       testSimulation: "Testar simula\xE7\xE3o",
       viewCode: "C\xF3digo",
       demoPending: "Demo em republica\xE7\xE3o",
+      opensInNewTab: "abre em nova aba",
       cvData: "Data & Analytics (PDF)",
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "Status do CI",
@@ -125,10 +128,12 @@
       ctaContact: "Contact",
       bubbleValue: "2 PRs",
       bubbleLabel: "MotherML (Bayer)",
+      heroImageAlt: "S\xE9rgio Meyer, data and software engineer",
+      aboutImageAlt: "Photo of S\xE9rgio Meyer",
       aboutEyebrow: "About me",
       aboutTitle: "Data and software engineering, grounded in the business.",
       aboutText1: "I'm S\xE9rgio Meyer, a data and software engineer. I build ETL pipelines in Python and SQL, audit databases, and develop backend and full-stack systems with Java, Spring Boot, TypeScript, and React.",
-      aboutText2: "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail \u2014 managing the analytical routines for a 4,000-customer portfolio and supporting a 50-person sales team.",
+      aboutText2: "Before engineering, I worked in commercial analytics and sales intelligence across FMCG, distribution, and retail \u2014 managing the analytical routines for a portfolio of 4,000 active customers and providing strategic support to a 50-person sales team.",
       aboutText3: "That background is my practical edge: I understand the commercial problem behind the data, from store execution to shopper behavior, and I build the solution end to end.",
       skillsTitle: "Skills & Tools",
       projectsEyebrow: "Portfolio",
@@ -148,6 +153,7 @@
       testSimulation: "Test simulation",
       viewCode: "Code",
       demoPending: "Demo being republished",
+      opensInNewTab: "opens in a new tab",
       cvData: "Data & Analytics (PDF)",
       cvSoftware: "Software & Backend (PDF)",
       ciAlt: "CI status",
@@ -192,13 +198,13 @@
       proofEn: "Live, no sign-up \u2022 46 establishments checked on Dec 26, 2026",
       image: "assets/projects/mercavel.svg",
       imageAlt: "Painel visual de Mercavel \u2014 Comparador de Pre\xE7os",
-      imageAltEn: "Visual panel for Mercavel \u2014 Comparador de Pre\xE7os",
+      imageAltEn: "Visual panel for Mercavel \u2014 Price Comparison",
       categories: ["open-now", "data", "fullstack"],
       category: "Data Engineering & Full-Stack",
       categoryEn: "Data Engineering & Full-Stack",
       technologies: ["TypeScript", "React", "Node.js", "Supabase", "Vitest", "GitHub Actions"],
       repoUrl: "https://github.com/sergiomeyer23/Mercavel",
-      ci: "https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI",
+      ci: "https://github.com/sergiomeyer23/Mercavel/actions/workflows/ci.yml/badge.svg?branch=main",
       demoUrl: "https://www.mercavel.com.br/",
       featured: true
     },
@@ -213,7 +219,7 @@
       proofEn: "Case study \u2022 demo being republished (previous link was down on Dec 26, 2026)",
       image: "assets/projects/science-fit.svg",
       imageAlt: "Painel visual de Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
-      imageAltEn: "Visual panel for Science Fit \u2014 Motor de Treino & Nutri\xE7\xE3o Baseado em Evid\xEAncias",
+      imageAltEn: "Visual panel for Science Fit \u2014 Evidence-Based Training & Nutrition Engine",
       categories: ["fullstack", "data"],
       category: "Full-Stack & Ci\xEAncia do Esporte",
       categoryEn: "Full-Stack & Sports Science",
@@ -230,7 +236,7 @@
       proofEn: "Public demo, no sign-up \u2022 28 self-tests in the repository",
       image: "assets/projects/mangos.svg",
       imageAlt: "Painel visual de Mangos \u2014 Gest\xE3o de Caixa com IA",
-      imageAltEn: "Visual panel for Mangos \u2014 Gest\xE3o de Caixa com IA",
+      imageAltEn: "Visual panel for Mangos \u2014 Cash Management with AI",
       categories: ["open-now", "fullstack"],
       category: "AI for Impact \u2022 Natural Language to Structured Data",
       categoryEn: "AI for Impact \u2022 Natural Language to Structured Data",
@@ -329,7 +335,7 @@
       proofEn: "Fault-injection tests \u2022 real print queue validated in CI \u2022 not yet on a physical printer",
       image: "assets/projects/print-guard.svg",
       imageAlt: "Painel visual de Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
-      imageAltEn: "Visual panel for Print Guard: Impress\xE3o Agendada com Confirma\xE7\xE3o",
+      imageAltEn: "Visual panel for Print Guard: Scheduled Printing with Confirmation",
       categories: ["backend"],
       category: "Windows Automation & Failure Recovery",
       categoryEn: "Windows Automation & Failure Recovery",
@@ -366,7 +372,7 @@
       proofEn: "3-tab report \u2022 GitHub Actions CI",
       image: "assets/projects/automacao-vendas.svg",
       imageAlt: "Painel visual de Automa\xE7\xE3o de Relat\xF3rio de Vendas",
-      imageAltEn: "Visual panel for Automa\xE7\xE3o de Relat\xF3rio de Vendas",
+      imageAltEn: "Visual panel for Sales Report Automation",
       categories: ["data", "backend"],
       category: "Excel Automation & Data Quality",
       categoryEn: "Excel Automation & Data Quality",
@@ -417,8 +423,8 @@
     }
     return String(record[field] ?? "");
   }
-  function skillsHtml() {
-    return skills.map((skill) => `<span class="skill">${escapeHtml(skill)}</span>`).join("\n          ");
+  function skillsHtml(lang) {
+    return skills.map((skill) => `<span class="skill">${escapeHtml(typeof skill === "string" ? skill : skill[lang])}</span>`).join("\n          ");
   }
   var statusCopyKey = {
     live: "statusLive",
@@ -454,31 +460,33 @@
       const badge = project.ci ? `
           <img class="ci-badge" src="${escapeHtml(project.ci)}" alt="${escapeHtml(selectedCopy.ciAlt)}: ${title}" height="20" loading="lazy" decoding="async">` : "";
       const tags = project.technologies.map((technology) => `<span>${escapeHtml(technology)}</span>`).join("");
+      const linkName = (label) => `aria-label="${escapeHtml(label)}: ${title} (${escapeHtml(selectedCopy.opensInNewTab)})"`;
       const primaryButtons = [];
       if (project.primaryLinks?.length) {
         for (const link of project.primaryLinks) {
+          const label = lang === "en" ? link.labelEn : link.label;
           primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">
-              <span data-btnprimary>${escapeHtml(lang === "en" ? link.labelEn : link.label)}</span> \u2197
+            <a class="btn btn-primary" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" ${linkName(label)}>
+              <span data-btnprimary>${escapeHtml(label)}</span> \u2197
             </a>`);
         }
       } else if (project.demoUrl) {
         const label = project.status === "live" ? selectedCopy.openLive : selectedCopy.testSimulation;
         primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="${escapeHtml(project.demoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(label)}>
               <span data-btnprimary>${escapeHtml(label)}</span> \u2197
             </a>`);
       } else if (project.repoUrl) {
         primaryButtons.push(`
-            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(selectedCopy.viewCode)}>
               <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> \u2197
             </a>`);
       } else {
         primaryButtons.push(`
-            <span class="btn btn-ghost" aria-disabled="true">${escapeHtml(selectedCopy.demoPending)}</span>`);
+            <span class="btn btn-ghost">${escapeHtml(selectedCopy.demoPending)}</span>`);
       }
       const codeButton = project.repoUrl && (project.demoUrl || project.primaryLinks?.length) ? `
-            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" href="${escapeHtml(project.repoUrl)}" target="_blank" rel="noopener noreferrer" ${linkName(selectedCopy.viewCode)}>
               <span data-btnrepo>${escapeHtml(selectedCopy.viewCode)}</span> \u2197
             </a>` : "";
       return `<article class="project glass${featured}" data-categories="${categories}" data-status="${project.status}">
@@ -550,7 +558,7 @@
   function renderSkills() {
     const container = document.getElementById("skills");
     if (!container) return;
-    container.innerHTML = skillsHtml();
+    container.innerHTML = skillsHtml(currentLanguage);
   }
   var currentFilter = "all";
   function applyProjectFilter(filter) {
@@ -597,18 +605,24 @@
         element.setAttribute("aria-label", selectedCopy[key]);
       }
     });
+    document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+      const key = element.dataset.i18nAlt ?? "";
+      if (selectedCopy[key]) {
+        element.setAttribute("alt", selectedCopy[key]);
+      }
+    });
     document.querySelectorAll("[data-lang]").forEach((button) => {
       const selected = button.dataset.lang === language;
       button.classList.toggle("active", selected);
       button.setAttribute("aria-pressed", String(selected));
     });
     document.documentElement.lang = language === "br" ? "pt-BR" : "en";
-    document.title = language === "br" ? "S\xE9rgio Meyer | Data & Software Engineer \u2014 Python \xB7 SQL \xB7 Java" : "S\xE9rgio Meyer | Data & Software Engineer \u2014 Python \xB7 SQL \xB7 Java";
     const mobileMenu = document.getElementById("mobileMenu");
     if (mobileMenu) {
       mobileMenu.setAttribute("aria-label", selectedCopy.menuLabel);
     }
     if (renderCards) {
+      renderSkills();
       renderProjects();
       renderServices();
     }
@@ -652,7 +666,7 @@
       }
     });
     mobileMenu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => closeMenu());
+      link.addEventListener("click", () => closeMenu({ restoreFocus: link.hasAttribute("download") }));
     });
     document.addEventListener("click", (event) => {
       if (!mobileMenu.hidden && !mobileMenu.contains(event.target) && !menuButton.contains(event.target)) {
@@ -736,7 +750,8 @@
     if (!links.length) return;
     const targets = links.map((link) => {
       const id = link.getAttribute("href");
-      const section = id ? document.querySelector(id) : null;
+      const target = id === "#home" ? ".hero" : id;
+      const section = target ? document.querySelector(target) : null;
       return section ? { link, section } : null;
     }).filter((target) => target !== null);
     if (!("IntersectionObserver" in window)) return;
@@ -744,7 +759,10 @@
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           targets.forEach(({ link, section }) => {
-            link.classList.toggle("active", section === entry.target);
+            const current = section === entry.target;
+            link.classList.toggle("active", current);
+            if (current) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
           });
         }
       });
@@ -831,33 +849,35 @@
     window.clearTimeout(toastTimer);
     toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 2600);
   }
-  function copyEmail() {
+  async function copyEmail() {
     const selectedCopy = copy[currentLanguage];
-    const address = selectedCopy.mailtoLink;
-    const clipboard = navigator.clipboard;
-    if (!clipboard || !clipboard.writeText) {
+    try {
+      await navigator.clipboard.writeText(selectedCopy.mailtoLink);
+      showToast(selectedCopy.toastEmailCopied);
+      return true;
+    } catch (error) {
       showToast(selectedCopy.toastEmailManual);
-      return;
+      return false;
     }
-    clipboard.writeText(address).then(
-      () => showToast(selectedCopy.toastEmailCopied),
-      () => showToast(selectedCopy.toastEmailManual)
-    );
   }
   function setupCopyEmailButton() {
     const button = document.getElementById("copyEmailBtn");
     if (!button) return;
     let timer;
-    button.addEventListener("click", () => {
-      copyEmail();
-      button.textContent = copy[currentLanguage].emailCopiedBtn;
+    const restoreLabel = () => {
+      button.textContent = copy[currentLanguage].copyEmailBtn;
+    };
+    button.addEventListener("click", async () => {
+      const copied = await copyEmail();
       window.clearTimeout(timer);
-      timer = window.setTimeout(() => {
-        button.textContent = copy[currentLanguage].copyEmailBtn;
-      }, 2e3);
+      if (!copied) {
+        restoreLabel();
+        return;
+      }
+      button.textContent = copy[currentLanguage].emailCopiedBtn;
+      timer = window.setTimeout(restoreLabel, 2e3);
     });
   }
-  if (!document.querySelector("#skills .skill")) renderSkills();
   var hasPrerender = document.querySelector("#projects article") !== null;
   setLanguage(currentLanguage, !hasPrerender || currentLanguage !== "br");
   setupLanguageButtons();

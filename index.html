@@ -17,10 +17,11 @@
   <link rel="canonical" href="https://sergiomeyer23.github.io/portfolio/">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="assets/sergio-open-to-work.jpg">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sérgio Meyer">
   <meta property="og:title" content="Sérgio Meyer | Data &amp; Software Engineer — Python · SQL · Java">
   <meta
     property="og:description"
@@ -42,20 +43,33 @@
     content="Portfólio de Sérgio Meyer — Data &amp; Software Engineer."
   >
   <meta name="twitter:image" content="https://sergiomeyer23.github.io/portfolio/assets/og-image.png">
+  <meta name="twitter:image:alt" content="Sérgio Meyer, Data &amp; Software Engineer. Python, SQL, Java, Spring Boot e TypeScript.">
 
   <!-- Structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Sérgio Meyer",
-    "jobTitle": "Data & Software Engineer",
+    "@type": "ProfilePage",
     "url": "https://sergiomeyer23.github.io/portfolio/",
-    "sameAs": [
-      "https://github.com/sergiomeyer23",
-      "https://www.linkedin.com/in/sergio-meyer-data"
-    ],
-    "knowsAbout": ["Data Engineering", "SQL", "Python", "ETL", "Pandas", "PostgreSQL", "Java", "Spring Boot", "TypeScript", "React"]
+    "inLanguage": "pt-BR",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Sérgio Meyer",
+      "jobTitle": "Data & Software Engineer",
+      "url": "https://sergiomeyer23.github.io/portfolio/",
+      "image": "https://sergiomeyer23.github.io/portfolio/assets/sergio-open-to-work.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Cascavel",
+        "addressRegion": "PR",
+        "addressCountry": "BR"
+      },
+      "sameAs": [
+        "https://github.com/sergiomeyer23",
+        "https://www.linkedin.com/in/sergio-meyer-data"
+      ],
+      "knowsAbout": ["Data Engineering", "SQL", "Python", "ETL", "Pandas", "PostgreSQL", "Java", "Spring Boot", "TypeScript", "React"]
+    }
   }
   </script>
 
@@ -77,7 +91,7 @@
     <nav class="container" aria-label="Navegação principal" data-i18n-aria-label="mainNavLabel">
 
       <a class="logo" href="#home">
-        <span class="logo-mark">SM</span>
+        <span class="logo-mark" aria-hidden="true">SM</span>
         <span>SÉRGIO MEYER</span>
       </a>
 
@@ -130,6 +144,9 @@
     <a href="#portfolio" data-i18n="navPortfolio">Projetos</a>
     <a href="#capabilities" data-i18n="navServices">Capacidades</a>
     <a href="#contact" data-i18n="navContact">Contato</a>
+
+    <a href="assets/curriculo-sergio-meyer-data.pdf" download>CV <span data-i18n="cvData">Data &amp; Analytics (PDF)</span></a>
+    <a href="assets/curriculo-sergio-meyer-software.pdf" download>CV <span data-i18n="cvSoftware">Software &amp; Backend (PDF)</span></a>
 
     <div class="lang mobile-lang" role="group" aria-label="Idioma" data-i18n-aria-label="languageLabel">
       <button type="button" class="active" data-lang="br" aria-pressed="true">BR</button>
@@ -216,14 +233,18 @@
 
             <div class="photo-inner">
 
-              <img
-                src="assets/sergio-open-to-work.jpg"
-                alt="Sérgio Meyer, engenheiro de dados e software"
-                width="1024"
-                height="1003"
-                fetchpriority="high"
-                decoding="async"
-              >
+              <picture>
+                <source srcset="assets/sergio-open-to-work.webp" type="image/webp">
+                <img
+                  src="assets/sergio-open-to-work.jpg"
+                  alt="Sérgio Meyer, engenheiro de dados e software"
+                  data-i18n-alt="heroImageAlt"
+                  width="1024"
+                  height="1003"
+                  fetchpriority="high"
+                  decoding="async"
+                >
+              </picture>
 
               <div class="photo-label">
 
@@ -287,12 +308,18 @@
 
           <div class="portrait-card glass">
 
-            <img
-              src="assets/sergio-open-to-work.jpg"
-              alt="Foto de Sérgio Meyer"
-              loading="lazy"
-              decoding="async"
-            >
+            <picture>
+              <source srcset="assets/sergio-open-to-work.webp" type="image/webp">
+              <img
+                src="assets/sergio-open-to-work.jpg"
+                alt="Foto de Sérgio Meyer"
+                data-i18n-alt="aboutImageAlt"
+                width="1024"
+                height="1003"
+                loading="lazy"
+                decoding="async"
+              >
+            </picture>
 
           </div>
 
@@ -443,13 +470,13 @@
           <span class="metric">Ao vivo sem cadastro • 46 estabelecimentos conferidos em 26/12/2026</span>
 
           <div class="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Supabase</span><span>Vitest</span><span>GitHub Actions</span></div>
-          <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/Mercavel/main?label=CI" alt="Status do CI: Mercavel — Comparador de Preços" height="20" loading="lazy" decoding="async">
+          <img class="ci-badge" src="https://github.com/sergiomeyer23/Mercavel/actions/workflows/ci.yml/badge.svg?branch=main" alt="Status do CI: Mercavel — Comparador de Preços" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://www.mercavel.com.br/" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://www.mercavel.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Abrir ao vivo: Mercavel — Comparador de Preços (abre em nova aba)">
               <span data-btnprimary>Abrir ao vivo</span> ↗
             </a>
-            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mercavel" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mercavel" target="_blank" rel="noopener noreferrer" aria-label="Código: Mercavel — Comparador de Preços (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -471,7 +498,7 @@
           <div class="tags"><span>TypeScript</span><span>Next.js</span><span>PostgreSQL</span><span>Vitest</span></div>
 
           <div class="project-actions">
-            <span class="btn btn-ghost" aria-disabled="true">Demo em republicação</span>
+            <span class="btn btn-ghost">Demo em republicação</span>
           </div>
         </article>
         <article class="project glass" data-categories="open-now fullstack" data-status="interactive-demo">
@@ -491,10 +518,10 @@
           <div class="tags"><span>JavaScript</span><span>Google Gemini</span><span>Chart.js</span><span>localStorage</span><span>SheetJS</span></div>
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://sergiomeyer23.github.io/Mangos/" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://sergiomeyer23.github.io/Mangos/" target="_blank" rel="noopener noreferrer" aria-label="Testar simulação: Mangos — Gestão de Caixa com IA (abre em nova aba)">
               <span data-btnprimary>Testar simulação</span> ↗
             </a>
-            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mangos" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" href="https://github.com/sergiomeyer23/Mangos" target="_blank" rel="noopener noreferrer" aria-label="Código: Mangos — Gestão de Caixa com IA (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -517,7 +544,7 @@
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/olist-sales-performance-analysis/main?label=CI" alt="Status do CI: Olist Sales Performance Analysis" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/olist-sales-performance-analysis" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/olist-sales-performance-analysis" target="_blank" rel="noopener noreferrer" aria-label="Código: Olist Sales Performance Analysis (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -540,13 +567,13 @@
           <img class="ci-badge" src="https://github.com/Bayer-Group/MotherML/actions/workflows/workflow.yml/badge.svg" alt="Status do CI: MotherML (Bayer-Group)" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/91" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/91" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #91: MotherML (Bayer-Group) (abre em nova aba)">
               <span data-btnprimary>Ver PR #91</span> ↗
             </a>
-            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/106" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/Bayer-Group/MotherML/pull/106" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #106: MotherML (Bayer-Group) (abre em nova aba)">
               <span data-btnprimary>Ver PR #106</span> ↗
             </a>
-            <a class="btn btn-ghost" href="https://github.com/Bayer-Group/MotherML" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-ghost" href="https://github.com/Bayer-Group/MotherML" target="_blank" rel="noopener noreferrer" aria-label="Código: MotherML (Bayer-Group) (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -569,7 +596,7 @@
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/weg_equity_pipeline/main?label=CI" alt="Status do CI: WEG Equity Pipeline" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/weg_equity_pipeline" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/weg_equity_pipeline" target="_blank" rel="noopener noreferrer" aria-label="Código: WEG Equity Pipeline (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -592,7 +619,7 @@
           <img class="ci-badge" src="https://github.com/sergiomeyer23/expense-tracker-api/actions/workflows/ci.yml/badge.svg" alt="Status do CI: Expense Tracker API" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/expense-tracker-api" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/expense-tracker-api" target="_blank" rel="noopener noreferrer" aria-label="Código: Expense Tracker API (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -615,7 +642,7 @@
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/print-guard/main?label=CI" alt="Status do CI: Print Guard: Impressão Agendada com Confirmação" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/print-guard" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/print-guard" target="_blank" rel="noopener noreferrer" aria-label="Código: Print Guard: Impressão Agendada com Confirmação (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -637,7 +664,7 @@
           <div class="tags"><span>TypeScript</span><span>Next.js</span><span>Java</span><span>Spring Boot</span></div>
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/FalowAI" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/FalowAI" target="_blank" rel="noopener noreferrer" aria-label="Código: FalowAI (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -660,7 +687,7 @@
           <img class="ci-badge" src="https://img.shields.io/github/check-runs/sergiomeyer23/automacao-planilha/main?label=CI" alt="Status do CI: Automação de Relatório de Vendas" height="20" loading="lazy" decoding="async">
 
           <div class="project-actions">
-            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/automacao-planilha" target="_blank" rel="noopener noreferrer">
+            <a class="btn btn-primary" href="https://github.com/sergiomeyer23/automacao-planilha" target="_blank" rel="noopener noreferrer" aria-label="Código: Automação de Relatório de Vendas (abre em nova aba)">
               <span data-btnrepo>Código</span> ↗
             </a>
           </div>
@@ -873,6 +900,7 @@
               <input
                 type="text"
                 name="name"
+                autocomplete="name"
                 required
                 placeholder="Seu nome"
                 data-i18n-placeholder="namePlaceholder"
@@ -888,6 +916,7 @@
               <input
                 type="email"
                 name="email"
+                autocomplete="email"
                 required
                 placeholder="seuemail@empresa.com"
                 data-i18n-placeholder="emailPlaceholder"
@@ -983,7 +1012,7 @@
         <a
           class="social-icon"
           href="mailto:sergio.gabriel.meyer10@gmail.com"
-          aria-label="E-mail"
+          data-i18n="email"
         >
           E-mail
         </a>

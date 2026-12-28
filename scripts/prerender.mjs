@@ -29,7 +29,7 @@ buildSync({
 const render = await import(`${pathToFileURL(bundlePath).href}?v=${Date.now()}`);
 
 const sections = {
-  skills: render.skillsHtml(),
+  skills: render.skillsHtml("br"),
   projects: render.projectsHtml("br"),
   services: render.servicesHtml("br")
 };

@@ -6,7 +6,7 @@ The portfolio brings together my projects, technical skills and professional exp
 
 ## About
 
-I am a Data Analyst focused on turning operational data into clear and useful business decisions.
+I am a data and software engineer. I build pipelines in Python and SQL and APIs in Java and TypeScript, with automated tests and CI.
 
 My background combines commercial experience with data analysis, allowing me to look at problems from both the technical and business perspectives.
 
@@ -58,18 +58,6 @@ Main topics analyzed:
 
 ---
 
-### Retail Sales Analyzer
-
-Python project focused on automating basic sales analysis from CSV files.
-
-The application performs statistical summaries, product rankings, value-based filtering and error handling.
-
-**Technologies:** Python, CSV, Data Quality, Automation
-
-[View repository](https://github.com/sergiomeyer23/retail-sales-analyzer)
-
----
-
 ### Sales Report Automation
 
 Java application that reads raw sales spreadsheets, validates dates, quantities and prices, filters a reference month and generates an Excel report with three tabs: summary, sales by product and top 5 products.
@@ -96,27 +84,6 @@ The tests inject failures (stuck jobs, an unreadable queue, killed processes, si
 
 ---
 
-### Pandas Fundamentals
-
-Practical laboratory covering the main stages of a data analysis workflow.
-
-Topics include:
-
-- Data loading
-- Data cleaning
-- Filtering
-- GroupBy
-- Merge
-- Date manipulation
-- Data export
-- Exploratory analysis
-
-**Technologies:** Python, Pandas, Data Cleaning, EDA
-
-[View repository](https://github.com/sergiomeyer23/pandas-fundamentos)
-
----
-
 ### Mercavel — Supermarket Price Comparison
 
 Web platform that compares supermarket prices in Cascavel/PR using data collected automatically from the retailers' own websites.
@@ -132,7 +99,7 @@ Main features:
 
 **Technologies:** React, TypeScript, Vite, Tailwind, Web Scraping
 
-[View repository](https://github.com/sergiomeyer23/Mercavel)
+[Live site](https://www.mercavel.com.br/) · [View repository](https://github.com/sergiomeyer23/Mercavel)
 
 ---
 
@@ -149,6 +116,63 @@ Developed for the NAUFest Challenge 2026 (#AIForImpact, Junior Achievement Ameri
 **Technologies:** JavaScript, Google Gemini, Chart.js, SheetJS, localStorage
 
 [Live demo](https://sergiomeyer23.github.io/Mangos/) · [View repository](https://github.com/sergiomeyer23/Mangos)
+
+---
+
+### Science Fit — Evidence-Based Training & Nutrition Engine
+
+Evidence-based training and nutrition engine: dynamic TDEE, muscle volume landmarks and sleep autoregulation. The demo is being republished and there is no public link at the moment.
+
+**Technologies:** TypeScript, Next.js, PostgreSQL, Vitest
+
+---
+
+### MotherML (Bayer-Group)
+
+Two merged PRs in Bayer's ML framework: the `str.lstrip` bug fix and scaffold-based leakage-free validation, with regression tests.
+
+**Technologies:** Python, Scikit-Learn, RDKit, Cross-validation
+
+[PR #91](https://github.com/Bayer-Group/MotherML/pull/91) · [PR #106](https://github.com/Bayer-Group/MotherML/pull/106) · [View repository](https://github.com/Bayer-Group/MotherML)
+
+---
+
+### WEG Equity Pipeline
+
+CVM filings and quotes pipeline for WEG multiples and DCF valuation, with a deterministic `--mock` run that needs no API key. Not investment advice.
+
+**Technologies:** Python, Pandas, Streamlit, Pytest, GitHub Actions
+
+[View repository](https://github.com/sergiomeyer23/weg_equity_pipeline)
+
+---
+
+### Expense Tracker API
+
+Layered personal-finance REST API with Flyway, OpenAPI (Swagger), Actuator and RFC 7807 errors.
+
+**Technologies:** Java 21, Spring Boot, Spring Data JPA, PostgreSQL, Flyway, OpenAPI, Actuator, Docker Compose, JUnit 5, GitHub Actions
+
+[View repository](https://github.com/sergiomeyer23/expense-tracker-api)
+
+---
+
+### FalowAI
+
+Adaptive English platform with a pronunciation lab, progress tracking and anti-farming XP gamification.
+
+**Technologies:** TypeScript, Next.js, Java, Spring Boot
+
+[View repository](https://github.com/sergiomeyer23/FalowAI)
+
+---
+
+### Earlier exercises
+
+These are not on the website, and their repositories are not publicly available at the moment.
+
+- **Retail Sales Analyzer:** Python project that automates basic sales analysis from CSV files, with statistical summaries, product rankings, value-based filtering and error handling.
+- **Pandas Fundamentals:** practical laboratory covering data loading, cleaning, filtering, GroupBy, merge, date manipulation, export and exploratory analysis.
 
 ---
 
@@ -196,7 +220,7 @@ The website was built using vanilla web technologies:
 
 - HTML5
 - CSS3
-- JavaScript
+- TypeScript, bundled to plain JavaScript with esbuild
 
 No frontend framework is required.
 
@@ -204,8 +228,7 @@ The site includes:
 
 - Responsive layout
 - Portuguese and English versions
-- Project showcase
-- Case studies section
+- Project showcase with filters
 - Skills section
 - Core Capabilities section
 - Contact form
@@ -214,7 +237,7 @@ The site includes:
 
 ### Local development and checks
 
-The website itself does not need a build or runtime dependencies. For the development checks, use Node.js 22.22 or newer in the 22.x line, or Node.js 24.8 or newer, and npm:
+The published files are committed, so serving the website needs no build or runtime dependencies. After editing anything in `src/`, run `npm run build` and commit the generated `script.js` and `index.html`. For the development checks, use Node.js 22.22 or newer in the 22.x line, or Node.js 24.8 or newer, and npm:
 
 ```bash
 npm ci
@@ -228,20 +251,32 @@ To serve the site locally, run `python3 -m http.server 8000` and open `http://lo
 
 ### Project data
 
-Projects, skills, capabilities and case studies are defined in `src/data.ts`. `npm run build` bundles the TypeScript and pre-renders the cards (in Portuguese) into `index.html` between `prerender:*` marker comments, so search engines and recruiters see the content without JavaScript. Adding a project means appending one object:
+Projects, skills and capabilities are defined in `src/data.ts`. `npm run build` bundles the TypeScript and pre-renders the cards (in Portuguese) into `index.html` between `prerender:*` marker comments, so search engines and recruiters see the content without JavaScript. Adding a project means appending one object:
 
-```js
+```ts
 {
-  title: "Project name",
-  category: "Short category line",
-  description: "What the project does and why it matters.",
-  result: "Key result or highlight",
+  slug: "project-name",
+  title: "Nome do projeto",
+  titleEn: "Project name",
+  status: "case-study",          // "live" and "interactive-demo" require demoUrl
+  summary: "O que o projeto faz.",
+  summaryEn: "What the project does.",
+  proof: "Resultado verificável",
+  proofEn: "Verifiable result",
+  image: "assets/projects/project-name.svg",
+  imageAlt: "Painel visual de Nome do projeto",
+  imageAltEn: "Visual panel for Project name",
+  categories: ["data"],          // filters: open-now, data, backend, fullstack
+  category: "Linha curta de categoria",
+  categoryEn: "Short category line",
   technologies: ["Python", "SQL"],
-  repository: "https://github.com/sergiomeyer23/repo",
-  live: "https://example.com",   // optional: renders a "View demo" button
-  bars: [72, 48, 86, 62, 95, 53, 78]  // decorative bar chart heights
+  repoUrl: "https://github.com/<user>/<repo>",  // optional
+  demoUrl: "https://<demo>",                    // optional
+  ci: "https://github.com/<user>/<repo>/actions/workflows/ci.yml/badge.svg"  // optional
 }
 ```
+
+The full type is in `src/types.ts`.
 
 Bilingual strings live in the `copy` object under the `br` and `en` keys. Both must keep the same set of keys.
 
@@ -250,14 +285,14 @@ Bilingual strings live in the `copy` object under the `br` and `en` keys. Both m
 ```text
 portfolio/
 │
-├── assets/
-│   ├── curriculo-sergio-meyer-data.pdf
-│   ├── curriculo-sergio-meyer-software.pdf
-│   ├── og-image.png
-│   └── sergio-open-to-work.jpg
-│
-├── index.html
+├── assets/              images, project panels and CV PDFs
+├── scripts/
+│   └── prerender.mjs    writes the Portuguese cards into index.html
+├── src/                 TypeScript source (data, templates, interface)
+├── tests/               Playwright and axe-core tests
+├── index.html           page (blocks between prerender markers are generated)
+├── script.js            generated from src/, do not edit
 ├── style.css
-├── script.js
+├── ARCHITECTURE.md
 └── README.md
 ```
